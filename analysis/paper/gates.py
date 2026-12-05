@@ -22,10 +22,17 @@ section 2); no prose claim may be written before this file exists.
                                              INCONCLUSIVE
   G-H  Y5 theta>0 vs theta=0 at each beta    PASS if some theta>0 delta > noise floor
       (Books primary, Reuters-90 secondary)  (descriptive, 3 folds); else FAIL
+  G-F2 SPURS vs its Raw@k cost bracket       pre-registered 2026-12-05 for the
+      (review 2; SPURS@6 and SPURS@3)        advisor's short-training question; see
+                                             ``bracket_verdict``.  PASS = beats short
+                                             training, FAIL = short training
+                                             dominates, PENDING = a decisive
+                                             neighbour has not run yet
 
 Every row carries a ``source_comparison`` (the bootstrap comparison(s) it reads)
-and a verdict in {PASS, FAIL, INCONCLUSIVE}.  Asserts torch/transformers are
-absent from ``sys.modules`` and never imports ``bio_is_curriculum``.
+and a verdict in {PASS, FAIL, INCONCLUSIVE, PENDING} (PENDING only in G-F2).
+Asserts torch/transformers are absent from ``sys.modules`` and never imports
+``bio_is_curriculum``.
 
 Output: analysis/paper/out/gates.csv
 """
@@ -44,12 +51,25 @@ for _mod in ("torch", "transformers"):
 import numpy as np
 import pandas as pd
 
-VERDICTS = {"PASS", "FAIL", "INCONCLUSIVE"}
+VERDICTS = {"PASS", "FAIL", "INCONCLUSIVE", "PENDING"}
 ALL_DATASETS = ["yelp_2013", "agnews", "dblp", "books", "reuters90"]
 Y2_DATASETS = ["agnews", "books", "reuters90"]
 Y5_DATASETS = ["books", "reuters90"]  # Books primary, Reuters-90 secondary
 BETAS = ["0.1", "0.3", "0.5"]
 THETAS = ["0.2", "0.4"]
+
+# G-F2: the SPURS budget points and the Raw@k ladder they are bracketed by.
+# Must match stats_bootstrap.py (SPURS_POINTS / RAW_LADDER / bracket_name).
+SPURS_POINTS = (("SPURS", "Y1", "is_cl"), ("SPURS@3", "Y6", "spurs_epp1"))
+RAW_LADDER = (1, 2, 3, 4, 6)
+
+
+def raw_arm(ds: str, k: int) -> tuple[str, str, str]:
+    return ("Y1", ds, "raw") if k == 6 else ("Y2", ds, f"raw_ep{k}")
+
+
+def bracket_name(label: str, k: int, ds: str) -> str:
+    return f"{label}-Raw/{ds}" if k == 6 else f"{label}-Raw@{k}/{ds}"
 
 
 class Boot:
@@ -74,10 +94,80 @@ class Boot:
                        & (self.index.arm == arm)]["total_run_time_s"]
         return float(s.mean()) if len(s) else float("nan")
 
+    def has(self, comparison: str) -> bool:
+        return comparison in self.boot.index
+
+    def raw_cost(self, dataset: str, k: int) -> tuple[float, bool]:
+        """Mean total time of Raw@k as (seconds, measured).
+
+        Measured when the arm is in the index; otherwise predicted from the Y1
+        Raw@6 folds as overhead + k x epoch, where epoch = model_train / 6 and
+        overhead = total - model_train.  That model reproduces the measured
+        Raw@2 and Raw@4 within 1% on agnews, books and reuters90.
+        """
+        camp, _, arm = raw_arm(dataset, k)
+        measured = self.total_s(camp, dataset, arm)
+        if measured == measured:  # not NaN
+            return measured, True
+        y1 = self.index[(self.index.campaign == "Y1") & (self.index.dataset == dataset)
+                        & (self.index.arm == "raw")]
+        train = float(y1["model_train_time_s"].mean())
+        overhead = float(y1["total_run_time_s"].mean()) - train
+        return overhead + k * train / 6.0, False
+
 
 def _within(lo: float, hi: float, delta: float) -> bool:
     """CI subset of [-delta, +delta] (the equivalence window)."""
     return lo >= -delta and hi <= delta
+
+
+def bracket_verdict(minus, plus, delta: float, minus_exists: bool = True) -> tuple[str, str]:
+    """G-F2, pre-registered 2026-12-05: does a SPURS budget point beat short training?
+
+    ``minus`` / ``plus`` are the bootstrap rows (``ci_low``, ``ci_high``) of
+    SPURS - R- and SPURS - R+, or None when that Raw@k has not run.  R- is the
+    dearest Raw@k costing <= SPURS and R+ the cheapest costing more, by measured
+    mean total time (predicted for an arm not yet run).  ``minus_exists`` is
+    False when SPURS is cheaper than every rung of the ladder; the R- condition
+    is then vacuous.
+
+      beats short training     <=> CI_low(SPURS-R-) > 0 and CI_low(SPURS-R+) >= -delta
+      short training dominates <=> CI_high(SPURS-R-) < 0, or CI(SPURS-R-) within
+                                   [-delta, delta] with CI_low <= 0
+      otherwise                    not established
+
+    R+ only matters once SPURS beats R-, so a verdict is reached without it in
+    every other case; PENDING is returned only while a missing neighbour could
+    still change the verdict.  Returns (verdict, outcome).
+    """
+    def ni(r) -> bool:
+        return r["ci_low"] >= -delta
+
+    if not minus_exists:
+        if plus is None:
+            return "PENDING", "no cheaper Raw; R+ not run"
+        if ni(plus):
+            return "PASS", "beats short training (no Raw@k is cheaper)"
+        return "INCONCLUSIVE", "cheaper than every Raw@k but loses to R+ beyond delta"
+    if minus is None:
+        if plus is None:
+            return "PENDING", "R- and R+ not run"
+        if not ni(plus):
+            return "INCONCLUSIVE", "does not beat short training: loses to R+ beyond delta (R- not run)"
+        return "PENDING", "not dominated by the dearer R+ (NI holds); R- not run"
+    lo, hi = minus["ci_low"], minus["ci_high"]
+    if hi < 0.0:
+        return "FAIL", "short training dominates: R- is cheaper and better"
+    if _within(lo, hi, delta) and lo <= 0.0:
+        return "FAIL", "short training dominates: R- is cheaper and equivalent within delta"
+    if lo > 0.0:
+        if plus is None:
+            return "PENDING", "beats R-; R+ not run"
+        if ni(plus):
+            margin = " (by less than delta)" if hi < delta else ""
+            return "PASS", f"beats short training{margin}"
+        return "INCONCLUSIVE", "on the frontier: beats R-, loses to R+ beyond delta"
+    return "INCONCLUSIVE", "not established: CI(SPURS-R-) includes 0 and exceeds delta"
 
 
 def ni_label(ci_low: float, ci_high: float, delta: float) -> str:
@@ -239,6 +329,45 @@ def build_rows(b: Boot) -> list[dict]:
                 b.row(c)["ci_low"] for c in cmps)), float(max(
                 b.row(c)["ci_high"] for c in cmps)), noise=floor,
             detail="theta not shown to help" if v == "FAIL" else "theta helps on some cell")
+
+    # --- G-F2: SPURS vs its Raw@k cost bracket (review 2) -------------------
+    for ds in ALL_DATASETS:
+        for label, camp, arm in SPURS_POINTS:
+            spurs_t = b.total_s(camp, ds, arm)
+            if spurs_t != spurs_t:  # this budget point has not run
+                continue
+            ladder = {k: b.raw_cost(ds, k) for k in RAW_LADDER}
+            cheaper = [k for k, (t, _) in ladder.items() if t <= spurs_t]
+            dearer = [k for k, (t, _) in ladder.items() if t > spurs_t]
+            k_minus = max(cheaper, key=lambda k: ladder[k][0]) if cheaper else None
+            k_plus = min(dearer, key=lambda k: ladder[k][0]) if dearer else None
+
+            def side(k):
+                if k is None or not ladder[k][1]:
+                    return None, None
+                name = bracket_name(label, k, ds)
+                return (name, b.row(name)) if b.has(name) else (None, None)
+
+            n_minus, r_minus = side(k_minus)
+            n_plus, r_plus = side(k_plus)
+            v, outcome = bracket_verdict(r_minus, r_plus, b.delta,
+                                         minus_exists=k_minus is not None)
+            sources = [n for n in (n_minus, n_plus) if n] or [bracket_name(label, 6, ds)]
+            ref = r_minus if r_minus is not None else r_plus
+
+            def rung(k):
+                if k is None:
+                    return "none"
+                t, measured = ladder[k]
+                return f"Raw@{k} {t:.0f}s {'measured' if measured else 'predicted'}"
+
+            add("G-F2", ds, v, "CI_low(SPURS-R-) > 0 AND CI_low(SPURS-R+) >= -delta",
+                ";".join(sources),
+                float(ref["delta_hat"]) if ref is not None else float("nan"),
+                float(ref["ci_low"]) if ref is not None else float("nan"),
+                float(ref["ci_high"]) if ref is not None else float("nan"),
+                noise=b.noise_floor(ds),
+                detail=f"{label} {spurs_t:.0f}s; R-={rung(k_minus)}; R+={rung(k_plus)}; {outcome}")
     return rows
 
 
@@ -264,7 +393,8 @@ def main() -> int:
         for cmp in str(r["source_comparison"]).split(";"):
             assert cmp in b.boot.index, f"{r['gate']}/{r['dataset']} -> {cmp}"
     gates_present = set(df["gate"])
-    assert gates_present == {"G-A", "G-G", "G-E", "G-F", "G-C", "G-D", "G-H"}, gates_present
+    assert gates_present == {"G-A", "G-G", "G-E", "G-F", "G-C", "G-D", "G-H", "G-F2"}, gates_present
+    assert set(df.loc[df["verdict"] == "PENDING", "gate"]) <= {"G-F2"}, "PENDING outside G-F2"
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -70,13 +70,34 @@ Y4_ARM_BY_DATASET = {
 BETAS = ("0.1", "0.3", "0.5")
 THETAS = ("0.0", "0.2", "0.4")
 
+# Review-2 short-budget bracket (gate G-F2): every SPURS budget point against
+# every Raw@k of the same dataset.  Raw@6 is the Y1 raw arm; Raw@1..4 live in Y2.
+SPURS_POINTS = (("SPURS", ("Y1", "is_cl")), ("SPURS@3", ("Y6", "spurs_epp1")))
+RAW_LADDER = (1, 2, 3, 4, 6)
+
+
+def raw_arm(ds: str, k: int) -> tuple[str, str, str]:
+    return ("Y1", ds, "raw") if k == 6 else ("Y2", ds, f"raw_ep{k}")
+
+
+def bracket_name(label: str, k: int, ds: str) -> str:
+    """Comparison name of SPURS point ``label`` vs Raw@k; Raw@6 is plain "Raw"."""
+    return f"{label}-Raw/{ds}" if k == 6 else f"{label}-Raw@{k}/{ds}"
+
 
 # --------------------------------------------------------------------------- #
 # Comparison plan (section 2 + S2 text)
 # --------------------------------------------------------------------------- #
 
 
-def build_comparisons() -> list[dict]:
+def build_comparisons(available: set[tuple[str, str, str]] | None = None) -> list[dict]:
+    """The planned comparisons.
+
+    ``available`` is the set of (campaign, dataset, arm) present for all five
+    folds.  The fixed plan below is always emitted (a missing cell BLOCKs, as
+    before); the review-2 bracket comparisons are added only when both arms are
+    available, so they appear as their runs land without blocking the rest.
+    """
     c: list[dict] = []
     for ds in ALL_DATASETS:
         c.append(dict(comparison=f"SPURS-Raw/{ds}", kind="paired", gate="G-A",
@@ -139,6 +160,23 @@ def build_comparisons() -> list[dict]:
         c.append(dict(comparison=f"default-IS/{ds}", kind="paired", gate="G-H",
                       a=("Y5", ds, "sweep_b0.3_t0.2"), b=("Y1", ds, "is"),
                       role_a="default", role_b="IS"))
+
+    # Review-2 bracket (G-F2).  Names already planned above (SPURS-Raw,
+    # SPURS-Raw@2/@4 on the Y2 datasets) are reused, not duplicated.
+    planned = {x["comparison"] for x in c}
+    for ds in ALL_DATASETS:
+        for label, (camp, arm) in SPURS_POINTS:
+            spurs = (camp, ds, arm)
+            if available is None or spurs not in available:
+                continue
+            for k in RAW_LADDER:
+                raw = raw_arm(ds, k)
+                name = bracket_name(label, k, ds)
+                if name in planned or raw not in available:
+                    continue
+                c.append(dict(comparison=name, kind="paired", gate="G-F2",
+                              a=spurs, b=raw, role_a=label,
+                              role_b="Raw" if k == 6 else f"Raw@{k}"))
     return c
 
 
@@ -394,7 +432,11 @@ def main() -> int:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    comparisons = build_comparisons()
+    folds_of: dict[tuple[str, str, str], set[int]] = {}
+    for key in paths:
+        folds_of.setdefault(key[:3], set()).add(key[3])
+    available = {arm for arm, fs in folds_of.items() if fs == {0, 1, 2, 3, 4}}
+    comparisons = build_comparisons(available)
 
     # Group comparisons into resampling units.  Arms with the same fold set of
     # one dataset must share the resample stream (e.g. all Y1 arms have 5 folds).

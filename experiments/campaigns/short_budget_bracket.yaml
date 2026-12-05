@@ -1,0 +1,131 @@
+# Short-budget bracket, package A — does SPURS beat shorter full-data training?
+#
+# WHY THIS EXISTS
+# The advisor's review asks the paper's decisive question: does SPURS buy anything
+# over simply training on all the data for less time? On AG News and Books Raw@2
+# is already cheaper than SPURS and slightly more accurate (Y2). This campaign
+# supplies the two missing pieces of that comparison:
+#
+#   A1  Raw@2 on yelp_2013 and dblp. By the Y1 timings SPURS@6 costs between
+#       Raw@2 and Raw@3 on both (yelp 7,077 < 7,775 < 10,303 s; dblp 800 < 928 <
+#       1,165 s), so Raw@2 is its cheaper neighbour. It alone decides "short
+#       training dominates" / "not established"; Raw@3 only matters if SPURS
+#       beats Raw@2 (package B).
+#   A2  SPURS@3 (1 epoch per phase) on all five matched datasets — a second budget
+#       point on SPURS's own cost curve, chosen AFTER Raw@2 was seen to win, and
+#       reported as such. SPURS@6 stays the method. Predicted cost is 65-89% of
+#       Raw@2 and above Raw@1 on every dataset, so its neighbours are Raw@1 and
+#       Raw@2. Raw@2 already exists for agnews/books/reuters90 (Y2).
+#
+# PRE-REGISTERED CRITERION (gate G-F2, analysis/paper/gates.py — committed before
+# this campaign runs). Same pooled paired bootstrap (B=10,000, seed 42, 90% CI,
+# resamples shared with the Y1 unit) and the same delta=0.01. For each SPURS
+# budget point, R- is the dearest Raw@k that costs <= SPURS and R+ the cheapest
+# that costs more, by MEASURED mean total_run_time_s.
+#   SPURS beats short training  <=>  CI_low(SPURS-R-) > 0 AND CI_low(SPURS-R+) >= -delta
+#   short training dominates    <=>  CI_high(SPURS-R-) < 0, or CI(SPURS-R-) within
+#                                    [-delta, delta] with CI_low <= 0
+#   otherwise                        not established
+#
+# CONFIG: identical to Y1 (factorial_matched_2x2.yaml) except the budget keys, so
+# the new arms pair with the Y1 cells of the same dataset and fold. build_index.py
+# asserts this (I12). Selection is frozen (beta 0.3, theta 0.2, random_state 42):
+# A2's removed_by_class must equal Y1 IS's (I5).
+#
+# ROUTING: the raw dirs carry the Y2 suffix (_raw_ep{epochs}) so they land in the
+# shorter-training family next to the existing Raw@2/Raw@4; the SPURS@3 dirs carry
+# _spurs_epp{epochs_per_phase} and form family Y6.
+#
+# PACKAGE B IS A SEPARATE CAMPAIGN, NOT EXTRA JOBS HERE. run_campaign.py marks a
+# (dataset, fold) shard done once; jobs appended to this file afterwards would be
+# skipped for every shard already marked. Raw@3 (yelp/dblp/reuters90) and Raw@1
+# go in their own file, launched only if G-F2 needs them.
+#
+# COST (measured Y1 timings, current service): 5 folds each
+#   A1  yelp 9.8 + dblp 1.1                                  = 10.9 GPU-h
+#   A2  yelp 6.4 + agnews 1.4 + dblp 0.8 + books 0.7 + reuters90 0.4 = 9.7 GPU-h
+# Total ~20.6 GPU-h; ~3.3 h of wall-clock with one pod per fold (yelp dominates).
+#
+# RunPod: pods have no Docker daemon, so ALWAYS pass --no-docker, and run from the
+# repo root (results_dir/data_dir are relative). scripts/run_campaign.py does both.
+#
+# Run:     uv run python scripts/run_campaign.py --campaign y6
+# Dry-run: uv run python scripts/run_campaign.py --campaign y6 --dry-run
+#          uv run bio-experiment experiments/campaigns/short_budget_bracket.yaml \
+#            --no-docker --dry-run
+#
+# Template vars from the matrix: {epochs}, {epochs_per_phase} (last dotted component).
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: short_budget_bracket
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - hard_slice_macro_f1
+      - n_train_instances
+      - n_removed
+      - is_reduction
+      - train_time_s
+      - total_time
+
+  datasets:
+    reuters90: { n_splits: 5 }
+    books: { n_splits: 5 }
+    dblp: { n_splits: 5 }
+    agnews: { n_splits: 5 }
+    yelp_2013: { n_splits: 5 }
+
+  defaults:
+    model: modernbert
+    hf_model: answerdotai/ModernBERT-base
+    folds: [0, 1, 2, 3, 4]
+    random_state: 42
+    instance_selection:
+      beta: 0.3
+      theta: 0.2
+    curriculum:
+      method: biois_discrete
+      q_low: 0.3
+      q_mid: 0.6
+      q_high: 0.95
+      beta: 0.5
+      margin_weight: 0.6
+      entropy_weight: 0.4
+      length_weight: 0.25
+      noise_weight_phases: [hard]
+      phase_max_lengths: [96, 160, 256]
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      # epochs is intentionally absent: each job's matrix sets its budget, so the
+      # matrix is the only source of truth for it.
+      epochs_per_phase: 2
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    # A1 — Raw@2, the cheaper neighbour of SPURS@6 on yelp_2013 and dblp.
+    - datasets: [yelp_2013, dblp]
+      modes: [raw]
+      matrix:
+        training.epochs: [2]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_raw_ep{epochs}"
+
+    # A2 — SPURS@3: three phases of one epoch each. epochs is unused by is_cl
+    # (epochs_per_phase drives it) and is set to the 3-epoch total for the record.
+    - modes: [is_cl]
+      matrix:
+        training.epochs_per_phase: [1]
+        training.epochs: [3]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_spurs_epp{epochs_per_phase}"

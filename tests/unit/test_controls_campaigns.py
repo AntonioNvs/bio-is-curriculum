@@ -142,6 +142,56 @@ def test_y4_expands_to_one_run_per_dataset_at_its_measured_retention():
         assert batch.run.train_fraction == measured[batch.dataset]
 
 
+def _y6_by_arm():
+    batches = _expand("short_budget_bracket.yaml")
+    by_arm: dict[str, dict[str, object]] = {}
+    for b in batches:
+        arm = b.experiment_id.rsplit("_", 2)[-2] + "_" + b.experiment_id.rsplit("_", 1)[-1]
+        by_arm.setdefault(arm, {})[b.dataset] = b
+    return batches, by_arm
+
+
+def test_y6_expands_to_raw2_on_two_datasets_and_spurs3_on_five():
+    batches, by_arm = _y6_by_arm()
+    assert len(batches) == 7  # 2 Raw@2 + 5 SPURS@3
+    assert set(by_arm) == {"raw_ep2", "spurs_epp1"}
+    assert set(by_arm["raw_ep2"]) == {"yelp_2013", "dblp"}
+    assert set(by_arm["spurs_epp1"]) == {"reuters90", "books", "dblp", "agnews", "yelp_2013"}
+    for batch in batches:
+        assert batch.folds == [0, 1, 2, 3, 4]
+
+
+def test_y6_budget_keys_reach_the_config():
+    """The epoch budget is the only variable; a dropped key would rerun Y1 silently."""
+    _, by_arm = _y6_by_arm()
+    for batch in by_arm["raw_ep2"].values():
+        assert batch.modes == ["raw"]
+        assert batch.run.epochs == 2
+    for batch in by_arm["spurs_epp1"].values():
+        assert batch.modes == ["is_cl"]
+        assert batch.run.epochs_per_phase == 1
+        assert batch.run.epochs == 3
+
+
+def test_y6_matches_y1_except_the_budget():
+    """The new arms pair with the Y1 cells, so every other knob must equal Y1's.
+
+    build_index.py re-asserts this on the run configs (I12); this catches it
+    before any GPU time is spent.
+    """
+    from dataclasses import asdict
+
+    y1 = {b.dataset: b for b in _expand("factorial_matched_2x2.yaml")}
+    _, by_arm = _y6_by_arm()
+    ignore = {"epochs", "epochs_per_phase", "experiment_id", "timestamp", "run_id"}
+    for arm in by_arm.values():
+        for dataset, batch in arm.items():
+            ref = asdict(y1[dataset].run)
+            got = asdict(batch.run)
+            diff = {k for k in set(ref) | set(got) if k not in ignore and ref.get(k) != got.get(k)}
+            assert not diff, f"{batch.experiment_id}: differs from Y1 on {sorted(diff)}"
+
+
 def test_y4_is_no_longer_a_placeholder():
     """The runner refuses any campaign still carrying the marker.
 

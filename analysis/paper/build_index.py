@@ -101,6 +101,22 @@ Y4_ARM_BY_DATASET = {
 }
 Y5_ARMS = [f"sweep_b{b}_t{t}" for b in ("0.1", "0.3", "0.5") for t in ("0.0", "0.2", "0.4")]
 
+# Review-2 (the advisor's short-training question): shorter-training cells on top
+# of Y2, and SPURS@3 (one epoch per phase) as family Y6.  A package's cells are
+# expected only once any of them has landed, so the index stays valid while the
+# runs are pending and a partly-landed package fails I1a.  Package A is
+# short_budget_bracket.yaml; B1-B3 are launched only if gate G-F2 needs them.
+REVIEW2_PACKAGES = {
+    "A": [("Y2", ds, "raw_ep2") for ds in ("yelp_2013", "dblp")]
+         + [("Y6", ds, "spurs_epp1") for ds in DATASET_ORDER],
+    "B1": [("Y2", ds, "raw_ep3") for ds in ("yelp_2013", "dblp")],
+    "B2": [("Y2", ds, "raw_ep1") for ds in DATASET_ORDER],
+    "B3": [("Y2", "reuters90", "raw_ep3")],
+}
+REVIEW2_CELLS = {cell for cells in REVIEW2_PACKAGES.values() for cell in cells}
+# The Y1 arm each review-2 family must match on every non-budget key (I12).
+Y1_COUNTERPART = {"Y2": "raw", "Y6": "is_cl"}
+
 # DC1-I2 declared factors: the only config keys allowed to differ between the
 # arms of a campaign (compared within one dataset+fold).
 DECLARED_FACTORS = {
@@ -109,6 +125,7 @@ DECLARED_FACTORS = {
     "Y3": {"curriculum_method", "curriculum_margin_weight", "curriculum_entropy_weight"},
     "Y4": set(),
     "Y5": {"beta", "theta"},
+    "Y6": {"epochs", "epochs_per_phase"},
 }
 # Bookkeeping / derived keys that are not configuration factors.
 BOOKKEEPING = {"mode", "run_id", "timestamp", "experiment_id", "is_stats", "git_commit"}
@@ -140,7 +157,7 @@ _DIR_RE = re.compile(r"^(?P<dataset>.+?)-5cv-(?P<ts>\d{8}-\d{6})_(?P<suffix>.+)$
 def campaign_of(suffix: str) -> str | None:
     if suffix == "factorial_matched":
         return "Y1"
-    if re.fullmatch(r"raw_ep[24]", suffix):
+    if re.fullmatch(r"raw_ep[1234]", suffix):
         return "Y2"
     if suffix.startswith("sel_"):
         return "Y3"
@@ -148,11 +165,25 @@ def campaign_of(suffix: str) -> str | None:
         return "Y4"
     if suffix.startswith("sweep_"):
         return "Y5"
+    if re.fullmatch(r"spurs_epp\d+", suffix):
+        return "Y6"
     return None
 
 
-def expected_cells() -> set[tuple[str, str, str, int]]:
+def landed_packages(observed: set[tuple[str, str, str, int]]) -> list[str]:
+    """Review-2 packages with at least one observed cell, in declaration order."""
+    seen = {cell[:3] for cell in observed}
+    return [name for name, cells in REVIEW2_PACKAGES.items()
+            if any(cell in seen for cell in cells)]
+
+
+def expected_cells(observed: set[tuple[str, str, str, int]] | None = None
+                   ) -> set[tuple[str, str, str, int]]:
     cells: set[tuple[str, str, str, int]] = set()
+    for name in landed_packages(observed or set()):
+        for camp, ds, arm in REVIEW2_PACKAGES[name]:
+            for f in range(5):
+                cells.add((camp, ds, arm, f))
     for ds in DATASET_ORDER:
         for arm in ("cl", "is", "is_cl", "raw"):
             for f in range(5):
@@ -363,7 +394,8 @@ def run_invariants(rows: list[dict], dropped: list[dict], results_dir: Path, log
 
     # --- I1: cell completeness + fold counts --------------------------------
     observed = set(by)
-    expected = expected_cells()
+    expected = expected_cells(observed)
+    log.info("review2_packages_landed", f"{landed_packages(observed) or 'none'}")
     missing = sorted(expected - observed)
     extra = sorted(observed - expected)
     log.check(
@@ -412,7 +444,11 @@ def run_invariants(rows: list[dict], dropped: list[dict], results_dir: Path, log
     d_max = float((multi["f1_max_phase"] - multi["f1_last_phase"]).abs().max()) if len(multi) else 0.0
     d_rec = float((df["f1_final"] - df["f1_last_phase"]).abs().max())
     d_hard = float((df["hard_f1"] - df["hard_f1_stored"]).abs().max())
-    log.check("I3a_multiphase_count", len(multi) == 110, f"multi-phase folds = {len(multi)} (expect 110)")
+    # Curriculum arms: Y1 cl/is_cl, every Y3 arm, every Y6 arm (110 before review 2).
+    want_multi = sum(1 for camp, _, arm, _ in expected
+                     if (camp == "Y1" and arm in ("cl", "is_cl")) or camp in ("Y3", "Y6"))
+    log.check("I3a_multiphase_count", len(multi) == want_multi,
+              f"multi-phase folds = {len(multi)} (expect {want_multi})")
     log.check("I3b_max_eq_last", d_max <= 1e-9, f"max |max_phase-last_phase| = {d_max:.2e}")
     log.check("I3c_recomputed_eq_last", d_rec <= 1e-6, f"max |recomputed-last_phase| = {d_rec:.2e}")
     log.check("I3d_hard_f1_recomputed", d_hard <= 1e-9, f"max |hard_f1_recomputed-last_phase_hard| = {d_hard:.2e}")
@@ -426,24 +462,21 @@ def run_invariants(rows: list[dict], dropped: list[dict], results_dir: Path, log
             pair_bad.append((camp, ds, fold))
     log.check("I4_paired_idx_ytrue", not pair_bad, f"idx/y_true identical across arms; bad={pair_bad}")
 
-    # --- I5: V6 frozen selections (Y3 all arms; Y5 (0.3,0.2)) --------------
+    # --- I5: V6 frozen selections (Y3 all arms; Y5 (0.3,0.2); Y6) -----------
     mismatch = []
     checked = 0
-    for ds in ("agnews", "books", "reuters90"):
-        ref: dict[int, dict] = {}
-        for (camp, d2, arm, fold), r in by.items():
-            if camp == "Y1" and d2 == ds and arm == "is":
-                ref[fold] = r["_removed_dict"]
-        for (camp, d2, arm, fold), r in by.items():
-            if d2 != ds or camp not in ("Y3", "Y5"):
-                continue
-            if camp == "Y5" and arm != "sweep_b0.3_t0.2":
-                continue
-            checked += 1
-            if r["_removed_dict"] != ref.get(fold):
-                mismatch.append((camp, ds, arm, fold))
+    ref_sel = {(ds, fold): r["_removed_dict"]
+               for (camp, ds, arm, fold), r in by.items() if camp == "Y1" and arm == "is"}
+    for (camp, ds, arm, fold), r in by.items():
+        if camp not in ("Y3", "Y5", "Y6"):
+            continue
+        if camp == "Y5" and arm != "sweep_b0.3_t0.2":
+            continue
+        checked += 1
+        if r["_removed_dict"] != ref_sel.get((ds, fold)):
+            mismatch.append((camp, ds, arm, fold))
     log.check("I5_frozen_selection", not mismatch,
-              f"Y3(all arms)+Y5(0.3,0.2) removed_by_class == Y1 IS; checked={checked} bad={mismatch}")
+              f"Y3(all arms)+Y5(0.3,0.2)+Y6 removed_by_class == Y1 IS; checked={checked} bad={mismatch}")
 
     # --- I6: V5 retention + Y4 fractions (recomputed) -----------------------
     ret_off = {}
@@ -490,15 +523,20 @@ def run_invariants(rows: list[dict], dropped: list[dict], results_dir: Path, log
               f"max |sum(components)-total| = {float(resid):.2e}")
 
     # --- I9: source-commit equality -----------------------------------------
+    def _src_diff(commit: str) -> str:
+        try:
+            return subprocess.run(
+                ["git", "diff", "--stat", "4bed017", commit, "--", "src"],
+                capture_output=True, text=True, cwd=str(results_dir.parent), check=True,
+            ).stdout.strip()
+        except Exception as exc:  # pragma: no cover
+            return f"__ERROR__ {exc}"
+
+    is_r2 = df.apply(lambda r: (r["campaign"], r["dataset"], r["arm"]) in REVIEW2_CELLS, axis=1)
+    legacy = df[~is_r2]
     commits = sorted(set(df["commit"].dropna()))
-    camp_commits = {c: sorted(set(g["commit"])) for c, g in df.groupby("campaign")}
-    try:
-        diff = subprocess.run(
-            ["git", "diff", "--stat", "4bed017", "61bc115", "--", "src"],
-            capture_output=True, text=True, cwd=str(results_dir.parent), check=True,
-        ).stdout.strip()
-    except Exception as exc:  # pragma: no cover
-        diff = f"__ERROR__ {exc}"
+    camp_commits = {c: sorted(set(g["commit"])) for c, g in legacy.groupby("campaign")}
+    diff = _src_diff("61bc115")
     log.check("I9a_src_diff_empty", diff == "",
               f"git diff 4bed017..61bc115 -- src is empty (got {len(diff)} chars)")
     ok_commits = (
@@ -506,6 +544,12 @@ def run_invariants(rows: list[dict], dropped: list[dict], results_dir: Path, log
         and all(camp_commits.get(c) == ["61bc115"] for c in ("Y2", "Y3", "Y4", "Y5"))
     )
     log.check("I9b_commit_per_campaign", ok_commits, f"commits per campaign = {camp_commits}; all={commits}")
+    # Review-2 cells run from a later commit; any commit is fine as long as src/
+    # is byte-identical to Y1's, so the new arms train with the same code.
+    r2_commits = sorted({str(c) for c in df[is_r2]["commit"]})
+    r2_bad = {c: _src_diff(c)[:80] for c in r2_commits if c in ("None", "nan") or _src_diff(c)}
+    log.check("I9c_review2_src_unchanged", not r2_bad,
+              f"review-2 commits {r2_commits or 'none'} have src == 4bed017; bad={r2_bad}")
 
     # --- I10: dataset order (V8) --------------------------------------------
     y1 = df[df["campaign"] == "Y1"]
@@ -513,6 +557,29 @@ def run_invariants(rows: list[dict], dropped: list[dict], results_dir: Path, log
     order = list(size.index)
     log.check("I10_dataset_order", order == DATASET_ORDER,
               f"descending training size order = {order} (V8 expects {DATASET_ORDER})")
+
+    # --- I12: Y2/Y6 arms match their Y1 counterpart except the budget --------
+    # DC1-I2 compares arms within one campaign; the shorter-training and SPURS@3
+    # arms are compared against Y1 cells, so they must equal those cells on every
+    # key but the declared budget (a silently dropped YAML key shows up here).
+    cross_bad = []
+    cross_checked = 0
+    for (camp, ds, arm, fold), r in by.items():
+        if camp not in Y1_COUNTERPART:
+            continue
+        ref = by.get(("Y1", ds, Y1_COUNTERPART[camp], fold))
+        if ref is None:
+            cross_bad.append((camp, ds, arm, fold, "no Y1 counterpart"))
+            continue
+        cross_checked += 1
+        skip = BOOKKEEPING | DECLARED_FACTORS[camp]
+        a, b = r["_cfg"], ref["_cfg"]
+        for key in sorted(set(a) | set(b)):
+            if key not in skip and a.get(key) != b.get(key):
+                cross_bad.append((camp, ds, arm, fold, key))
+    log.check("I12_y1_counterpart_config", not cross_bad,
+              f"Y2/Y6 config == Y1 counterpart except budget; checked={cross_checked} "
+              f"bad={cross_bad[:5]}")
 
     # --- I11: no torch / transformers ---------------------------------------
     leaked = sorted({"torch", "transformers"} & set(sys.modules))

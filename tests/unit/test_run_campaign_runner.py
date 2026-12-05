@@ -461,7 +461,7 @@ def test_y1_loads_25_shards_cheap_first():
 
 
 def test_no_campaign_is_left_with_a_placeholder():
-    for name in ("y1", "y2", "y3", "y4", "y5"):
+    for name in ("y1", "y2", "y3", "y4", "y5", "y6"):
         assert runner.PLACEHOLDER_MARKER not in runner.load_campaign(name).text
 
 
@@ -514,3 +514,22 @@ def test_modes_per_shard_scales_the_budget():
     """Y1 runs 4 modes per shard; Y2 runs 1, so its declared cost must scale."""
     assert runner.load_campaign("y1").modes_per_shard == 4
     assert runner.load_campaign("y2").modes_per_shard == 1
+
+
+def test_y6_uses_its_per_shard_budget():
+    """y6 mixes jobs per shard, so the first job's mode count cannot scale it."""
+    campaign = runner.load_campaign("y6")
+    assert campaign.budget_is_per_shard
+    assert len(campaign.shards) == 25
+    hours = {s.dataset: s.declared_hours for s in campaign.shards}
+    assert hours == runner.SHARD_HOURS["y6"]
+    # cheap-first still puts the smallest shard first, as the calibration shard.
+    assert runner.order_shards(campaign.shards, "cheap-first")[0].dataset == "reuters90"
+
+
+def test_per_shard_gate_does_not_scale_by_modes():
+    shard = runner.Shard("reuters90", 0, 0.08)
+    # 0.15 h is within 2x of 0.08 h only if the budget is NOT divided by 4.
+    runner.calibration_gate(shard, 0.15 * 3600, 1, no_gate=False, per_shard=True)
+    with pytest.raises(SystemExit):
+        runner.calibration_gate(shard, 0.15 * 3600, 1, no_gate=False)

@@ -90,6 +90,9 @@ CAMPAIGNS: dict[str, str] = {
     "y3": "controls_signal_same_selection.yaml",
     "y4": "controls_random_stratified.yaml",
     "y5": "beta_theta_sweep.yaml",
+    # Review-2 package A: Raw@2 on yelp/dblp + SPURS@3 on all five. Its raw dirs
+    # route into Y2 and its SPURS@3 dirs form Y6 (build_index.py::campaign_of).
+    "y6": "short_budget_bracket.yaml",
 }
 
 # A campaign carrying this marker has an unfilled measured value; the runner
@@ -117,6 +120,21 @@ HOURS_PER_FOLD_4_MODES: dict[str, float] = {
     "agnews": 12.3 / 5,
     "yelp_2013": 65.1 / 5,
     "medline": 151.1 / 5,
+}
+
+# GPU-hours per (dataset, fold) shard, all jobs included, for campaigns whose
+# shards are not 4-mode Y1 shards. Used as-is by the gate (no mode scaling): the
+# mode count of the first job says nothing about a shard that mixes jobs. y6 is
+# predicted from the Y1 timings (Raw@k = overhead + k x Raw@6 epoch, within 1% of
+# the measured Y2 runs; SPURS@3 = SPURS@6 minus half its pure fine-tuning), +10%.
+SHARD_HOURS: dict[str, dict[str, float]] = {
+    "y6": {
+        "reuters90": 0.08,  # SPURS@3 259 s
+        "books": 0.15,      # SPURS@3 509 s
+        "agnews": 0.30,     # SPURS@3 1,022 s
+        "dblp": 0.40,       # Raw@2 800 s + SPURS@3 545 s
+        "yelp_2013": 3.30,  # Raw@2 7,077 s + SPURS@3 4,611 s
+    },
 }
 
 # 130 = SIGINT, 137 = SIGKILL (preemption or the OOM killer), 143 = SIGTERM.
@@ -241,6 +259,8 @@ class Campaign:
     results_dir: str
     shards: list[Shard] = field(default_factory=list)
     modes_per_shard: int = 4
+    # True when declared_hours already covers the whole shard (SHARD_HOURS).
+    budget_is_per_shard: bool = False
 
     @property
     def experiments_root(self) -> Path:
@@ -268,6 +288,7 @@ def load_campaign(short_name: str) -> Campaign:
     # folds come from defaults.folds when set, else 0..n_splits-1.
     default_n_splits = int(defaults.get("n_splits", 10))
     default_folds = defaults.get("folds")
+    shard_hours = SHARD_HOURS.get(short_name)
 
     shards: list[Shard] = []
     for dataset, ds_cfg in (campaign_doc.get("datasets") or {}).items():
@@ -275,7 +296,10 @@ def load_campaign(short_name: str) -> Campaign:
         n_splits = int(ds_cfg.get("n_splits", default_n_splits))
         folds = ds_cfg.get("folds", default_folds)
         fold_ids = [int(f) for f in folds] if folds else list(range(n_splits))
-        hours = HOURS_PER_FOLD_4_MODES.get(dataset, float("nan"))
+        if shard_hours is not None:
+            hours = shard_hours.get(dataset, float("nan"))
+        else:
+            hours = HOURS_PER_FOLD_4_MODES.get(dataset, float("nan"))
         for fold in fold_ids:
             shards.append(Shard(dataset=dataset, fold=fold, declared_hours=hours))
 
@@ -294,6 +318,7 @@ def load_campaign(short_name: str) -> Campaign:
         results_dir=results_dir,
         shards=shards,
         modes_per_shard=modes_per_shard,
+        budget_is_per_shard=shard_hours is not None,
     )
 
 
@@ -671,17 +696,21 @@ def preflight(campaign: Campaign, *, executing: bool) -> None:
 
 
 def calibration_gate(shard: Shard, elapsed_s: float, modes_per_shard: int,
-                     *, no_gate: bool) -> None:
+                     *, no_gate: bool, per_shard: bool = False) -> None:
     """Abort if the first shard overruns its declared budget by 2x.
 
     The first shard is the cheapest one and doubles as the runbook's mandatory
     smoke calibration. If it is far off, the budget table is wrong and the rest of
     the campaign should be rescaled rather than discovered to be over-budget 20
-    hours in.
+    hours in. ``per_shard`` means the declared hours already cover the whole
+    shard (SHARD_HOURS), so they are not scaled by the mode count.
     """
     if no_gate or shard.declared_hours != shard.declared_hours:  # NaN
         return
-    budget_h = shard.declared_hours * (modes_per_shard / 4.0)
+    if per_shard:
+        budget_h = shard.declared_hours
+    else:
+        budget_h = shard.declared_hours * (modes_per_shard / 4.0)
     elapsed_h = elapsed_s / 3600.0
     print(f"  calibration: {elapsed_h:.2f} h vs declared {budget_h:.2f} h")
     if elapsed_h > 2.0 * budget_h:
@@ -796,7 +825,8 @@ def run_campaign(campaign: Campaign, shards: list[Shard], args) -> int:
                         print(f"  OK in {elapsed / 60:.1f} min — marker written")
                         if first_shard:
                             calibration_gate(shard, elapsed, campaign.modes_per_shard,
-                                             no_gate=args.no_gate)
+                                             no_gate=args.no_gate,
+                                             per_shard=campaign.budget_is_per_shard)
                             first_shard = False
                         break
                     kind = "poison"
@@ -907,8 +937,11 @@ def main() -> int:
             print(f"\n[{i}/{len(shards)}] {shard.label}  (declared {budget_txt})")
             print(f"  $ {' '.join(shard_command(campaign, shard))}")
         total = sum(s.declared_hours for s in shards if s.declared_hours == s.declared_hours)
-        print(f"\nDeclared total: ~{total:.1f} GPU-h (4-mode baseline; "
-              f"this campaign runs {campaign.modes_per_shard} mode(s) per shard)")
+        if campaign.budget_is_per_shard:
+            print(f"\nDeclared total: ~{total:.1f} GPU-h (per-shard budget, all jobs)")
+        else:
+            print(f"\nDeclared total: ~{total:.1f} GPU-h (4-mode baseline; "
+                  f"this campaign runs {campaign.modes_per_shard} mode(s) per shard)")
         return 0
 
     preflight(campaign, executing=True)
