@@ -44,6 +44,14 @@ class DiscreteCurriculumBase(BIOISCurriculumBase):
         )
         self._y_build: np.ndarray | None = None
 
+    def _phase_masks(self, r, e, y):
+        """Return the cumulative clean, diverse and hard masks."""
+        return (
+            per_class_low_quantile_mask(e, y, self.q_low),
+            per_class_low_quantile_mask(e, y, self.q_mid),
+            per_class_low_quantile_mask(e, y, self.q_high),
+        )
+
     def _build_phases(self, r, e):
         """Build cumulative phase indices and weights from difficulty signal ``e``."""
         y = self._y_build
@@ -51,11 +59,7 @@ class DiscreteCurriculumBase(BIOISCurriculumBase):
             raise RuntimeError("_y_build not set; call fit() first.")
 
         idx_all = np.arange(len(e))
-        masks = (
-            per_class_low_quantile_mask(e, y, self.q_low),
-            per_class_low_quantile_mask(e, y, self.q_mid),
-            per_class_low_quantile_mask(e, y, self.q_high),
-        )
+        masks = self._phase_masks(r, e, y)
 
         e_mid_per_idx = np.zeros(len(e), dtype=np.float64)
         e_high_per_idx = np.zeros(len(e), dtype=np.float64)

@@ -81,6 +81,8 @@ class BIOISCurriculumBase(CurriculumBase):
         use_text = X_text is not None
 
         history: list[dict] = []
+        trained_mask = np.zeros(len(y), dtype=bool)
+        per_phase_by_class: dict[str, dict[str, int]] = {}
         t0_cl = time.perf_counter()
         metric_eval_total = 0.0
 
@@ -94,6 +96,12 @@ class BIOISCurriculumBase(CurriculumBase):
                 weights,
                 score=self._coverage_score,
             )
+            trained_mask[indices] = True
+            phase_labels, phase_counts = np.unique(y[indices], return_counts=True)
+            per_phase_by_class[str(phase["name"])] = {
+                str(label): int(count)
+                for label, count in zip(phase_labels, phase_counts)
+            }
 
             if has_set_phase:
                 phase_max_len = phase.get("max_length")
@@ -176,6 +184,19 @@ class BIOISCurriculumBase(CurriculumBase):
 
         cl_total = time.perf_counter() - t0_cl
         if recorder is not None:
+            selected_labels, selected_counts = np.unique(y, return_counts=True)
+            recorder.save_phase_membership(
+                total_train_instances=len(y),
+                selected_by_class={
+                    str(label): int(count)
+                    for label, count in zip(selected_labels, selected_counts)
+                },
+                per_phase_by_class=per_phase_by_class,
+                never_trained_by_class={
+                    str(label): int(np.count_nonzero((y == label) & ~trained_mask))
+                    for label in selected_labels
+                },
+            )
             recorder.log_timing("model_train_time_s", cl_total)
             recorder.log_timing("metric_eval_time_s", metric_eval_total)
 

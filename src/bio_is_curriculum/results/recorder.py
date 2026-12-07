@@ -150,6 +150,30 @@ class RunRecorder:
         with open(self.path("instance_selection.json"), "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2)
 
+    def save_phase_membership(
+        self,
+        *,
+        total_train_instances: int,
+        selected_by_class: dict,
+        per_phase_by_class: dict,
+        never_trained_by_class: dict,
+    ) -> None:
+        """Save effective curriculum exposure counts by class."""
+        def as_counts(counts: dict) -> dict[str, int]:
+            return {str(k): int(v) for k, v in counts.items()}
+
+        payload = {
+            "total_train_instances": int(total_train_instances),
+            "selected_by_class": as_counts(selected_by_class),
+            "per_phase_by_class": {
+                str(phase): as_counts(counts)
+                for phase, counts in per_phase_by_class.items()
+            },
+            "never_trained_by_class": as_counts(never_trained_by_class),
+        }
+        with open(self.path("phase_membership.json"), "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2)
+
     def save_predictions(
         self,
         y_true: np.ndarray,

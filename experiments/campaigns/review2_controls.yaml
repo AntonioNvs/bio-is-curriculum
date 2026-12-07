@@ -1,0 +1,100 @@
+# Review-2 follow-up controls: close the Reuters-90 cost bracket and isolate
+# scheduling and final-quantile exposure effects.
+#
+# The G-F2 criterion and paired bootstrap were committed before the December
+# runs. This campaign adds only the already-named Raw@3 R+ on Reuters-90; it does
+# not define a new decision rule. The two curriculum controls are diagnostics.
+#
+# J1: Raw@3 on Reuters-90 closes the only pending SPURS@6 G-F2 bracket.
+# J2: random phase order on Yelp/DBLP, preserving the BIOIS eligible set and
+#     per-class phase quotas (selection, exposure, and length caps held fixed).
+# J3: q_high=1.0 sensitivity on Books/Reuters-90; phase_membership.json records
+#     effective per-class exposure after rare-class pinning and coverage.
+#
+# Keep this separate from short_budget_bracket.yaml: the runner's completion
+# markers are campaign-scoped, and an appended job could be skipped for shards
+# already marked complete.
+#
+# RunPod: from the repository root, first run scripts/pod_bootstrap.sh or source
+# /workspace/env.sh, then: uv run python scripts/run_campaign.py --campaign y7.
+# The bootstrap sets BIO_IS_IN_DOCKER=1 / CUDA_VISIBLE_DEVICES; this is required
+# even with --no-docker, or the CLI may pin GPU 7 and silently train on CPU.
+# Do not launch training locally.
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: review2_controls
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - hard_slice_macro_f1
+      - n_train_instances
+      - n_removed
+      - is_reduction
+      - train_time_s
+      - total_time
+
+  datasets:
+    reuters90: { n_splits: 5 }
+    books: { n_splits: 5 }
+    dblp: { n_splits: 5 }
+    yelp_2013: { n_splits: 5 }
+
+  defaults:
+    model: modernbert
+    hf_model: answerdotai/ModernBERT-base
+    folds: [0, 1, 2, 3, 4]
+    random_state: 42
+    instance_selection:
+      beta: 0.3
+      theta: 0.2
+    curriculum:
+      method: biois_discrete
+      q_low: 0.3
+      q_mid: 0.6
+      q_high: 0.95
+      beta: 0.5
+      margin_weight: 0.6
+      entropy_weight: 0.4
+      length_weight: 0.25
+      noise_weight_phases: [hard]
+      phase_max_lengths: [96, 160, 256]
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      epochs_per_phase: 2
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    # J1 — already-pre-registered Raw@3 R+ for the Reuters-90 G-F2 bracket.
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        training.epochs: [3]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_raw_ep{epochs}"
+
+    # J2 — random order, exact BIOIS final eligible set and per-class quotas.
+    - datasets: [yelp_2013, dblp]
+      modes: [is_cl]
+      matrix:
+        curriculum.method: [random_discrete_fixed]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_sel_random_fixed"
+
+    # J3 — final-quantile sensitivity; membership artifact measures effective
+    # examples entering at least one phase after balancing.
+    - datasets: [books, reuters90]
+      modes: [is_cl]
+      matrix:
+        curriculum.q_high: [1.0]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_sel_q100"

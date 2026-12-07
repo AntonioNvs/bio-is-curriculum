@@ -93,7 +93,14 @@ V5_RETENTION = {
 V5_Y4_FRACTION = {"agnews": 0.6831, "books": 0.6596, "reuters90": 0.637}
 
 Y2_ARMS = ["raw_ep2", "raw_ep4"]
-Y3_ARMS = ["sel_composite", "sel_entropy_only", "sel_margin_only", "sel_random_phases"]
+Y3_ARMS = {
+    "sel_composite": ("agnews", "books", "reuters90"),
+    "sel_entropy_only": ("agnews", "books", "reuters90"),
+    "sel_margin_only": ("agnews", "books", "reuters90"),
+    "sel_random_phases": ("agnews", "books", "reuters90"),
+    "sel_random_fixed": ("yelp_2013", "dblp"),
+    "sel_q100": ("books", "reuters90"),
+}
 Y4_ARM_BY_DATASET = {
     "agnews": "raw_rand0.6831",
     "books": "raw_rand0.6596",
@@ -104,14 +111,17 @@ Y5_ARMS = [f"sweep_b{b}_t{t}" for b in ("0.1", "0.3", "0.5") for t in ("0.0", "0
 # Review-2 (the advisor's short-training question): shorter-training cells on top
 # of Y2, and SPURS@3 (one epoch per phase) as family Y6.  A package's cells are
 # expected only once any of them has landed, so the index stays valid while the
-# runs are pending and a partly-landed package fails I1a.  Package A is
-# short_budget_bracket.yaml; B1-B3 are launched only if gate G-F2 needs them.
+# runs are pending and a partly-landed package fails I1a. Package A is
+# short_budget_bracket.yaml; B1-B3 close the measured-cost bracket as needed;
+# package C contains the advisor's fixed-set ordering and q_high sensitivity.
 REVIEW2_PACKAGES = {
     "A": [("Y2", ds, "raw_ep2") for ds in ("yelp_2013", "dblp")]
          + [("Y6", ds, "spurs_epp1") for ds in DATASET_ORDER],
     "B1": [("Y2", ds, "raw_ep3") for ds in ("yelp_2013", "dblp")],
     "B2": [("Y2", ds, "raw_ep1") for ds in DATASET_ORDER],
     "B3": [("Y2", "reuters90", "raw_ep3")],
+    "C": [("Y3", ds, "sel_random_fixed") for ds in ("yelp_2013", "dblp")]
+         + [("Y3", ds, "sel_q100") for ds in ("books", "reuters90")],
 }
 REVIEW2_CELLS = {cell for cells in REVIEW2_PACKAGES.values() for cell in cells}
 # The Y1 arm each review-2 family must match on every non-budget key (I12).
@@ -122,7 +132,10 @@ Y1_COUNTERPART = {"Y2": "raw", "Y6": "is_cl"}
 DECLARED_FACTORS = {
     "Y1": {"mode"},
     "Y2": {"epochs"},
-    "Y3": {"curriculum_method", "curriculum_margin_weight", "curriculum_entropy_weight"},
+    "Y3": {
+        "curriculum_method", "curriculum_q",
+        "curriculum_margin_weight", "curriculum_entropy_weight",
+    },
     "Y4": set(),
     "Y5": {"beta", "theta"},
     "Y6": {"epochs", "epochs_per_phase"},
@@ -192,7 +205,11 @@ def expected_cells(observed: set[tuple[str, str, str, int]] | None = None
         for arm in Y2_ARMS:
             for f in range(5):
                 cells.add(("Y2", ds, arm, f))
-        for arm in Y3_ARMS:
+        for arm, datasets in Y3_ARMS.items():
+            if ds not in datasets:
+                continue
+            if arm in ("sel_random_fixed", "sel_q100") and "C" not in landed_packages(observed or set()):
+                continue
             for f in range(5):
                 cells.add(("Y3", ds, arm, f))
         for f in range(5):

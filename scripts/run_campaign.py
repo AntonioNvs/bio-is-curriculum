@@ -93,6 +93,8 @@ CAMPAIGNS: dict[str, str] = {
     # Review-2 package A: Raw@2 on yelp/dblp + SPURS@3 on all five. Its raw dirs
     # route into Y2 and its SPURS@3 dirs form Y6 (build_index.py::campaign_of).
     "y6": "short_budget_bracket.yaml",
+    # Review-2 package B3 plus the fixed-set random-order and q_high=1.0 controls.
+    "y7": "review2_controls.yaml",
 }
 
 # A campaign carrying this marker has an unfilled measured value; the runner
@@ -134,6 +136,12 @@ SHARD_HOURS: dict[str, dict[str, float]] = {
         "agnews": 0.30,     # SPURS@3 1,022 s
         "dblp": 0.40,       # Raw@2 800 s + SPURS@3 545 s
         "yelp_2013": 3.30,  # Raw@2 7,077 s + SPURS@3 4,611 s
+    },
+    "y7": {
+        "reuters90": 0.26,  # Raw@3 425 s + q_high=1.0 ~403 s, with margin
+        "books": 0.27,      # q_high=1.0 ~875 s, with margin
+        "dblp": 0.29,       # fixed-set random phases ~928 s, with margin
+        "yelp_2013": 2.38,  # fixed-set random phases ~7,775 s, with margin
     },
 }
 

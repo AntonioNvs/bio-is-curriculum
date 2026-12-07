@@ -135,6 +135,31 @@ def build_comparisons(available: set[tuple[str, str, str]] | None = None) -> lis
         c.append(dict(comparison=f"EntropyOnly-Composite/{ds}", kind="paired", gate="G-D",
                       a=("Y3", ds, "sel_entropy_only"), b=("Y3", ds, "sel_composite"),
                       role_a="EntropyOnly", role_b="Composite"))
+    # Review-2 diagnostics: no new gate is declared for these contrasts. The
+    # fixed-set random arm isolates phase order on the two datasets requested by
+    # the advisor; q_high=1.0 isolates final-quantile sensitivity.
+    if available is not None:
+        for ds in ("yelp_2013", "dblp"):
+            fixed = ("Y3", ds, "sel_random_fixed")
+            spurs = ("Y1", ds, "is_cl")
+            if fixed in available and spurs in available:
+                c.append(dict(comparison=f"FixedSet-RandomPhases-SPURS/{ds}",
+                              kind="paired", gate="", a=fixed, b=spurs,
+                              role_a="Random phases, fixed set", role_b="SPURS"))
+
+        for ds in ("books", "reuters90"):
+            q100 = ("Y3", ds, "sel_q100")
+            composite = ("Y3", ds, "sel_composite")
+            spurs = ("Y1", ds, "is_cl")
+            if q100 in available and composite in available:
+                c.append(dict(comparison=f"Q100-Composite/{ds}", kind="paired",
+                              gate="", a=q100, b=composite,
+                              role_a="q_high=1.0", role_b="q_high=0.95"))
+            if q100 in available and spurs in available:
+                c.append(dict(comparison=f"Q100-SPURS/{ds}", kind="paired",
+                              gate="", a=q100, b=spurs,
+                              role_a="q_high=1.0", role_b="SPURS"))
+
     for ds in Y5_DATASETS:
         # G-H: theta>0 vs theta=0 at each beta (primary, Books).
         for beta in BETAS:
