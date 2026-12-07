@@ -137,7 +137,7 @@ def draw(pts: pd.DataFrame, adjusted: bool) -> plt.Figure:
         ax.xaxis.set_minor_locator(mticker.NullLocator())
         ax.grid(True, which="major", axis="both")
         ax.margins(y=0.18)
-    axes[0].set_ylabel("Macro-F1 (fold mean $\\pm$95\\% CI)")
+    axes[0].set_ylabel("Macro-F1 (fold mean $\\pm$95% CI)")
 
     handles = [
         mlines.Line2D([], [], marker=_style.SHAPE[l], linestyle="none",

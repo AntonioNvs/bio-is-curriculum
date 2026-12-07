@@ -155,7 +155,7 @@ def draw(data: dict, hard: bool) -> plt.Figure:
         ax.grid(True, which="major", axis="both")
         ax.margins(y=0.16)
 
-    axes[0].set_ylabel("Macro-F1 (fold mean $\\pm$95\\% CI)")
+    axes[0].set_ylabel("Macro-F1 (fold mean $\\pm$95% CI)")
 
     # Compact key: the 9-cell grid is read as colour (beta) x marker (theta),
     # so it needs 6 entries, not one per cell.

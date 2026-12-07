@@ -152,8 +152,8 @@ def draw(agg: pd.DataFrame, hard: bool) -> plt.Figure:
         ax.grid(True, which="major", axis="both")
         ax.margins(y=0.22)
 
-    axes[0].set_ylabel("Macro-F1 (fold mean $\\pm$95\\% CI)")
-    axes[3].set_ylabel("Macro-F1 (fold mean $\\pm$95\\% CI)")
+    axes[0].set_ylabel("Macro-F1 (fold mean $\\pm$95% CI)")
+    axes[3].set_ylabel("Macro-F1 (fold mean $\\pm$95% CI)")
 
     # Last cell: series legend (replaces the 6th panel).
     leg_ax = axes[5]
