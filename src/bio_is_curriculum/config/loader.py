@@ -41,7 +41,7 @@ def merge_yaml_to_experiment_config(yaml_cfg: dict) -> ExperimentConfig:
 
     t_cfg = yaml_cfg.get("training", {})
     training_keys = (
-        "epochs", "epochs_per_phase", "batch_size", "eval_batch_size",
+        "epochs", "epochs_per_phase", "max_steps", "batch_size", "eval_batch_size",
         "max_length", "lr", "weight_decay", "warmup_ratio", "imbalance_method",
         "effective_num_beta", "dist_bal_tau", "dist_bal_logit_bias",
         "aug_target_min_count", "aug_ratio", "aug_random_swap", "aug_random_delete",

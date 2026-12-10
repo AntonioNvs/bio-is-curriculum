@@ -185,6 +185,7 @@ class ModernBertModel(CurriculumModel):
         model_name: str = "answerdotai/ModernBERT-base",
         num_labels: int | None = None,
         epochs_per_stage: int = 2,
+        max_steps: int | None = None,
         batch_size: int = 32,
         eval_batch_size: int = 64,
         max_length: int = 256,
@@ -207,6 +208,7 @@ class ModernBertModel(CurriculumModel):
         self.model_name = model_name
         self.num_labels = num_labels
         self.epochs_per_stage = epochs_per_stage
+        self.max_steps = max_steps
         self.batch_size = batch_size
         self.eval_batch_size = eval_batch_size
         self.max_length = max_length
@@ -358,6 +360,8 @@ class ModernBertModel(CurriculumModel):
             )
 
         total_steps = len(loader) * self.epochs_per_stage
+        if self.max_steps is not None:
+            total_steps = min(total_steps, self.max_steps)
         warmup_steps = max(1, int(total_steps * self.warmup_ratio))
 
         decay_params = []
@@ -382,6 +386,7 @@ class ModernBertModel(CurriculumModel):
         )
 
         self._model.train()
+        done = False
         for epoch in range(self.epochs_per_stage):
             epoch_loss = 0.0
             for batch in tqdm(loader, desc=f"[{self._current_phase}] epoch {epoch + 1}/{self.epochs_per_stage}", leave=False):
@@ -424,6 +429,10 @@ class ModernBertModel(CurriculumModel):
                         "compute_proxy": self._compute_proxy(),
                     })
 
+                if self.max_steps is not None and self.global_step_ >= total_steps:
+                    done = True
+                    break
+
             if X_val is not None and y_val is not None and len(y_val) > 0:
                 val_proba = self.predict_proba(X_val)
                 val_preds = np.argmax(val_proba, axis=1)
@@ -452,6 +461,9 @@ class ModernBertModel(CurriculumModel):
                         "avg_seq_len": self._avg_seq_len(),
                         "compute_proxy": self._compute_proxy(),
                     })
+
+            if done:
+                break
 
         return self
 

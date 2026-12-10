@@ -77,6 +77,7 @@ class ExperimentConfig:
     train_fraction: float = DEFAULTS["train_fraction"]
     epochs: int = DEFAULTS["epochs"]
     epochs_per_phase: int = DEFAULTS["epochs_per_phase"]
+    max_steps: int | None = DEFAULTS["max_steps"]
     batch_size: int = DEFAULTS["batch_size"]
     eval_batch_size: int = DEFAULTS["eval_batch_size"]
     max_length: int = DEFAULTS["max_length"]

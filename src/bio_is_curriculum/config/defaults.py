@@ -15,6 +15,7 @@ DEFAULTS: dict = {
     "theta": 0.2,
     "epochs": 6,
     "epochs_per_phase": 2,
+    "max_steps": None,
     "batch_size": 32,
     "eval_batch_size": 64,
     "max_length": 256,

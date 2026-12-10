@@ -95,6 +95,8 @@ CAMPAIGNS: dict[str, str] = {
     "y6": "short_budget_bracket.yaml",
     # Review-2 package B3 plus the fixed-set random-order and q_high=1.0 controls.
     "y7": "review2_controls.yaml",
+    # Budget-matched Raw on Reuters-90: full data at SPURS's total time (incl. probe).
+    "y8": "raw_budget_reuters90.yaml",
 }
 
 # A campaign carrying this marker has an unfilled measured value; the runner
@@ -142,6 +144,9 @@ SHARD_HOURS: dict[str, dict[str, float]] = {
         "books": 0.27,      # q_high=1.0 ~875 s, with margin
         "dblp": 0.29,       # fixed-set random phases ~928 s, with margin
         "yelp_2013": 2.38,  # fixed-set random phases ~7,775 s, with margin
+    },
+    "y8": {
+        "reuters90": 0.12,  # Raw@budget ~840 steps ≈ 400 s, with margin
     },
 }
 

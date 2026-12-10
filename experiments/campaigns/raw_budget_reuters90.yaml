@@ -1,0 +1,62 @@
+# Raw at SPURS's total-time budget (incl. probe) on Reuters-90 — same-budget control.
+#
+# WHY THIS EXISTS
+# The G-F2 bracket for Reuters-90 is: SPURS beats Raw@2 (R-) but loses to Raw@3
+# (R+) beyond delta, and SPURS's time (398 s) sits between the two (289 / 426 s).
+# This runs full-data Raw at exactly SPURS's per-fold budget so the comparison is
+# cost-matched without interpolating the Raw@2..Raw@3 curve.
+#
+# BUDGET
+# max_steps = 840 ~= (SPURS mean total 397.6 s - 26 s Raw overhead) / 0.444 s/step,
+# i.e. ~2.8 epochs. epochs: 3 is nominal so max_steps binds (840 < 3 x 299 = 897).
+# The LR schedule is unchanged (AdamW, lr 2e-5, warmup_ratio 0.06): with
+# total_steps capped at 840, warmup = int(840 x 0.06) = 50 steps and linear decay
+# to 0 over the remaining steps — identical shape to Raw@2/@3, only a shorter cap.
+#
+# RunPod: pods have no Docker daemon, so ALWAYS pass --no-docker (the runner does).
+# First run scripts/pod_bootstrap.sh (or source /workspace/env.sh) so
+# BIO_IS_IN_DOCKER=1 / CUDA_VISIBLE_DEVICES are set; otherwise the CLI may pin
+# GPU 7 and silently train on CPU. Do not launch training locally.
+#
+# COST: 5 folds x ~400 s = ~0.6 GPU-h.
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: raw_budget_reuters90
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - train_time_s
+      - total_time
+
+  datasets:
+    reuters90: { n_splits: 5 }
+
+  defaults:
+    model: modernbert
+    hf_model: answerdotai/ModernBERT-base
+    folds: [0, 1, 2, 3, 4]
+    random_state: 42
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      epochs: 3
+      epochs_per_phase: 2
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    - modes: [raw]
+      matrix:
+        training.max_steps: [840]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_raw_budget"

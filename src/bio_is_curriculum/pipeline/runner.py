@@ -70,6 +70,7 @@ def _build_model(cfg: ExperimentConfig, recorder: RunRecorder):
         return ModernBertModel(
             model_name=cfg.hf_model,
             epochs_per_stage=cfg.epochs_per_phase,
+            max_steps=cfg.max_steps,
             batch_size=cfg.batch_size,
             eval_batch_size=cfg.eval_batch_size,
             max_length=cfg.max_length,

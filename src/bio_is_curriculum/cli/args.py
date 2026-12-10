@@ -131,6 +131,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--train-fraction", dest="train_fraction", type=float, default=1.0)
     p.add_argument("--epochs", type=int, default=6)
     p.add_argument("--epochs-per-phase", dest="epochs_per_phase", type=int, default=2)
+    p.add_argument("--max-steps", dest="max_steps", type=int, default=None)
     p.add_argument("--batch-size", dest="batch_size", type=int, default=32)
     p.add_argument("--eval-batch-size", dest="eval_batch_size", type=int, default=64)
     p.add_argument("--max-length", dest="max_length", type=int, default=256)

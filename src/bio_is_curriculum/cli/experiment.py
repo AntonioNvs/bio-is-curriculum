@@ -95,6 +95,8 @@ def _build_cli_args(cfg, mode: str, fold: int, experiment_id: str) -> list[str]:
         "--spdcl-anneal-epochs", str(cfg.spdcl_anneal_epochs),
         "--cuda-device-id", str(cfg.cuda_device_id),
     ]
+    if cfg.max_steps is not None:
+        args += ["--max-steps", str(cfg.max_steps)]
     if cfg.spdcl_curriculum_epochs is not None:
         args += ["--spdcl-curriculum-epochs", str(cfg.spdcl_curriculum_epochs)]
     if cfg.spdcl_norm_subsample is not None:
