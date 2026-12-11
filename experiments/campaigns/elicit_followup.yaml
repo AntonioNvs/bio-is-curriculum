@@ -1,0 +1,153 @@
+# Elicit follow-up (advisor, 11/12/2026) — Reuters-90 seed robustness + Books budget.
+#
+# WHY THIS EXISTS
+# paper/reports/SPURS_Elicit_justificativa_Antonio.pdf asks for two GPU items:
+#   04  Reuters-90: does the inversion depend on the TRAINING seed? The paired
+#       bootstrap only covers test-instance noise for models already trained.
+#       Repeat SPURS, Raw@2 and Raw-840 with two new training seeds on the same
+#       five folds, keeping SPURS's selection and Raw-840's 840-step cap FIXED.
+#   05  Books: what happens when full-data training uses SPURS's time? Raw@2
+#       (740 s) is cheaper than SPURS (864 s) and already within delta; this runs
+#       Raw at SPURS's own budget, with the cap fixed from timings alone.
+#
+# TRAINING SEED, NOT random_state
+# random_state drives the train/val split, the BIO-IS fit, upsampling and the
+# curriculum as well as the model, so changing it would change the selection and
+# the validation split. train_seed reaches ONLY the ModernBERT model (init,
+# dropout, shuffle; runner.py::_build_model) and falls back to random_state when
+# unset. random_state stays 42, so selection, phases and split are identical to
+# the seed-42 arms (Y1 SPURS, Y2 Raw@2, y8 Raw-840), which act as the third seed.
+# The model seeds each fit_stage with seed + call index (42, 43, 44 for SPURS), so
+# the new seeds sit far from that range: 1042 and 2042.
+#
+# BOOKS CAP — derived from timing logs only, no F1 consulted
+#   SPURS (Y1 is_cl) mean total_run_time_s      864.1 s
+#   Raw@2 (Y2) mean model_train_time_s          670.2 s for 1,512 steps -> 0.4432 s/step
+#   Raw@2 overhead (total - train)               69.8 s
+#   max_steps = (864.1 - 69.8) / 0.4432 = 1,792  (2-point fit with Raw@4: 1,791.5)
+# -> 1790 (~2.37 epochs of 756 steps). Same rule as y8 (raw_budget_reuters90.yaml),
+# which landed 1.7% under its target (390.8 vs 397.6 s), so report the realized
+# time. epochs: 3 is nominal so max_steps binds (1790 < 3 x 756 = 2268); the LR
+# schedule spans the capped total (warmup int(1790 x 0.06) = 107, linear decay).
+#
+# PRE-REGISTERED READING (committed before launch; same pooled paired bootstrap,
+# B=10,000, seed 42, 90% CI, delta=0.01, arms paired within a training seed)
+#   04  reported per seed (42, 1042, 2042), never only pooled. The Reuters
+#       inversion REPLICATES iff Delta(SPURS - Raw-840) < 0 for all three seeds AND
+#       CI_high < 0 for at least two. "SPURS beats Raw@2" replicates iff CI_low > 0
+#       for all three seeds. Anything else is reported as seed-dependent.
+#   05  Delta(SPURS - Raw-budget) with its CI against delta, overall and per
+#       frequency tercile (same groups as tab_per_class). Reported even if no
+#       inversion appears.
+#
+# CONFIG: identical to Y1 (factorial_matched_2x2.yaml) except epochs / max_steps /
+# train_seed, pinned by tests/unit/test_controls_campaigns.py.
+#
+# ROUTING (analysis): suffixes _s{seed}_spurs, _s{seed}_raw_ep2, _s{seed}_raw_budget
+# and Books' _raw_budget. NONE is routed by build_index.py::campaign_of yet (it
+# returns None for them, so the dirs are silently ignored) — wire them in before
+# reading results.
+#
+# COST (measured timings): 35 runs
+#   reuters90  5 folds x 2 seeds x (SPURS 398 + Raw@2 289 + Raw-840 391 s) = 3.0 GPU-h
+#   books      5 folds x Raw-budget ~864 s                                 = 1.2 GPU-h
+# 10 shards (reuters90 ~0.6 h, books ~0.24 h). One pod per fold: ~50 min wall.
+#
+# RunPod: pods have no Docker daemon, so ALWAYS pass --no-docker (the runner does).
+# First run scripts/pod_bootstrap.sh so BIO_IS_IN_DOCKER=1 / CUDA_VISIBLE_DEVICES
+# are set; otherwise the CLI may pin GPU 7 and silently train on CPU. Do not
+# launch training locally.
+#
+# Run:     uv run python scripts/run_campaign.py --campaign y9
+# Dry-run: uv run python scripts/run_campaign.py --campaign y9 --dry-run
+#          uv run bio-experiment experiments/campaigns/elicit_followup.yaml \
+#            --no-docker --dry-run
+# Stop the pod afterwards: bash scripts/stop_pod.sh
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: elicit_followup
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - hard_slice_macro_f1
+      - n_train_instances
+      - n_removed
+      - is_reduction
+      - train_time_s
+      - total_time
+
+  datasets:
+    reuters90: { n_splits: 5 }
+    books: { n_splits: 5 }
+
+  defaults:
+    model: modernbert
+    hf_model: answerdotai/ModernBERT-base
+    folds: [0, 1, 2, 3, 4]
+    random_state: 42
+    instance_selection:
+      beta: 0.3
+      theta: 0.2
+    curriculum:
+      method: biois_discrete
+      q_low: 0.3
+      q_mid: 0.6
+      q_high: 0.95
+      beta: 0.5
+      margin_weight: 0.6
+      entropy_weight: 0.4
+      length_weight: 0.25
+      noise_weight_phases: [hard]
+      phase_max_lengths: [96, 160, 256]
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      # epochs is intentionally absent: each job's matrix sets its budget.
+      epochs_per_phase: 2
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    # 04 — SPURS@6 (Y1 is_cl) under two new training seeds.
+    - datasets: [reuters90]
+      modes: [is_cl]
+      matrix:
+        train_seed: [1042, 2042]
+        training.epochs: [6]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_spurs"
+
+    # 04 — Raw@2 (Y2) under the same seeds.
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        train_seed: [1042, 2042]
+        training.epochs: [2]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_raw_ep{epochs}"
+
+    # 04 — Raw-840 (y8) under the same seeds; the cap stays 840, not re-measured.
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        train_seed: [1042, 2042]
+        training.epochs: [3]
+        training.max_steps: [840]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_raw_budget"
+
+    # 05 — Books Raw at SPURS's 864 s (seed 42, like every other Books arm).
+    - datasets: [books]
+      modes: [raw]
+      matrix:
+        training.epochs: [3]
+        training.max_steps: [1790]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_raw_budget"

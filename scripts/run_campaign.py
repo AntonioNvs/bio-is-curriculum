@@ -97,6 +97,11 @@ CAMPAIGNS: dict[str, str] = {
     "y7": "review2_controls.yaml",
     # Budget-matched Raw on Reuters-90: full data at SPURS's total time (incl. probe).
     "y8": "raw_budget_reuters90.yaml",
+    # Elicit follow-up: Reuters-90 SPURS/Raw@2/Raw-840 x 2 training seeds (selection
+    # fixed) + Books Raw at SPURS's total time.
+    "y9": "elicit_followup.yaml",
+    # Optional sixth dataset: Raw@2 on Medline, SPURS's cheaper neighbour there.
+    "y10": "raw_ep2_medline.yaml",
 }
 
 # A campaign carrying this marker has an unfilled measured value; the runner
@@ -147,6 +152,13 @@ SHARD_HOURS: dict[str, dict[str, float]] = {
     },
     "y8": {
         "reuters90": 0.12,  # Raw@budget ~840 steps ≈ 400 s, with margin
+    },
+    "y9": {
+        "reuters90": 0.66,  # 2 seeds x (SPURS 398 + Raw@2 289 + Raw-840 391 s) = 2,154 s
+        "books": 0.26,      # Raw@budget 1790 steps ≈ 864 s
+    },
+    "y10": {
+        "medline": 5.60,    # Raw@2 ≈ 1,557 + 50,378 / 3 = 18,350 s
     },
 }
 

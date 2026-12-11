@@ -192,6 +192,79 @@ def test_y6_matches_y1_except_the_budget():
             assert not diff, f"{batch.experiment_id}: differs from Y1 on {sorted(diff)}"
 
 
+def _y9_by_suffix():
+    batches = _expand("elicit_followup.yaml")
+    return batches, {b.experiment_id.split(f"{TIMESTAMP}_", 1)[1]: b for b in batches}
+
+
+def test_y9_expands_to_seed_replicates_and_the_books_budget():
+    batches, by_suffix = _y9_by_suffix()
+    assert len(batches) == 7  # 3 arms x 2 seeds on reuters90 + 1 on books
+    assert set(by_suffix) == {
+        "s1042_spurs", "s2042_spurs",
+        "s1042_raw_ep2", "s2042_raw_ep2",
+        "s1042_raw_budget", "s2042_raw_budget",
+        "raw_budget",
+    }
+    for suffix, batch in by_suffix.items():
+        assert batch.dataset == ("books" if suffix == "raw_budget" else "reuters90")
+        assert batch.folds == [0, 1, 2, 3, 4]
+
+
+def test_y9_budget_and_seed_keys_reach_the_config():
+    """A dropped key would silently rerun the seed-42 arm or an uncapped Raw@3."""
+    _, by_suffix = _y9_by_suffix()
+    for seed in (1042, 2042):
+        spurs = by_suffix[f"s{seed}_spurs"]
+        assert spurs.modes == ["is_cl"]
+        assert (spurs.run.train_seed, spurs.run.epochs, spurs.run.max_steps) == (seed, 6, None)
+
+        raw2 = by_suffix[f"s{seed}_raw_ep2"]
+        assert raw2.modes == ["raw"]
+        assert (raw2.run.train_seed, raw2.run.epochs, raw2.run.max_steps) == (seed, 2, None)
+
+        capped = by_suffix[f"s{seed}_raw_budget"]
+        assert capped.modes == ["raw"]
+        assert (capped.run.train_seed, capped.run.epochs, capped.run.max_steps) == (seed, 3, 840)
+
+    books = by_suffix["raw_budget"]
+    assert books.modes == ["raw"]
+    assert (books.run.train_seed, books.run.epochs, books.run.max_steps) == (None, 3, 1790)
+
+
+def test_y9_keeps_the_selection_seed_and_matches_y1():
+    """Selection must be frozen: random_state stays 42 and every other knob is Y1's."""
+    from dataclasses import asdict
+
+    y1 = {b.dataset: b for b in _expand("factorial_matched_2x2.yaml")}
+    batches, _ = _y9_by_suffix()
+    ignore = {"epochs", "max_steps", "train_seed", "experiment_id", "timestamp", "run_id"}
+    for batch in batches:
+        assert batch.run.random_state == 42
+        ref = asdict(y1[batch.dataset].run)
+        got = asdict(batch.run)
+        diff = {k for k in set(ref) | set(got) if k not in ignore and ref.get(k) != got.get(k)}
+        assert not diff, f"{batch.experiment_id}: differs from Y1 on {sorted(diff)}"
+
+
+def test_y10_is_raw2_on_medline_matching_y1_medline():
+    from dataclasses import asdict
+
+    batches = _expand("raw_ep2_medline.yaml")
+    assert len(batches) == 1
+    batch = batches[0]
+    assert batch.dataset == "medline"
+    assert batch.modes == ["raw"]
+    assert batch.experiment_id.endswith("_raw_ep2")
+    assert batch.run.epochs == 2
+
+    ref = asdict(_expand("factorial_matched_medline.yaml")[0].run)
+    got = asdict(batch.run)
+    ignore = {"epochs", "experiment_id", "timestamp", "run_id"}
+    diff = {k for k in set(ref) | set(got) if k not in ignore and ref.get(k) != got.get(k)}
+    assert not diff, f"differs from y1-medline on {sorted(diff)}"
+
+
 def test_y4_is_no_longer_a_placeholder():
     """The runner refuses any campaign still carrying the marker.
 

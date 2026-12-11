@@ -1,0 +1,91 @@
+# Raw@2 on Medline — the sixth dataset's short-training neighbour (optional).
+#
+# WHY THIS EXISTS
+# The advisor's Elicit follow-up (11/12/2026): "Se sobrar GPU após Books, Raw@2
+# em Medline completa a sexta base." The matched Medline factorial (y1-medline)
+# landed, but no shorter full-data run exists there, so the G-F2 bracket cannot
+# be evaluated on Medline. Run this only after y9, and only if budget remains.
+#
+# WHY Raw@2 (and not Raw@3)
+# By the measured y1-medline timings (5-fold means), Raw@2 is SPURS's cheaper
+# neighbour R-:
+#   Raw@6 total 51,935 s = overhead 1,557 s + train 50,378 s
+#   Raw@2 predicted = 1,557 + 50,378 / 3 = 18,350 s  <  SPURS 21,740 s
+# Raw@3 (~26,700 s) would be R+, and only matters if SPURS beats Raw@2.
+#
+# SEPARATE CAMPAIGN, NOT EXTRA JOBS IN y9: run_campaign.py marks a (dataset, fold)
+# shard done once per campaign, and a Medline shard is ~5 h, so it is budgeted,
+# launched and resumed on its own.
+#
+# CONFIG: identical to factorial_matched_medline.yaml except epochs. The
+# _raw_ep{epochs} suffix routes the dirs into Y2 next to the other Raw@2 arms
+# (build_index.py::campaign_of), BUT DATASET_ORDER has no medline entry, so the
+# cells arrive as "extra" until the analysis is taught about Medline.
+#
+# POD PREREQUISITE: scripts/pod_bootstrap.sh defaults DATASETS to the five
+# matched datasets, which EXCLUDES medline. Bootstrap with it:
+#   DATASETS="medline" bash scripts/pod_bootstrap.sh
+#
+# COST: 5 folds x ~18,350 s = ~25.5 GPU-h; ~5.1 h wall with one pod per fold.
+#
+# RunPod: ALWAYS --no-docker (the runner does). Do not launch training locally.
+#
+# Run:     uv run python scripts/run_campaign.py --campaign y10
+# Dry-run: uv run python scripts/run_campaign.py --campaign y10 --dry-run
+# Stop the pod afterwards: bash scripts/stop_pod.sh
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: raw_ep2_medline
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - hard_slice_macro_f1
+      - train_time_s
+      - total_time
+
+  datasets:
+    medline: { n_splits: 5 }
+
+  defaults:
+    model: modernbert
+    hf_model: answerdotai/ModernBERT-base
+    folds: [0, 1, 2, 3, 4]
+    random_state: 42
+    instance_selection:
+      beta: 0.3
+      theta: 0.2
+    curriculum:
+      method: biois_discrete
+      q_low: 0.3
+      q_mid: 0.6
+      q_high: 0.95
+      beta: 0.5
+      margin_weight: 0.6
+      entropy_weight: 0.4
+      length_weight: 0.25
+      noise_weight_phases: [hard]
+      phase_max_lengths: [96, 160, 256]
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      # epochs is intentionally absent: the matrix is the only source of truth.
+      epochs_per_phase: 2
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    - modes: [raw]
+      matrix:
+        training.epochs: [2]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_raw_ep{epochs}"
