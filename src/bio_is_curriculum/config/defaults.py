@@ -10,6 +10,10 @@ DEFAULTS: dict = {
     "results_dir": "results",
     "data_dir": "datasets",
     "random_state": 42,
+    # Seed of the fine-tuned model only (init, dropout, shuffle). None = random_state.
+    # The split, BIO-IS fit and curriculum stay on random_state, so changing it
+    # repeats training over the same selection.
+    "train_seed": None,
     "hard_slice_quantile": 0.8,
     "beta": 0.3,
     "theta": 0.2,

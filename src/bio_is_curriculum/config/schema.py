@@ -26,6 +26,7 @@ class ExperimentConfig:
     beta: float = DEFAULTS["beta"]
     theta: float = DEFAULTS["theta"]
     random_state: int = DEFAULTS["random_state"]
+    train_seed: int | None = DEFAULTS["train_seed"]
     curriculum_method: str = DEFAULTS["curriculum_method"]
     curriculum_beta: float = DEFAULTS["curriculum_beta"]
     curriculum_q: tuple[float, float, float] = (

@@ -29,6 +29,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--beta", type=float, default=0.3)
     p.add_argument("--theta", type=float, default=0.2)
     p.add_argument("--random-state", dest="random_state", type=int, default=42)
+    p.add_argument("--train-seed", dest="train_seed", type=int, default=None)
     p.add_argument("--curriculum-method", dest="curriculum_method", type=str, default=None)
     p.add_argument("--curriculum-beta", dest="curriculum_beta", type=float, default=0.5)
     p.add_argument(

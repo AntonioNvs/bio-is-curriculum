@@ -86,7 +86,9 @@ def _build_model(cfg: ExperimentConfig, recorder: RunRecorder):
             aug_ratio=cfg.aug_ratio,
             aug_random_swap=cfg.aug_random_swap,
             aug_random_delete=cfg.aug_random_delete,
-            random_state=cfg.random_state,
+            random_state=(
+                cfg.train_seed if cfg.train_seed is not None else cfg.random_state
+            ),
             history_callback=recorder.log_train_step,
         )
     if cfg.imbalance_method != "none":

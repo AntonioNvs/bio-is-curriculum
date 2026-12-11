@@ -97,6 +97,8 @@ def _build_cli_args(cfg, mode: str, fold: int, experiment_id: str) -> list[str]:
     ]
     if cfg.max_steps is not None:
         args += ["--max-steps", str(cfg.max_steps)]
+    if cfg.train_seed is not None:
+        args += ["--train-seed", str(cfg.train_seed)]
     if cfg.spdcl_curriculum_epochs is not None:
         args += ["--spdcl-curriculum-epochs", str(cfg.spdcl_curriculum_epochs)]
     if cfg.spdcl_norm_subsample is not None:

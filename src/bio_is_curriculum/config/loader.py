@@ -29,7 +29,8 @@ def merge_yaml_to_experiment_config(yaml_cfg: dict) -> ExperimentConfig:
 
     for key in (
         "dataset", "n_splits", "model", "hf_model", "results_dir", "data_dir",
-        "random_state", "hard_slice_quantile", "experiment_id", "cuda_device_id",
+        "random_state", "train_seed", "hard_slice_quantile", "experiment_id",
+        "cuda_device_id",
     ):
         if key in yaml_cfg:
             data[key] = yaml_cfg[key]
