@@ -1,0 +1,111 @@
+# RoBERTa-base second encoder — Stage 1: Reuters-90 timing harvest (seed 42).
+#
+# WHY THIS EXISTS
+# Advisor (11/12/2026), "aumentar a competitividade": reproduce the Reuters-90
+# inversion (and the per-frequency effect) with a second encoder, RoBERTa-base,
+# the encoder used in the original biO-IS evaluation. Priority order is Reuters-90
+# first (5 folds, 1 seed), then two more seeds, then Books.
+#
+# WHY THIS IS A ONE-LINE CHANGE
+# The fine-tuning backend is encoder-generic: ModernBertModel calls
+# AutoModelForSequenceClassification + AutoTokenizer.from_pretrained(cfg.hf_model),
+# so swapping `hf_model` is the only change. The probe and the selection are
+# NOT on the encoder path:
+#   - BIO-IS selection fits a logistic-regression weak classifier on TF-IDF
+#     (selection/biois.py::fitting_alpha -> signals/oracle_margin::oof_lr_probas).
+#   - The biois_discrete curriculum signal reuses that same LR's OOF probabilities
+#     (margin/entropy) plus text length (signals/biois.py).
+# So "reaproveitar o probe e a seleção" is automatic: the selection indices and the
+# curriculum ordering are IDENTICAL to the ModernBERT run (deterministic under
+# random_state=42), and their wall-clock cost is still recorded (is_fit_time_s,
+# preprocess_time_s). Only the fine-tuning weights change. The analysis index
+# already carries `hf_model`, so RoBERTa rows are already distinguishable.
+#
+# TWO-PHASE, BECAUSE Raw-budget IS CALIBRATED FROM TIMINGS
+# The advisor requires recalibrating Raw-budget's step cap for RoBERTa "sem
+# consultar o conjunto de teste". That cap is
+#     max_steps = (SPURS_total_time - Raw_overhead) / step_time,
+# where step_time = Raw@2 model_train_time_s / steps and overhead = total - train.
+# Those timings do not exist for RoBERTa yet, so Stage 1 harvests them first:
+# SPURS (is_cl, 6 epochs) + Raw@2 (raw, 2 epochs), seed 42, 5 folds = 10 runs.
+# Stage 2 (a separate campaign, after these land) runs Raw-budget with the
+# calibrated cap, plus the seed-1042/2042 triples.
+#
+# SUFFIX CONVENTION (for build_index.py::campaign_of, wired later)
+#   _rb_spurs / _rb_raw_ep{epochs} / _rb_raw_budget  ->  new RoBERTa arms.
+#   Keep the base seed (42) implicit, matching the Y1/Y2 convention.
+#
+# COST (estimate from ModernBERT Reuters timings; RoBERTa ~same param count)
+#   5 folds x (SPURS 398 s + Raw@2 289 s) ~= 0.19 GPU-h/fold; ~1 GPU-h total.
+#
+# RunPod: ALWAYS --no-docker (the runner does). First run scripts/pod_bootstrap.sh
+# so BIO_IS_IN_DOCKER=1 / CUDA_VISIBLE_DEVICES are set; otherwise the CLI may pin
+# GPU 7 and silently train on CPU. Do not launch training locally.
+#
+# Run:     uv run python scripts/run_campaign.py --campaign y11
+# Dry-run: uv run python scripts/run_campaign.py --campaign y11 --dry-run
+# Stop the pod afterwards: bash scripts/stop_pod.sh
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: roberta_reuters_stage1
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - train_time_s
+      - total_time
+
+  datasets:
+    reuters90: { n_splits: 5 }
+
+  defaults:
+    model: modernbert                 # transformer backend selector; encoder = hf_model
+    hf_model: roberta-base            # matches pod_bootstrap.sh's HF-cache warm (same weights as FacebookAI/roberta-base)
+    folds: [0, 1, 2, 3, 4]
+    random_state: 42
+    instance_selection:
+      beta: 0.3
+      theta: 0.2
+    curriculum:
+      method: biois_discrete
+      q_low: 0.3
+      q_mid: 0.6
+      q_high: 0.95
+      beta: 0.5
+      margin_weight: 0.6
+      entropy_weight: 0.4
+      length_weight: 0.25
+      noise_weight_phases: [hard]
+      phase_max_lengths: [96, 160, 256]
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      # epochs is intentionally absent: each job's matrix sets its budget.
+      epochs_per_phase: 2
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    # SPURS on RoBERTa (seed 42, the base) — gives SPURS total time for the cap.
+    - datasets: [reuters90]
+      modes: [is_cl]
+      matrix:
+        training.epochs: [6]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_rb_spurs"
+
+    # Raw@2 on RoBERTa — gives step_time and overhead for the cap.
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        training.epochs: [2]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_rb_raw_ep{epochs}"

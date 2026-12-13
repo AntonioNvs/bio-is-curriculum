@@ -102,6 +102,9 @@ CAMPAIGNS: dict[str, str] = {
     "y9": "elicit_followup.yaml",
     # Optional sixth dataset: Raw@2 on Medline, SPURS's cheaper neighbour there.
     "y10": "raw_ep2_medline.yaml",
+    # RoBERTa-base second encoder, Stage 1: Reuters-90 SPURS + Raw@2 (seed 42) to
+    # harvest the timings that Stage 2's Raw-budget step cap is calibrated from.
+    "y11": "roberta_reuters_stage1.yaml",
 }
 
 # A campaign carrying this marker has an unfilled measured value; the runner
@@ -159,6 +162,9 @@ SHARD_HOURS: dict[str, dict[str, float]] = {
     },
     "y10": {
         "medline": 5.60,    # Raw@2 ≈ 1,557 + 50,378 / 3 = 18,350 s
+    },
+    "y11": {
+        "reuters90": 0.25,  # RoBERTa SPURS + Raw@2 ≈ 398 + 289 s/fold (2 modes), +margin
     },
 }
 
