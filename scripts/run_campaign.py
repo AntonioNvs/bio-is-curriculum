@@ -105,6 +105,9 @@ CAMPAIGNS: dict[str, str] = {
     # RoBERTa-base second encoder, Stage 1: Reuters-90 SPURS + Raw@2 (seed 42) to
     # harvest the timings that Stage 2's Raw-budget step cap is calibrated from.
     "y11": "roberta_reuters_stage1.yaml",
+    # RoBERTa Stage 2: Reuters-90 Raw-budget (seed 42) + SPURS/Raw@2/Raw-budget
+    # under seeds 1042/2042, cap 873 steps from the y11 timings.
+    "y12": "roberta_reuters_stage2.yaml",
 }
 
 # A campaign carrying this marker has an unfilled measured value; the runner
@@ -165,6 +168,10 @@ SHARD_HOURS: dict[str, dict[str, float]] = {
     },
     "y11": {
         "reuters90": 0.25,  # RoBERTa SPURS + Raw@2 ≈ 398 + 289 s/fold (2 modes), +margin
+    },
+    "y12": {
+        # base Raw-budget 313 s + 2 seeds x (SPURS 313 + Raw@2 215 + Raw-873 313 s) ≈ 1,995 s
+        "reuters90": 0.60,
     },
 }
 
