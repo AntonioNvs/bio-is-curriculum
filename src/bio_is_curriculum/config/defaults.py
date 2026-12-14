@@ -34,6 +34,11 @@ DEFAULTS: dict = {
     "aug_ratio": 0.25,
     "aug_random_swap": 0.2,
     "aug_random_delete": 0.1,
+    # If set, the raw (full-training) arm upsamples its training set to at least
+    # this many examples per class before fine-tuning — the same min-per-class
+    # replacement rule the BIO-IS arms apply, so a Raw control can be matched to
+    # SPURS's rare-class handling (advisor's duplication check). None = off.
+    "raw_upsample_min_count": None,
     "curriculum_method": "biois_discrete",
     "curriculum_beta": 0.5,
     "curriculum_q_low": 0.3,

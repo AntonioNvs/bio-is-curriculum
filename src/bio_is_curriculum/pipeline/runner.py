@@ -29,6 +29,7 @@ from bio_is_curriculum.data.loader import DatasetLoader
 from bio_is_curriculum.data.preprocessing import (
     maybe_upsample_for_biois,
     print_class_distribution,
+    print_oversampling,
     split_train_val,
     subsample_train_fraction,
 )
@@ -319,6 +320,13 @@ def run_experiment(cfg: ExperimentConfig) -> dict:
         X_val_input = texts_val if texts_val else X_val
         X_test_input = texts_test if texts_test else X_test
         y_val_input = y_texts_val if y_texts_val is not None else y_val
+        if cfg.raw_upsample_min_count is not None:
+            X_train_input, y_tr, st_up, _ = upsample_min_per_class(
+                X_train_input, y_tr,
+                min_count=cfg.raw_upsample_min_count,
+                random_state=cfg.random_state,
+            )
+            print_oversampling("raw (min-per-class control)", st_up)
         if hasattr(model, "set_phase"):
             model.set_phase("full")
         if hasattr(model, "epochs_per_stage"):

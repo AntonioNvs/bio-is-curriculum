@@ -306,3 +306,57 @@ def test_y4_is_no_longer_a_placeholder():
     """
     text = (CAMPAIGNS / "controls_random_stratified.yaml").read_text(encoding="utf-8")
     assert "TODO(placeholder)" not in text
+
+
+def test_y15_raw_min5_control_reaches_the_config():
+    """The min-5 replacement rule must survive into the run config.
+
+    Guards the silent-key failure mode: if raw_upsample_min_count were dropped
+    (misspelled in the YAML, or absent from training_keys), the loader would keep
+    the default None and the control would silently rerun plain Raw-budget —
+    voiding the whole duplication check.
+    """
+    batches = _expand("raw_min5_reuters90.yaml")
+    assert len(batches) == 6  # 2 encoders x 3 seeds (base 42 + 1042/2042)
+
+    for batch in batches:
+        assert batch.modes == ["raw"]
+        assert batch.run.raw_upsample_min_count == 5
+        assert batch.run.random_state == 42
+
+    # Per-encoder caps: 840 for ModernBERT, 873 for RoBERTa.
+    cap_by_hf = {}
+    for b in batches:
+        cap_by_hf.setdefault(b.run.hf_model, set()).add(b.run.max_steps)
+    assert cap_by_hf == {
+        "answerdotai/ModernBERT-base": {840},
+        "roberta-base": {873},
+    }
+
+    # Seeds: the base arm keeps train_seed None (=> random_state 42); the seed
+    # arms carry 1042/2042 explicitly, matching y9/y12.
+    seeds = {(b.run.hf_model, b.run.train_seed) for b in batches}
+    assert seeds == {
+        ("answerdotai/ModernBERT-base", None),
+        ("answerdotai/ModernBERT-base", 1042),
+        ("answerdotai/ModernBERT-base", 2042),
+        ("roberta-base", None),
+        ("roberta-base", 1042),
+        ("roberta-base", 2042),
+    }
+
+
+def test_y16_books_min5_is_a_placeholder_and_reaches_config():
+    """RoBERTa Books min-5 control: the flag must reach the config, and the budget
+    stays a placeholder until the y13 timings fill it (same rule as y14)."""
+    batches = _expand("roberta_books_min5.yaml")
+    assert len(batches) == 1
+    batch = batches[0]
+    assert batch.dataset == "books"
+    assert batch.modes == ["raw"]
+    assert batch.run.hf_model == "roberta-base"
+    assert batch.run.raw_upsample_min_count == 5
+    assert batch.run.max_steps == 0  # placeholder; runner refuses TODO(placeholder)
+
+    text = (CAMPAIGNS / "roberta_books_min5.yaml").read_text(encoding="utf-8")
+    assert "TODO(placeholder)" in text

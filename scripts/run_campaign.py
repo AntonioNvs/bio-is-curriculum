@@ -114,6 +114,12 @@ CAMPAIGNS: dict[str, str] = {
     # RoBERTa Books Stage 2: Raw-budget (seed 42) with a cap filled from the y13
     # timings.  Carries TODO(placeholder) until that cap is measured.
     "y14": "roberta_books_stage2.yaml",
+    # Advisor's duplication control (Y12 review): Raw-budget on Reuters-90 with the
+    # BIO-IS min-5 rare-class replacement rule, both encoders, all three seeds.
+    "y15": "raw_min5_reuters90.yaml",
+    # Same control for Books/RoBERTa (y13/y14's data); cap is y14's, still a
+    # placeholder until the y13 timings fill it.
+    "y16": "roberta_books_min5.yaml",
 }
 
 # A campaign carrying this marker has an unfilled measured value; the runner
@@ -186,6 +192,14 @@ SHARD_HOURS: dict[str, dict[str, float]] = {
     },
     "y14": {
         # RoBERTa Books Raw-budget ≈ SPURS total ~690 s/fold, +margin.
+        "books": 0.25,
+    },
+    "y15": {
+        # 6 arms (2 encoders x 3 seeds) x ~313-400 s = ~2,140 s/fold, +margin.
+        "reuters90": 0.65,
+    },
+    "y16": {
+        # RoBERTa Books Raw-budget ≈ SPURS total ~690 s/fold, +margin (== y14).
         "books": 0.25,
     },
 }
