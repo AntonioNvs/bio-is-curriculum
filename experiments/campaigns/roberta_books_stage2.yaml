@@ -1,0 +1,96 @@
+# RoBERTa-base second encoder — Books, Stage 2: Raw-budget at SPURS's time.
+#
+# WHY THIS EXISTS
+# Stage 1 (y13, roberta_books_stage1.yaml) harvests the Books RoBERTa timings:
+# SPURS (is_cl, 6 epochs, seed 42) and Raw@2 (raw, 2 epochs, seed 42).  This stage
+# closes the "1 seed + budget" bracket by running full-data Raw at SPURS's own
+# per-fold time budget, so the comparison is cost-matched without interpolating.
+#
+# CAP — calibrated from the y13 timings alone, no F1 consulted (advisor: "sem
+# consultar o teste"), same rule as y8/y9/y12:
+#   SPURS (rb_spurs) mean total_run_time_s           TODO(placeholder) s  (5 folds)
+#   Raw@2 (rb_raw_ep2) mean model_train_time_s       TODO(placeholder) s for 1,512 steps
+#                                                        -> TODO(placeholder) s/step
+#   Raw@2 overhead (total - train)                   TODO(placeholder) s
+#   max_steps = (SPURS_total - overhead) / step_time = TODO(placeholder)
+# -> TODO(placeholder) (~N epochs of 756 steps).  epochs: 3 is nominal so max_steps
+# binds (cap < 3 x 756 = 2,268); the LR schedule spans the capped total
+# (warmup int(cap x 0.06), linear decay).
+# EXPECTED RANGE: ~1,750-1,820 steps (RoBERTa is ~24% faster per step than
+# ModernBERT, whose Books cap was 1,790; the fixed ~70 s probe/selection overhead
+# mostly cancels the speedup in the ratio).  Fill the measured value from y13.
+#
+# SUFFIX CONVENTION (for build_index.py::campaign_of, wired later)
+#   _rb_raw_budget on BOOKS.  The current campaign_of routes rb_raw_budget -> Y12
+#   (Reuters-90), so Books RoBERTa budget dirs need a Books-specific campaign
+#   (Y13/Y14) wired into build_index.py before reading these results.
+#
+# COST: 5 folds x Raw-budget ~690 s ~= 1.0 GPU-h; ~0.19 h/fold.
+#
+# RunPod: ALWAYS --no-docker (the runner does). First run scripts/pod_bootstrap.sh
+# so BIO_IS_IN_DOCKER=1 / CUDA_VISIBLE_DEVICES are set; otherwise the CLI may pin
+# GPU 7 and silently train on CPU. Do not launch training locally.
+#
+# Run:     uv run python scripts/run_campaign.py --campaign y14
+# Dry-run: uv run python scripts/run_campaign.py --campaign y14 --dry-run
+# Stop the pod afterwards: bash scripts/stop_pod.sh
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: roberta_books_stage2
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - hard_slice_macro_f1
+      - train_time_s
+      - total_time
+
+  datasets:
+    books: { n_splits: 5 }
+
+  defaults:
+    model: modernbert                 # transformer backend selector; encoder = hf_model
+    hf_model: roberta-base            # second encoder; matches pod_bootstrap.sh HF cache
+    folds: [0, 1, 2, 3, 4]
+    random_state: 42
+    instance_selection:
+      beta: 0.3
+      theta: 0.2
+    curriculum:
+      method: biois_discrete
+      q_low: 0.3
+      q_mid: 0.6
+      q_high: 0.95
+      beta: 0.5
+      margin_weight: 0.6
+      entropy_weight: 0.4
+      length_weight: 0.25
+      noise_weight_phases: [hard]
+      phase_max_lengths: [96, 160, 256]
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      # epochs is intentionally absent: each job's matrix sets its budget.
+      epochs_per_phase: 2
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    # Books Raw at SPURS's RoBERTa time budget (seed 42, like every Books arm).
+    - datasets: [books]
+      modes: [raw]
+      matrix:
+        training.epochs: [3]
+        # TODO(placeholder): fill from y13 — max_steps = (SPURS_total - overhead) / step_time.
+        training.max_steps: [0]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_rb_raw_budget"

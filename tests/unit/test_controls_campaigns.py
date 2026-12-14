@@ -265,6 +265,38 @@ def test_y10_is_raw2_on_medline_matching_y1_medline():
     assert not diff, f"differs from y1-medline on {sorted(diff)}"
 
 
+def test_y13_expands_to_books_roberta_spurs_and_raw2():
+    """RoBERTa Books Stage 1: SPURS (is_cl, 6 epochs) + Raw@2 (raw, 2 epochs)."""
+    from dataclasses import asdict
+
+    batches = _expand("roberta_books_stage1.yaml")
+    assert len(batches) == 2
+    by_arm = {b.experiment_id.split(f"{TIMESTAMP}_", 1)[1]: b for b in batches}
+    assert set(by_arm) == {"rb_spurs", "rb_raw_ep2"}
+    for b in batches:
+        assert b.dataset == "books"
+        assert b.folds == [0, 1, 2, 3, 4]
+        assert b.run.hf_model == "roberta-base"
+        assert b.run.random_state == 42
+    assert by_arm["rb_spurs"].modes == ["is_cl"] and by_arm["rb_spurs"].run.epochs == 6
+    assert by_arm["rb_raw_ep2"].modes == ["raw"] and by_arm["rb_raw_ep2"].run.epochs == 2
+
+    # matches Y1 books except the encoder and the epoch budget
+    y1_books = next(b for b in _expand("factorial_matched_2x2.yaml") if b.dataset == "books")
+    ignore = {"hf_model", "epochs", "experiment_id", "timestamp", "run_id"}
+    for b in batches:
+        ref = asdict(y1_books.run)
+        got = asdict(b.run)
+        diff = {k for k in set(ref) | set(got) if k not in ignore and ref.get(k) != got.get(k)}
+        assert not diff, f"{b.experiment_id}: differs from Y1 books on {sorted(diff)}"
+
+
+def test_y14_is_a_placeholder_until_the_cap_is_measured():
+    """Stage 2's Raw-budget cap must be measured from y13 before it can run."""
+    text = (CAMPAIGNS / "roberta_books_stage2.yaml").read_text(encoding="utf-8")
+    assert "TODO(placeholder)" in text
+
+
 def test_y4_is_no_longer_a_placeholder():
     """The runner refuses any campaign still carrying the marker.
 

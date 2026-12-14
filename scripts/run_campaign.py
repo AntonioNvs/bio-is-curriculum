@@ -108,6 +108,12 @@ CAMPAIGNS: dict[str, str] = {
     # RoBERTa Stage 2: Reuters-90 Raw-budget (seed 42) + SPURS/Raw@2/Raw-budget
     # under seeds 1042/2042, cap 873 steps from the y11 timings.
     "y12": "roberta_reuters_stage2.yaml",
+    # RoBERTa Books Stage 1: SPURS + Raw@2 (seed 42) to harvest the timings that
+    # Stage 2's Raw-budget step cap is calibrated from.  D3 of the Reuters round.
+    "y13": "roberta_books_stage1.yaml",
+    # RoBERTa Books Stage 2: Raw-budget (seed 42) with a cap filled from the y13
+    # timings.  Carries TODO(placeholder) until that cap is measured.
+    "y14": "roberta_books_stage2.yaml",
 }
 
 # A campaign carrying this marker has an unfilled measured value; the runner
@@ -172,6 +178,15 @@ SHARD_HOURS: dict[str, dict[str, float]] = {
     "y12": {
         # base Raw-budget 313 s + 2 seeds x (SPURS 313 + Raw@2 215 + Raw-873 313 s) ≈ 1,995 s
         "reuters90": 0.60,
+    },
+    "y13": {
+        # RoBERTa Books SPURS ~690 s + Raw@2 ~570 s/fold (ModernBERT 864/740 x ~0.76 train),
+        # +margin.  See roberta_books_stage1.yaml header.
+        "books": 0.40,
+    },
+    "y14": {
+        # RoBERTa Books Raw-budget ≈ SPURS total ~690 s/fold, +margin.
+        "books": 0.25,
     },
 }
 
