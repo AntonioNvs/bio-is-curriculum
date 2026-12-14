@@ -111,14 +111,13 @@ CAMPAIGNS: dict[str, str] = {
     # RoBERTa Books Stage 1: SPURS + Raw@2 (seed 42) to harvest the timings that
     # Stage 2's Raw-budget step cap is calibrated from.  D3 of the Reuters round.
     "y13": "roberta_books_stage1.yaml",
-    # RoBERTa Books Stage 2: Raw-budget (seed 42) with a cap filled from the y13
-    # timings.  Carries TODO(placeholder) until that cap is measured.
+    # RoBERTa Books Stage 2: Raw-budget (seed 42), cap 1794 filled from y13.
     "y14": "roberta_books_stage2.yaml",
     # Advisor's duplication control (Y12 review): Raw-budget on Reuters-90 with the
     # BIO-IS min-5 rare-class replacement rule, both encoders, all three seeds.
     "y15": "raw_min5_reuters90.yaml",
-    # Same control for Books/RoBERTa (y13/y14's data); cap is y14's, still a
-    # placeholder until the y13 timings fill it.
+    # Same control for Books/RoBERTa (y13/y14's data); cap is y14's (1794). min-5
+    # is a no-op on Books (min class 882/fold), so this is byte-identical to y14.
     "y16": "roberta_books_min5.yaml",
 }
 

@@ -1,18 +1,22 @@
 # RoBERTa Books — Raw-budget WITH the rare-class min-5 replacement rule.
 #
 # WHY THIS EXISTS
-# y13 (roberta_books_stage1, running) and y14 (roberta_books_stage2, budget) compare
-# SPURS (is_cl) against Raw on Books/RoBERTa, but SPURS upsamples rare classes to
-# >=5 examples per class before AND after selection while Raw does not — the same
-# asymmetry the Reuters-90 review (14/12) flagged. This stage re-runs the Books
-# Raw-budget arm with raw_upsample_min_count=5 so the comparison is "selection +
-# curriculum" vs "full data with the same rare-class replacement rule", matching
-# the Reuters control (y15, raw_min5_reuters90.yaml).
+# y13 (roberta_books_stage1) and y14 (roberta_books_stage2, budget) compare SPURS
+# (is_cl) against Raw on Books/RoBERTa. The 14/12 review flagged that SPURS upsamples
+# rare classes to >=5 examples per class before AND after selection while Raw does
+# not — an asymmetry that matters only if some class actually has <5 examples.
 #
-# CAP — the SAME value as y14 (roberta_books_stage2.yaml), because min-5 adds only
-# a handful of rare rows and does not change per-step time or overhead. It stays a
-# placeholder until the y13 timings fill it; do not run before y14's cap is set.
-#   max_steps = (SPURS_total - Raw@2_overhead) / Raw@2_step_time   (from y13)
+# FINDING (y13, 14/12): Books has NO rare class. The smallest class has 882-883
+# training examples in every fold (8 classes, 883-3552 each), so
+# upsample_min_per_class(min_count=5) adds ZERO rows to the BIO-IS arm — and would
+# add ZERO to this arm. The min-5 rule is a no-op on Books, so y13's SPURS-vs-Raw
+# comparison is NOT confounded, and this arm is byte-identical to y14's rb_raw_budget.
+# Kept as an explicit, cheap (~1 GPU-h) artifact the review can point to ("we ran the
+# min-5 control and it reproduced Raw-budget exactly") rather than arguing from code.
+#
+# CAP — the SAME value as y14 (roberta_books_stage2.yaml): min-5 duplicates nothing
+# on Books, so per-step time and overhead are unchanged.
+#   max_steps = (SPURS_total - Raw@2_overhead) / Raw@2_step_time = 1794   (from y13)
 #
 # SUFFIX CONVENTION (for build_index.py::campaign_of, wired later)
 #   _rb_raw_min5_budget on BOOKS — a Books-specific campaign (Y16) so it does not
@@ -63,6 +67,5 @@ campaign:
       modes: [raw]
       matrix:
         training.epochs: [3]
-        # TODO(placeholder): fill from y13 (same cap as y14's rb_raw_budget).
-        training.max_steps: [0]
+        training.max_steps: [1794]
       experiment_id: "{dataset}-{n_splits}cv-{timestamp}_rb_raw_min5_budget"

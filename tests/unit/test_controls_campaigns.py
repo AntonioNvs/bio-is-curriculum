@@ -291,10 +291,19 @@ def test_y13_expands_to_books_roberta_spurs_and_raw2():
         assert not diff, f"{b.experiment_id}: differs from Y1 books on {sorted(diff)}"
 
 
-def test_y14_is_a_placeholder_until_the_cap_is_measured():
-    """Stage 2's Raw-budget cap must be measured from y13 before it can run."""
+def test_y14_books_budget_cap_is_filled_from_y13():
+    """Stage 2's Raw-budget cap must equal the value measured from y13's timings."""
+    batches = _expand("roberta_books_stage2.yaml")
+    assert len(batches) == 1
+    batch = batches[0]
+    assert batch.dataset == "books"
+    assert batch.modes == ["raw"]
+    assert batch.run.hf_model == "roberta-base"
+    assert batch.run.epochs == 3
+    assert batch.run.max_steps == 1794
+    # The runner refuses any campaign still carrying the placeholder marker.
     text = (CAMPAIGNS / "roberta_books_stage2.yaml").read_text(encoding="utf-8")
-    assert "TODO(placeholder)" in text
+    assert "TODO(placeholder)" not in text
 
 
 def test_y4_is_no_longer_a_placeholder():
@@ -346,9 +355,9 @@ def test_y15_raw_min5_control_reaches_the_config():
     }
 
 
-def test_y16_books_min5_is_a_placeholder_and_reaches_config():
+def test_y16_books_min5_cap_is_filled_and_reaches_config():
     """RoBERTa Books min-5 control: the flag must reach the config, and the budget
-    stays a placeholder until the y13 timings fill it (same rule as y14)."""
+    equals y14's (min-5 is a no-op on Books, so the cap is unchanged)."""
     batches = _expand("roberta_books_min5.yaml")
     assert len(batches) == 1
     batch = batches[0]
@@ -356,7 +365,7 @@ def test_y16_books_min5_is_a_placeholder_and_reaches_config():
     assert batch.modes == ["raw"]
     assert batch.run.hf_model == "roberta-base"
     assert batch.run.raw_upsample_min_count == 5
-    assert batch.run.max_steps == 0  # placeholder; runner refuses TODO(placeholder)
+    assert batch.run.max_steps == 1794
 
     text = (CAMPAIGNS / "roberta_books_min5.yaml").read_text(encoding="utf-8")
-    assert "TODO(placeholder)" in text
+    assert "TODO(placeholder)" not in text

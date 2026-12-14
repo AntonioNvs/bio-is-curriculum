@@ -8,17 +8,17 @@
 #
 # CAP — calibrated from the y13 timings alone, no F1 consulted (advisor: "sem
 # consultar o teste"), same rule as y8/y9/y12:
-#   SPURS (rb_spurs) mean total_run_time_s           TODO(placeholder) s  (5 folds)
-#   Raw@2 (rb_raw_ep2) mean model_train_time_s       TODO(placeholder) s for 1,512 steps
-#                                                        -> TODO(placeholder) s/step
-#   Raw@2 overhead (total - train)                   TODO(placeholder) s
-#   max_steps = (SPURS_total - overhead) / step_time = TODO(placeholder)
-# -> TODO(placeholder) (~N epochs of 756 steps).  epochs: 3 is nominal so max_steps
-# binds (cap < 3 x 756 = 2,268); the LR schedule spans the capped total
-# (warmup int(cap x 0.06), linear decay).
-# EXPECTED RANGE: ~1,750-1,820 steps (RoBERTa is ~24% faster per step than
-# ModernBERT, whose Books cap was 1,790; the fixed ~70 s probe/selection overhead
-# mostly cancels the speedup in the ratio).  Fill the measured value from y13.
+#   SPURS (rb_spurs) mean total_run_time_s          676.4 s   (5 folds)
+#   Raw@2 (rb_raw_ep2) mean model_train_time_s      525.1 s for 1,512 steps
+#                                                        -> 0.3473 s/step
+#   Raw@2 overhead (total - train)                   53.3 s
+#   max_steps = (676.4 - 53.3) / 0.3473 = 1794      (~2.37 epochs of 756 steps)
+# -> 1794. epochs: 3 is nominal so max_steps binds (1794 < 3 x 756 = 2,268); the
+# LR schedule spans the capped total (warmup int(1794 x 0.06) = 107, linear decay).
+# Per-fold caps: 1831 / 1769 / 1816 / 1802 / 1754 (folds 0..4) — spread ~±2%, no
+# noisy outlier (unlike y12's Reuters Raw@2 fold1). Books has NO class with <5
+# training examples (min 882/fold), so the rare-class min-5 rule is a no-op here
+# and y13 is not confounded on it (see roberta_books_min5.yaml).
 #
 # SUFFIX CONVENTION (for build_index.py::campaign_of, wired later)
 #   _rb_raw_budget on BOOKS.  The current campaign_of routes rb_raw_budget -> Y12
@@ -91,6 +91,5 @@ campaign:
       modes: [raw]
       matrix:
         training.epochs: [3]
-        # TODO(placeholder): fill from y13 — max_steps = (SPURS_total - overhead) / step_time.
-        training.max_steps: [0]
+        training.max_steps: [1794]
       experiment_id: "{dataset}-{n_splits}cv-{timestamp}_rb_raw_budget"
