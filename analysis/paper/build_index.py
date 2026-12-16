@@ -10,7 +10,7 @@ Outputs (analysis/paper/out/):
   runs_index.csv   one row per (campaign, dataset, arm, fold)
   invariants.log   DC1 I1..I11 verdicts
 
-Design notes (see paper/acl_latex_new_experiments_plan.md):
+Design notes (see paper/reports/acl_latex_new_experiments_plan.md):
   * V2: ``runpod_results/`` holds one (dataset, fold) shard per directory, so the
     stock resolvers (newest-dir-wins) must NOT be used.  This index merges folds
     across directories.
@@ -125,7 +125,70 @@ REVIEW2_PACKAGES = {
 }
 REVIEW2_CELLS = {cell for cells in REVIEW2_PACKAGES.values() for cell in cells}
 # The Y1 arm each review-2 family must match on every non-budget key (I12).
-Y1_COUNTERPART = {"Y2": "raw", "Y6": "is_cl"}
+Y1_COUNTERPART = {"Y2": "raw", "Y6": "is_cl", "Y8": "raw"}
+
+# Elicit follow-up (y8/y9/y10): budget-matched Raw (Y8), per-training-seed
+# replicates on Reuters-90 (Y9), and the optional Medline Raw@2 (lands as
+# Y2/medline).  A package's cells are expected only once any of them has landed,
+# so the index stays valid while the campaign is pending and a partly-landed
+# package fails I1a (same contract as REVIEW2_PACKAGES).
+ELICIT_PACKAGES = {
+    "budget": [("Y8", ds, "raw_budget") for ds in ("reuters90", "books")],
+    "seeds": [("Y9", "reuters90", f"s{seed}_{arm}")
+              for seed in ("1042", "2042")
+              for arm in ("spurs", "raw_ep2", "raw_budget")],
+    "medline_raw2": [("Y2", "medline", "raw_ep2")],
+}
+
+# RoBERTa second encoder on Reuters-90 (y11/y12).  Same landed-package contract
+# as ELICIT_PACKAGES: a package's cells are expected only once any of them has
+# landed, so a partly-landed package fails I1a.
+ROBERTA_PACKAGES = {
+    "base": [("Y11", "reuters90", "rb_spurs"),
+             ("Y11", "reuters90", "rb_raw_ep2"),
+             ("Y12", "reuters90", "rb_raw_budget")],
+    "seeds": [("Y12", "reuters90", f"s{seed}_rb_{arm}")
+              for seed in ("1042", "2042")
+              for arm in ("spurs", "raw_ep2", "raw_budget")],
+}
+
+# Books RoBERTa second encoder (y13/y14/y16): stage-1 harvest (SPURS + Raw@2),
+# the Raw-budget that closes the cost-matched bracket, and its min-5 twin.
+BOOKS_ROBERTA_PACKAGES = {
+    "stage1": [("Y13", "books", "rb_spurs"),
+               ("Y13", "books", "rb_raw_ep2")],
+    "budget": [("Y14", "books", "rb_raw_budget")],
+    "min5": [("Y16", "books", "rb_raw_min5_budget")],
+}
+
+# Reuters-90 min-5 rare-class control (y15): Raw-budget with the BIO-IS min-5
+# replacement rule, both encoders (ModernBERT + RoBERTa), three training seeds.
+MIN5_PACKAGES = {
+    "base": [("Y15", "reuters90", "raw_min5_budget"),
+             ("Y15", "reuters90", "rb_raw_min5_budget")],
+    "seeds": [("Y15", "reuters90", f"s{seed}_{enc}raw_min5_budget")
+              for seed in ("1042", "2042")
+              for enc in ("", "rb_")],
+}
+
+# Cells whose git_commit post-dates the legacy Y1-Y5 pins but whose src/ is
+# still byte-identical to the y9 reference (680c35e): the y10 Medline Raw@2,
+# the y11/y12 Reuters-90 RoBERTa runs, and the y13 Books stage-1 (5d89c59, whose
+# src == 680c35e).  Checked by I9d, excluded from I9b's fixed per-campaign pins.
+NEWER_CELLS = {("Y2", "medline", "raw_ep2")} | {
+    cell for cells in ROBERTA_PACKAGES.values() for cell in cells
+} | {cell for cell in BOOKS_ROBERTA_PACKAGES["stage1"]}
+
+# y14/y15/y16 run from 5d34538 (== 574702e), whose src/ adds the
+# raw_upsample_min_count feature (15 lines) on top of 680c35e.  They are
+# compared among themselves (and against the y13 SPURS, where the feature is
+# inert because raw_upsample_min_count is null), so they must be src-identical
+# to 5d34538.  Checked by I9e.
+MIN5_NEWER_CELLS = (
+    {("Y14", "books", "rb_raw_budget")}
+    | {("Y16", "books", "rb_raw_min5_budget")}
+    | {cell for cells in MIN5_PACKAGES.values() for cell in cells}
+)
 
 # DC1-I2 declared factors: the only config keys allowed to differ between the
 # arms of a campaign (compared within one dataset+fold).
@@ -139,6 +202,20 @@ DECLARED_FACTORS = {
     "Y4": set(),
     "Y5": {"beta", "theta"},
     "Y6": {"epochs", "epochs_per_phase"},
+    # Y8 (budget-matched Raw) has one arm per dataset, so these are vacuous
+    # within a dataset but keep the I2 groupby from KeyErroring.
+    "Y8": {"epochs", "max_steps"},
+    # Y9 mixes modes (spurs=is_cl, raw_ep2/raw_budget=raw) and two training
+    # seeds; mode/is_stats are bookkeeping, so only the budget keys differ.
+    "Y9": {"train_seed", "epochs", "max_steps"},
+    # RoBERTa second encoder: Y11 mixes modes (rb_spurs=is_cl, rb_raw_ep2=raw)
+    # at the base seed; Y12 adds the two training seeds and the budget cap.
+    "Y11": {"epochs"},
+    "Y12": {"train_seed", "epochs", "max_steps"},
+    "Y13": {"epochs"},
+    "Y14": set(),
+    "Y15": {"hf_model", "train_seed", "max_steps"},
+    "Y16": set(),
 }
 # Bookkeeping / derived keys that are not configuration factors.
 BOOKKEEPING = {"mode", "run_id", "timestamp", "experiment_id", "is_stats", "git_commit"}
@@ -156,7 +233,8 @@ CONFIG_COLUMNS = [
     "weight_decay", "warmup_ratio", "random_state", "curriculum_method",
     "curriculum_q", "curriculum_margin_weight", "curriculum_entropy_weight",
     "curriculum_length_weight", "curriculum_phase_max_lengths",
-    "epochs", "epochs_per_phase", "train_fraction", "beta", "theta",
+    "epochs", "epochs_per_phase", "max_steps", "train_seed",
+    "train_fraction", "beta", "theta",
 ]
 TIMING_COLUMNS = [
     "data_load_time_s", "preprocess_time_s", "is_fit_time_s", "cl_signal_extract",
@@ -167,11 +245,35 @@ TIMING_COLUMNS = [
 _DIR_RE = re.compile(r"^(?P<dataset>.+?)-5cv-(?P<ts>\d{8}-\d{6})_(?P<suffix>.+)$")
 
 
-def campaign_of(suffix: str) -> str | None:
+def campaign_of(dataset: str, suffix: str) -> str | None:
     if suffix == "factorial_matched":
         return "Y1"
+    # RoBERTa second encoder.  The arm string is the suffix itself; the dataset
+    # splits the same rb_* suffixes into the Reuters-90 stage (Y11/Y12) and the
+    # Books stage (Y13/Y14/Y16).  ``hf_model`` (roberta-base) further separates
+    # them from the ModernBERT cells.
+    if dataset == "reuters90":
+        if suffix in ("rb_spurs", "rb_raw_ep2"):
+            return "Y11"
+        if suffix == "rb_raw_budget" or re.fullmatch(r"s\d+_rb_(?:spurs|raw_ep[1234]|raw_budget)", suffix):
+            return "Y12"
+        # min-5 rare-class control (y15): Raw-budget with the BIO-IS min-5
+        # replacement rule, both encoders, all three training seeds.
+        if re.fullmatch(r"(?:s\d+_)?(?:rb_)?raw_min5_budget", suffix):
+            return "Y15"
+    elif dataset == "books":
+        if suffix in ("rb_spurs", "rb_raw_ep2"):
+            return "Y13"
+        if suffix == "rb_raw_budget":
+            return "Y14"
+        if suffix == "rb_raw_min5_budget":
+            return "Y16"
     if re.fullmatch(r"raw_ep[1234]", suffix):
         return "Y2"
+    if suffix == "raw_budget":
+        return "Y8"
+    if re.fullmatch(r"s\d+_(?:spurs|raw_ep[1234]|raw_budget)", suffix):
+        return "Y9"
     if suffix.startswith("sel_"):
         return "Y3"
     if suffix.startswith("raw_rand"):
@@ -193,8 +295,33 @@ def landed_packages(observed: set[tuple[str, str, str, int]]) -> list[str]:
 def expected_cells(observed: set[tuple[str, str, str, int]] | None = None
                    ) -> set[tuple[str, str, str, int]]:
     cells: set[tuple[str, str, str, int]] = set()
+    seen3 = {cell[:3] for cell in (observed or set())}
     for name in landed_packages(observed or set()):
         for camp, ds, arm in REVIEW2_PACKAGES[name]:
+            for f in range(5):
+                cells.add((camp, ds, arm, f))
+    for name, pkg_cells in ELICIT_PACKAGES.items():
+        if not any(cell in seen3 for cell in pkg_cells):
+            continue
+        for camp, ds, arm in pkg_cells:
+            for f in range(5):
+                cells.add((camp, ds, arm, f))
+    for name, pkg_cells in ROBERTA_PACKAGES.items():
+        if not any(cell in seen3 for cell in pkg_cells):
+            continue
+        for camp, ds, arm in pkg_cells:
+            for f in range(5):
+                cells.add((camp, ds, arm, f))
+    for name, pkg_cells in BOOKS_ROBERTA_PACKAGES.items():
+        if not any(cell in seen3 for cell in pkg_cells):
+            continue
+        for camp, ds, arm in pkg_cells:
+            for f in range(5):
+                cells.add((camp, ds, arm, f))
+    for name, pkg_cells in MIN5_PACKAGES.items():
+        if not any(cell in seen3 for cell in pkg_cells):
+            continue
+        for camp, ds, arm in pkg_cells:
             for f in range(5):
                 cells.add((camp, ds, arm, f))
     for ds in DATASET_ORDER:
@@ -240,7 +367,7 @@ def discover_shards(results_dir: Path):
         m = _DIR_RE.match(d.name)
         if not m:
             continue
-        camp = campaign_of(m.group("suffix"))
+        camp = campaign_of(m.group("dataset"), m.group("suffix"))
         if camp is None:
             continue
         for sub in sorted(d.iterdir()):
@@ -316,8 +443,20 @@ def extract_row(rec: dict) -> dict:
     tokens = float(last["compute_proxy"])
     avg_seq_len = float(last["avg_seq_len"])
     visits = tokens / avg_seq_len if avg_seq_len else float("nan")
-    mult = cfg["epochs"] if len(pm) == 1 else cfg["epochs_per_phase"]
-    visits_from_sum = float((pm["n_train_instances"].astype(float) * mult).sum())
+    # Effective per-phase sample counts. A full-epoch phase contributes
+    # n_train_instances * epochs; a step-limited (max_steps) phase contributes
+    # only the partial final epoch, so derive the real count from n_iter rather
+    # than the nominal epoch count. This makes visits_from_sum equal the exact
+    # token counter (compute_proxy / avg_seq_len == total samples seen) even for
+    # the 35 budget-capped runs.
+    batch = float(cfg["batch_size"])
+    steps = np.diff(pm["n_iter"].astype(float), prepend=0.0)
+    bpe = np.ceil(pm["n_train_instances"].astype(float) / batch)
+    full_epochs = np.floor(steps / bpe)
+    rem = steps - full_epochs * bpe
+    visits_from_sum = float(
+        (full_epochs * pm["n_train_instances"].astype(float) + rem * batch).sum()
+    )
 
     # --- cost decomposition (I8 / S4 rule) -----------------------------------
     nonfinal_pred = float(pm["pred_time_s"].iloc[:-1].sum())
@@ -463,7 +602,8 @@ def run_invariants(rows: list[dict], dropped: list[dict], results_dir: Path, log
     d_hard = float((df["hard_f1"] - df["hard_f1_stored"]).abs().max())
     # Curriculum arms: Y1 cl/is_cl, every Y3 arm, every Y6 arm (110 before review 2).
     want_multi = sum(1 for camp, _, arm, _ in expected
-                     if (camp == "Y1" and arm in ("cl", "is_cl")) or camp in ("Y3", "Y6"))
+                     if (camp == "Y1" and arm in ("cl", "is_cl")) or camp in ("Y3", "Y6")
+                     or (camp in ("Y9", "Y11", "Y12", "Y13") and arm.endswith("_spurs")))
     log.check("I3a_multiphase_count", len(multi) == want_multi,
               f"multi-phase folds = {len(multi)} (expect {want_multi})")
     log.check("I3b_max_eq_last", d_max <= 1e-9, f"max |max_phase-last_phase| = {d_max:.2e}")
@@ -485,15 +625,18 @@ def run_invariants(rows: list[dict], dropped: list[dict], results_dir: Path, log
     ref_sel = {(ds, fold): r["_removed_dict"]
                for (camp, ds, arm, fold), r in by.items() if camp == "Y1" and arm == "is"}
     for (camp, ds, arm, fold), r in by.items():
-        if camp not in ("Y3", "Y5", "Y6"):
+        if camp not in ("Y3", "Y5", "Y6", "Y9", "Y11", "Y12", "Y13"):
             continue
         if camp == "Y5" and arm != "sweep_b0.3_t0.2":
+            continue
+        if camp in ("Y9", "Y11", "Y12", "Y13") and not arm.endswith("_spurs"):
             continue
         checked += 1
         if r["_removed_dict"] != ref_sel.get((ds, fold)):
             mismatch.append((camp, ds, arm, fold))
     log.check("I5_frozen_selection", not mismatch,
-              f"Y3(all arms)+Y5(0.3,0.2)+Y6 removed_by_class == Y1 IS; checked={checked} bad={mismatch}")
+              f"Y3(all arms)+Y5(0.3,0.2)+Y6+Y9(spurs) removed_by_class == Y1 IS; "
+              f"checked={checked} bad={mismatch}")
 
     # --- I6: V5 retention + Y4 fractions (recomputed) -----------------------
     ret_off = {}
@@ -540,17 +683,19 @@ def run_invariants(rows: list[dict], dropped: list[dict], results_dir: Path, log
               f"max |sum(components)-total| = {float(resid):.2e}")
 
     # --- I9: source-commit equality -----------------------------------------
-    def _src_diff(commit: str) -> str:
+    def _src_diff(commit: str, base: str = "4bed017") -> str:
         try:
             return subprocess.run(
-                ["git", "diff", "--stat", "4bed017", commit, "--", "src"],
+                ["git", "diff", "--stat", base, commit, "--", "src"],
                 capture_output=True, text=True, cwd=str(results_dir.parent), check=True,
             ).stdout.strip()
         except Exception as exc:  # pragma: no cover
             return f"__ERROR__ {exc}"
 
     is_r2 = df.apply(lambda r: (r["campaign"], r["dataset"], r["arm"]) in REVIEW2_CELLS, axis=1)
-    legacy = df[~is_r2]
+    is_newer = df.apply(lambda r: (r["campaign"], r["dataset"], r["arm"]) in NEWER_CELLS, axis=1)
+    is_min5 = df.apply(lambda r: (r["campaign"], r["dataset"], r["arm"]) in MIN5_NEWER_CELLS, axis=1)
+    legacy = df[~(is_r2 | is_newer | is_min5)]
     commits = sorted(set(df["commit"].dropna()))
     camp_commits = {c: sorted(set(g["commit"])) for c, g in legacy.groupby("campaign")}
     diff = _src_diff("61bc115")
@@ -562,11 +707,58 @@ def run_invariants(rows: list[dict], dropped: list[dict], results_dir: Path, log
     )
     log.check("I9b_commit_per_campaign", ok_commits, f"commits per campaign = {camp_commits}; all={commits}")
     # Review-2 cells run from a later commit; any commit is fine as long as src/
-    # is byte-identical to Y1's, so the new arms train with the same code.
+    # is byte-identical to Y1's (4bed017), so the new arms train with the same
+    # code as the Y1 reference they are compared against.
     r2_commits = sorted({str(c) for c in df[is_r2]["commit"]})
     r2_bad = {c: _src_diff(c)[:80] for c in r2_commits if c in ("None", "nan") or _src_diff(c)}
     log.check("I9c_review2_src_unchanged", not r2_bad,
               f"review-2 commits {r2_commits or 'none'} have src == 4bed017; bad={r2_bad}")
+    # Newer cells (y10 Medline Raw@2, y11/y12 RoBERTa) run from the y9+ codebase
+    # (max_steps / train_seed added): their arms are compared among themselves,
+    # so they must be src-identical to the y9 reference 680c35e (confirmed
+    # 12ad52d..844c3ec empty), not to the older 4bed017.
+    newer_commits = sorted({str(c) for c in df[is_newer]["commit"]})
+    newer_bad = {c: _src_diff(c, "680c35e")[:80] for c in newer_commits
+                 if c in ("None", "nan") or _src_diff(c, "680c35e")}
+    log.check("I9d_newer_src_unchanged", not newer_bad,
+              f"newer commits {newer_commits or 'none'} have src == 680c35e; bad={newer_bad}")
+    # y14/y15/y16 add the raw_upsample_min_count feature on top of 680c35e; they
+    # are compared among themselves (and against the y13 SPURS, where the feature
+    # is inert), so they must be src-identical to 5d34538 -- EXCEPT y15 (Reuters),
+    # which re-ran after the CLI forwarding fix so the min-5 flag actually reaches
+    # the runner. That fix touches only the two CLI forwarding files below;
+    # pipeline/model/curriculum code is untouched, so the y15 arms still train with
+    # the same model code as their reference. y14/y16 (Books) remain at 5d34538.
+    _MIN5_CLI_FIX_FILES = {
+        "src/bio_is_curriculum/cli/args.py",
+        "src/bio_is_curriculum/cli/experiment.py",
+    }
+
+    def _src_changed_files(commit: str, base: str) -> set[str]:
+        try:
+            out = subprocess.run(
+                ["git", "diff", "--name-only", base, commit, "--", "src"],
+                capture_output=True, text=True, cwd=str(results_dir.parent), check=True,
+            ).stdout.strip()
+            return set(out.splitlines()) if out else set()
+        except Exception:  # pragma: no cover
+            return {"__ERROR__"}
+
+    min5_commits = sorted({str(c) for c in df[is_min5]["commit"]})
+    y15_commits = {str(c) for c in df[(df["campaign"] == "Y15") & is_min5]["commit"]}
+    min5_bad: dict[str, str] = {}
+    for c in min5_commits:
+        if c in ("None", "nan"):
+            min5_bad[c] = "no commit"
+            continue
+        changed = _src_changed_files(c, "5d34538")
+        if c in y15_commits:
+            if changed - _MIN5_CLI_FIX_FILES:
+                min5_bad[c] = f"unexpected src changes: {sorted(changed - _MIN5_CLI_FIX_FILES)}"
+        elif changed:
+            min5_bad[c] = f"src changed: {sorted(changed)}"
+    log.check("I9e_min5_src_unchanged", not min5_bad,
+              f"min5 commits {min5_commits or 'none'} src == 5d34538 (y15 may differ only in the 2 CLI fix files); bad={min5_bad}")
 
     # --- I10: dataset order (V8) --------------------------------------------
     y1 = df[df["campaign"] == "Y1"]
@@ -584,6 +776,8 @@ def run_invariants(rows: list[dict], dropped: list[dict], results_dir: Path, log
     for (camp, ds, arm, fold), r in by.items():
         if camp not in Y1_COUNTERPART:
             continue
+        if (camp, ds, arm) in NEWER_CELLS:
+            continue  # medline Raw@2 has no Y1 factorial counterpart (medline is not a 5-base arm)
         ref = by.get(("Y1", ds, Y1_COUNTERPART[camp], fold))
         if ref is None:
             cross_bad.append((camp, ds, arm, fold, "no Y1 counterpart"))
