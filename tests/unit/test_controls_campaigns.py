@@ -369,3 +369,43 @@ def test_y16_books_min5_cap_is_filled_and_reaches_config():
 
     text = (CAMPAIGNS / "roberta_books_min5.yaml").read_text(encoding="utf-8")
     assert "TODO(placeholder)" not in text
+
+
+def test_y17_leakfree_spurs_group_duplicates_reaches_config_and_argv():
+    """SPURS leak-free: the grouped-probe flag must survive YAML -> config -> argv.
+
+    Guards the silent-key failure mode (see campaign-silent-key-drop): if
+    ``instance_selection.group_duplicates`` were misspelled or unforwarded, the
+    y17 arms would silently re-run the leaky SPURS and the whole re-run would be
+    void.  Also pins the 6-arm shape (2 encoders x 3 seeds) and that the only
+    things differing across arms are hf_model and train_seed.
+    """
+    from bio_is_curriculum.cli.args import args_to_config, build_parser
+    from bio_is_curriculum.cli.experiment import _build_cli_args
+
+    batches = _expand("leakfree_spurs_reuters90.yaml")
+    assert len(batches) == 6
+
+    for batch in batches:
+        assert batch.modes == ["is_cl"]
+        assert batch.run.biois_group_duplicates is True
+        assert batch.run.beta == 0.3 and batch.run.theta == 0.2
+        assert batch.run.random_state == 42
+        argv = _build_cli_args(batch.run, "is_cl", 0, batch.experiment_id)
+        assert "--biois-group-duplicates" in argv
+        sub = args_to_config(build_parser().parse_args(argv[3:]))
+        assert sub.biois_group_duplicates is True
+
+    cap = {(b.run.hf_model, b.run.train_seed) for b in batches}
+    assert cap == {
+        ("answerdotai/ModernBERT-base", None),
+        ("answerdotai/ModernBERT-base", 1042),
+        ("answerdotai/ModernBERT-base", 2042),
+        ("roberta-base", None),
+        ("roberta-base", 1042),
+        ("roberta-base", 2042),
+    }
+
+    # SPURS is 6 epochs (epochs_per_phase=2), no max_steps, for every arm.
+    assert all(b.run.epochs == 6 and b.run.epochs_per_phase == 2 for b in batches)
+    assert all(b.run.max_steps is None for b in batches)

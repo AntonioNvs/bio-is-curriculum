@@ -119,6 +119,10 @@ CAMPAIGNS: dict[str, str] = {
     # Same control for Books/RoBERTa (y13/y14's data); cap is y14's (1794). min-5
     # is a no-op on Books (min class 882/fold), so this is byte-identical to y14.
     "y16": "roberta_books_min5.yaml",
+    # SPURS with a leak-free BIO-IS probe (grouped OOF CV), both encoders, all
+    # three seeds.  Gated: run only after leakfree_probe_check.py shows the leak
+    # changed selection/phase weights in the exposed rare classes.
+    "y17": "leakfree_spurs_reuters90.yaml",
 }
 
 # A campaign carrying this marker has an unfilled measured value; the runner
@@ -200,6 +204,10 @@ SHARD_HOURS: dict[str, dict[str, float]] = {
     "y16": {
         # RoBERTa Books Raw-budget ≈ SPURS total ~690 s/fold, +margin (== y14).
         "books": 0.25,
+    },
+    "y17": {
+        # 6 arms (2 encoders x 3 seeds) x ~313-400 s = ~2,140 s/fold, +margin.
+        "reuters90": 0.65,
     },
 }
 

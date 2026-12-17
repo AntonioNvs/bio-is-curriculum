@@ -216,6 +216,9 @@ DECLARED_FACTORS = {
     "Y14": set(),
     "Y15": {"hf_model", "train_seed", "max_steps"},
     "Y16": set(),
+    # Y17 (leak-free SPURS): the only factors that differ across the 6 arms are
+    # the encoder and the training seed; biois_group_duplicates is True for all.
+    "Y17": {"hf_model", "train_seed"},
 }
 # Bookkeeping / derived keys that are not configuration factors.
 BOOKKEEPING = {"mode", "run_id", "timestamp", "experiment_id", "is_stats", "git_commit"}
@@ -234,7 +237,7 @@ CONFIG_COLUMNS = [
     "curriculum_q", "curriculum_margin_weight", "curriculum_entropy_weight",
     "curriculum_length_weight", "curriculum_phase_max_lengths",
     "epochs", "epochs_per_phase", "max_steps", "train_seed",
-    "train_fraction", "beta", "theta",
+    "train_fraction", "beta", "theta", "biois_group_duplicates",
 ]
 TIMING_COLUMNS = [
     "data_load_time_s", "preprocess_time_s", "is_fit_time_s", "cl_signal_extract",
@@ -261,6 +264,10 @@ def campaign_of(dataset: str, suffix: str) -> str | None:
         # replacement rule, both encoders, all three training seeds.
         if re.fullmatch(r"(?:s\d+_)?(?:rb_)?raw_min5_budget", suffix):
             return "Y15"
+        # leak-free SPURS (y17): the SPURS arm with the BIO-IS probe CV grouped
+        # by (text, label), both encoders, all three training seeds.
+        if re.fullmatch(r"(?:s\d+_)?(?:rb_)?lf_spurs", suffix):
+            return "Y17"
     elif dataset == "books":
         if suffix in ("rb_spurs", "rb_raw_ep2"):
             return "Y13"
