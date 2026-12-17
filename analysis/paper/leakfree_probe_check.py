@@ -50,7 +50,6 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from SPURS_auditoria_Y16 import get_rows, group_columns  # noqa: E402
 from bio_is_curriculum.curriculum.class_balance import balance_phase_indices  # noqa: E402
 from bio_is_curriculum.curriculum.methods.biois_discrete import BIOISDiscreteCurriculum  # noqa: E402
 from bio_is_curriculum.data.loader import DatasetLoader  # noqa: E402
@@ -187,17 +186,35 @@ def _phases(sel, X5, y5, texts5):
 
 
 def run(data, root, out):
-    index = pd.read_csv(data / 'runs_index.csv')
     loader = DatasetLoader(str(root / 'datasets'), 'reuters90')
     scores = loader.load_texts_and_scores()[1]
     labels = np.unique(scores)
-    groups = group_columns(index, labels)
+    # Faixa (rara/média/frequente) pelos 30 rótulos de menor/maior suporte no corpus.
+    # Autocontido (não depende de runs_index.csv); aproxima group_columns, que usa
+    # as contagens de treino do seletor Y1. Só afeta o rótulo "rare_never" das
+    # classes nunca expostas; as 18 expostas são identificadas por contagem < 5.
+    support = Counter(int(s) for s in scores)
+    order = sorted(labels, key=lambda c: (support[int(c)], int(c)))
     band_of = np.empty(K, dtype=object)
-    for g, row in zip(('rare', 'mid', 'frequent'), groups):
-        band_of[row] = g
+    band_of[order[:30]] = 'rare'
+    band_of[order[30:60]] = 'mid'
+    band_of[order[60:90]] = 'frequent'
     exposed = Counter()
-    ref_is = get_rows(index, 'reuters90', 'Y1', 'is_cl')
-    ref_rb = get_rows(index, 'reuters90', 'Y11', 'rb_spurs')
+
+    # Validação opcional contra os resultados persistidos (só onde o índice e os
+    # dirs existirem; no pod sem resultados, a checagem roda mesmo assim).
+    ref_is = ref_rb = None
+    index_path = data / 'runs_index.csv'
+    if index_path.exists():
+        try:
+            from SPURS_auditoria_Y16 import get_rows  # noqa: E402
+
+            index = pd.read_csv(index_path)
+            ref_is = get_rows(index, 'reuters90', 'Y1', 'is_cl')
+            ref_rb = get_rows(index, 'reuters90', 'Y11', 'rb_spurs')
+        except Exception as exc:
+            print(f'  [validation disabled: {exc}]', flush=True)
+            ref_is = ref_rb = None
 
     folds_out = []
     validation = dict(selection_ok=[], phase_ok=[], n_checked=0)
@@ -225,19 +242,24 @@ def run(data, root, out):
                                   hard_weight_by_class=ph["hard_weight_by_class"],
                                   noise_by_class=ph["noise_by_class"])
 
-        # valida ORIG contra persistido (seleção e fases devem bater exatamente)
-        r = ref_is[ref_is.fold == fold].iloc[0]
-        total_p = {int(k): v for k, v in json.loads(r.total_by_class).items()}
-        rem_p = {int(k): v for k, v in json.loads(r.removed_by_class).items()}
-        sel_ok = Counter(y5.tolist()) == Counter(total_p) and fold_var['ORIG']['removed_by_class'] == rem_p
-        rb = ref_rb[ref_rb.fold == fold].iloc[0]
-        pm = json.loads((root / rb.dir / 'phase_membership.json').read_text())
-        ph_ok = fold_var['ORIG']['selected_by_class'] == {int(k): v for k, v in pm['selected_by_class'].items()}
-        ph_ok &= fold_var['ORIG']['per_phase'] == {ph: {int(k): v for k, v in d.items()}
-                                                   for ph, d in pm['per_phase_by_class'].items()}
-        validation['selection_ok'].append(bool(sel_ok))
-        validation['phase_ok'].append(bool(ph_ok))
-        validation['n_checked'] += 1
+        # valida ORIG contra persistido (opcional; ignora se dirs/índice ausentes)
+        if ref_is is not None:
+            try:
+                r = ref_is[ref_is.fold == fold].iloc[0]
+                total_p = {int(k): v for k, v in json.loads(r.total_by_class).items()}
+                rem_p = {int(k): v for k, v in json.loads(r.removed_by_class).items()}
+                sel_ok = Counter(y5.tolist()) == Counter(total_p) and fold_var['ORIG']['removed_by_class'] == rem_p
+                rb = ref_rb[ref_rb.fold == fold].iloc[0]
+                pm = json.loads((root / rb.dir / 'phase_membership.json').read_text())
+                ph_ok = fold_var['ORIG']['selected_by_class'] == {int(k): v for k, v in pm['selected_by_class'].items()}
+                ph_ok &= fold_var['ORIG']['per_phase'] == {ph: {int(k): v for k, v in d.items()}
+                                                           for ph, d in pm['per_phase_by_class'].items()}
+                validation['selection_ok'].append(bool(sel_ok))
+                validation['phase_ok'].append(bool(ph_ok))
+                validation['n_checked'] += 1
+            except Exception as exc:
+                print(f'  [validation skipped, fold {fold}: {exc}]', flush=True)
+                ref_is = ref_rb = None
         folds_out.append(fold_var)
 
     # categoria de exposição por classe (0..90, global == local)
