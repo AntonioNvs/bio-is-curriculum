@@ -113,15 +113,16 @@ def _probe_variant(name, X5, y5, texts5):
         g = np.array([ids[t] for t in texts5], dtype=np.int64)
         return oof_lr_probas(X5, y5, random_state=RANDOM_STATE, groups=g)
     if name == "PURGED":
-        first, order = {}, []
+        first = {}                     # (texto, rótulo) -> índice da primeira ocorrência
+        order = []                     # por linha: índice da primeira ocorrência
         for i, (t, c) in enumerate(zip(texts5, y5.tolist())):
             if (t, c) not in first:
                 first[(t, c)] = i
-            order.append((t, c))
-        uni = np.array(sorted(first.values()), dtype=np.int64)
+            order.append(first[(t, c)])
+        uni = np.array(sorted(set(order)), dtype=np.int64)
         p_uni = oof_lr_probas(X5[uni], y5[uni], random_state=RANDOM_STATE)
-        idx = {k: v for v, k in enumerate(first.values())}
-        return p_uni[[idx[k] for k in order]]
+        rank = {v: j for j, v in enumerate(uni)}   # índice de linha -> posição em uni
+        return p_uni[[rank[i] for i in order]]
     raise ValueError(name)
 
 
@@ -185,7 +186,7 @@ def _phases(sel, X5, y5, texts5):
     return out
 
 
-def run(data, root, out):
+def run(data, root, out, variants=VARIANTS, folds=(0, 1, 2, 3, 4)):
     loader = DatasetLoader(str(root / 'datasets'), 'reuters90')
     scores = loader.load_texts_and_scores()[1]
     labels = np.unique(scores)
@@ -218,7 +219,7 @@ def run(data, root, out):
 
     folds_out = []
     validation = dict(selection_ok=[], phase_ok=[], n_checked=0)
-    for fold in range(5):
+    for fold in folds:
         X_raw, y_raw, _, _, texts_raw, _ = loader.load_aligned_fold(fold, n_splits=5)
         split = split_train_val(X_raw, y_raw, texts_raw, y_raw, random_state=RANDOM_STATE)
         X_tr, y_tr, texts_tr = split["X_train"], split["y_train"], split["texts_train"]
@@ -232,7 +233,7 @@ def run(data, root, out):
                 exposed[int(c)] += 1
 
         fold_var = {}
-        for name in VARIANTS:
+        for name in variants:
             probas = _probe_variant(name, X5, y5, texts5)
             sel, removed = _selection_removed(probas, X5, y5)
             ph = _phases(sel, X5, y5, texts5)
@@ -271,10 +272,10 @@ def run(data, root, out):
 
     # diffs por classe: cada variante vs ORIG, nas classes expostas vs demais
     diff = {}
-    for name in VARIANTS[1:]:
+    for name in variants[1:]:
         d = dict(changed_removed=[], changed_phase=[], changed_hard_weight=[], changed_noise=[])
-        for fold in range(5):
-            a, b = folds_out[fold]['ORIG'], folds_out[fold][name]
+        for i, fold in enumerate(folds):
+            a, b = folds_out[i]['ORIG'], folds_out[i][name]
             for c in range(K):
                 ca = a['removed_by_class'].get(c, 0) != b['removed_by_class'].get(c, 0)
                 pa = a['per_phase'] != b['per_phase']
@@ -303,7 +304,8 @@ def run(data, root, out):
 
     result = dict(
         mode='leakfree_probe_cpu_check', dataset='reuters90',
-        variants=VARIANTS, beta=BETA, theta=THETA, curriculum_beta=CBETA,
+        variants=list(variants), folds=list(folds),
+        beta=BETA, theta=THETA, curriculum_beta=CBETA,
         class_categories=cat, validation=validation,
         diff_vs_orig=diff, fold_variants=folds_out,
     )
@@ -320,5 +322,17 @@ if __name__ == '__main__':
     ap.add_argument('--data', type=Path, default=Path('analysis/paper/out'))
     ap.add_argument('--root', type=Path, default=Path('.'))
     ap.add_argument('--out', type=Path, default=None)
+    ap.add_argument('--variants', type=str, default='ORIG,LEAKFREE',
+                    help='variantes de CV separadas por vírgula '
+                         '(ORIG,LEAKFREE,PURGED,TEXT,RESHUFFLE). ORIG é sempre a referência. '
+                         'Cada variante ~= 5 LR fits (~6-8 min nos 5 folds).')
+    ap.add_argument('--folds', type=str, default='0,1,2,3,4',
+                    help='folds a rodar, separados por vírgula')
     args = ap.parse_args()
-    run(args.data, args.root.resolve(), args.out)
+
+    names = [v.strip() for v in args.variants.split(',') if v.strip()]
+    if 'ORIG' in names:
+        names.remove('ORIG')
+    variants = ('ORIG', *names)          # ORIG sempre primeiro (referência dos diffs)
+    folds = tuple(int(f) for f in args.folds.split(',') if f.strip())
+    run(args.data, args.root.resolve(), args.out, variants=variants, folds=folds)
