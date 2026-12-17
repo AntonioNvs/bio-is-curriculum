@@ -39,6 +39,8 @@ def merge_yaml_to_experiment_config(yaml_cfg: dict) -> ExperimentConfig:
     for key in ("beta", "theta"):
         if key in is_cfg:
             data[key] = is_cfg[key]
+    if "group_duplicates" in is_cfg:
+        data["biois_group_duplicates"] = bool(is_cfg["group_duplicates"])
 
     t_cfg = yaml_cfg.get("training", {})
     training_keys = (

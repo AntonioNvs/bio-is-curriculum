@@ -27,6 +27,7 @@ from bio_is_curriculum.curriculum.methods.registry import (
 )
 from bio_is_curriculum.data.loader import DatasetLoader
 from bio_is_curriculum.data.preprocessing import (
+    duplicate_groups,
     maybe_upsample_for_biois,
     print_class_distribution,
     print_oversampling,
@@ -270,8 +271,15 @@ def run_experiment(cfg: ExperimentConfig) -> dict:
         biois_beta = cfg.beta if needs_is else 0.0
         biois_theta = cfg.theta if needs_is else 0.0
         selector = BIOIS(beta=biois_beta, theta=biois_theta, random_state=cfg.random_state)
+        cv_groups = None
+        if cfg.biois_group_duplicates:
+            cv_groups = duplicate_groups(y_train, texts=texts_train, X=X_train)
+            print(
+                f"  BIOIS probe CV grouped by (text, label): {len(y_train)} rows -> "
+                f"{len(np.unique(cv_groups))} groups"
+            )
         t0_is = time.perf_counter()
-        selector.fit(X_train, y_train)
+        selector.fit(X_train, y_train, groups=cv_groups)
         preprocess_time = time.perf_counter() - t0_is
         recorder.log_timing("is_fit_time_s", preprocess_time)
 
@@ -298,6 +306,10 @@ def run_experiment(cfg: ExperimentConfig) -> dict:
                 "n_train_after": n_after_is,
                 "n_removed": len(y_train_arr) - n_after_is,
                 "reduction": selector.reduction_ if needs_is else 0.0,
+                "cv_grouped": cv_groups is not None,
+                "n_cv_groups": (
+                    int(len(np.unique(cv_groups))) if cv_groups is not None else None
+                ),
             },
         })
 

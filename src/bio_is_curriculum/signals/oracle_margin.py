@@ -10,7 +10,7 @@ import copy
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import StratifiedKFold
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 from sklearn.utils.multiclass import unique_labels
 
 
@@ -40,16 +40,28 @@ def oof_lr_probas(
     *,
     random_state: int = 0,
     n_splits: int = 5,
+    groups=None,
 ) -> np.ndarray:
-    """Out-of-fold class probabilities from stratified k-fold LR on TF-IDF."""
+    """Out-of-fold class probabilities from stratified k-fold LR on TF-IDF.
+
+    With ``groups`` the folds come from ``StratifiedGroupKFold``: rows sharing a
+    group id (e.g. the min-2/min-5 copies of one document) always land in the
+    same fold, so no row is scored by an LR trained on a copy of itself.
+    ``groups=None`` keeps the original ``StratifiedKFold`` split bit-for-bit.
+    """
     y = np.asarray(y)
     nrows = X.shape[0]
     classes = unique_labels(y)
     ncolumns = len(classes)
     proba_everyone = np.zeros((nrows, ncolumns))
 
-    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
-    for train_index, val_index in skf.split(X, y):
+    if groups is None:
+        skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
+        folds = skf.split(X, y)
+    else:
+        sgkf = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
+        folds = sgkf.split(X, y, groups=np.asarray(groups))
+    for train_index, val_index in folds:
         X_train, y_train = X[train_index], y[train_index]
         X_val = X[val_index]
 

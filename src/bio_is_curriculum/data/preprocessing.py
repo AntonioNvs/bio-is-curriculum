@@ -93,6 +93,34 @@ def maybe_upsample_for_biois(X_train, y_train, texts_train, random_state: int):
     return X_train, y_train, texts_train, None
 
 
+def duplicate_groups(y, texts: list[str] | None = None, X=None) -> np.ndarray:
+    """One group id per row; rows with the same (text, label) share an id.
+
+    Covers the min-2 and min-5 copies (identical text and label by construction)
+    and natural same-label duplicates of the corpus. Rows with the same text but
+    a different label (flattened multi-label documents) stay in separate groups.
+    Without ``texts`` the TF-IDF row is the identity key.
+    """
+    y = np.asarray(y)
+    if texts is not None:
+        keys = list(zip(texts, y.tolist()))
+    else:
+        from scipy import sparse
+
+        if sparse.issparse(X):
+            X = X.tocsr()
+            keys = [
+                (X.indices[X.indptr[i]:X.indptr[i + 1]].tobytes(),
+                 X.data[X.indptr[i]:X.indptr[i + 1]].tobytes(), int(y[i]))
+                for i in range(X.shape[0])
+            ]
+        else:
+            X = np.asarray(X)
+            keys = [(X[i].tobytes(), int(y[i])) for i in range(X.shape[0])]
+    ids: dict = {}
+    return np.array([ids.setdefault(k, len(ids)) for k in keys], dtype=np.int64)
+
+
 def print_class_distribution(y_train) -> None:
     print(f"  Train classes (TF-IDF): {Counter(np.asarray(y_train).tolist())}")
 

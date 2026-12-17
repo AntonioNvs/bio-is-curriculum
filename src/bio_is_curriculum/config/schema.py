@@ -25,6 +25,7 @@ class ExperimentConfig:
     baseline: int | None = None
     beta: float = DEFAULTS["beta"]
     theta: float = DEFAULTS["theta"]
+    biois_group_duplicates: bool = DEFAULTS["biois_group_duplicates"]
     random_state: int = DEFAULTS["random_state"]
     train_seed: int | None = DEFAULTS["train_seed"]
     curriculum_method: str = DEFAULTS["curriculum_method"]

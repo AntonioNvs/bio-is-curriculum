@@ -100,7 +100,9 @@ class BIOIS(InstanceSelectionMixin):
         from bio_is_curriculum.signals.oracle_margin import oof_lr_probas
 
         seed = self.random_state if self.random_state is not None else 0
-        probaEveryone = oof_lr_probas(X, y, random_state=seed)
+        probaEveryone = oof_lr_probas(
+            X, y, random_state=seed, groups=getattr(self, "cv_groups_", None),
+        )
         self.classes_ = unique_labels(y)
         pred = np.argmax(probaEveryone, axis=1)
         print(f"Micro: {f1_score(y, pred,average='micro')}")

@@ -30,10 +30,16 @@ class InstanceSelectionMixin(InstanceSelectionBase):
         """
         pass
 
-    def fit(self, X, y):
-        """Call reduce data procedure."""
+    def fit(self, X, y, groups=None):
+        """Call reduce data procedure.
+
+        ``groups`` (optional, one id per row) reaches the weak classifier's
+        internal cross-validation so duplicated rows never straddle its folds;
+        None keeps the original ungrouped split.
+        """
         self.X = X
         self.y = y
+        self.cv_groups_ = groups
 
         self.select_data(X, y)
 

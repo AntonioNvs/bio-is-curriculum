@@ -80,6 +80,8 @@ def _build_cli_args(cfg, mode: str, fold: int, experiment_id: str) -> list[str]:
 
     if mode not in ("raw",):
         args += ["--beta", str(cfg.beta), "--theta", str(cfg.theta)]
+        if cfg.biois_group_duplicates:
+            args.append("--biois-group-duplicates")
 
     args += [
         "--epochs", str(cfg.epochs),

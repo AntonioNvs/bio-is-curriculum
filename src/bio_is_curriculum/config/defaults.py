@@ -17,6 +17,10 @@ DEFAULTS: dict = {
     "hard_slice_quantile": 0.8,
     "beta": 0.3,
     "theta": 0.2,
+    # Group the BIO-IS weak classifier's internal 5-fold CV by (text, label), so
+    # the min-2/min-5 copies of a document (and natural same-label duplicates)
+    # never sit on both sides of a probe fold. False = original StratifiedKFold.
+    "biois_group_duplicates": False,
     "epochs": 6,
     "epochs_per_phase": 2,
     "max_steps": None,
