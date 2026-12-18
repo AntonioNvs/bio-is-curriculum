@@ -123,6 +123,8 @@ CAMPAIGNS: dict[str, str] = {
     # three seeds.  Gated: run only after leakfree_probe_check.py shows the leak
     # changed selection/phase weights in the exposed rare classes.
     "y17": "leakfree_spurs_reuters90.yaml",
+    # Final Raw min-2 vs min-5 controls at Y17's summed phase compute proxy.
+    "y18": "raw_bracket_reuters90.yaml",
 }
 
 # A campaign carrying this marker has an unfilled measured value; the runner
@@ -208,6 +210,10 @@ SHARD_HOURS: dict[str, dict[str, float]] = {
     "y17": {
         # 6 arms (2 encoders x 3 seeds) x ~313-400 s = ~2,140 s/fold, +margin.
         "reuters90": 0.65,
+    },
+    "y18": {
+        # 12 Raw fits/fold (2 variants x 2 encoders x 3 seeds), max_steps=926.
+        "reuters90": 1.4,
     },
 }
 

@@ -409,3 +409,55 @@ def test_y17_leakfree_spurs_group_duplicates_reaches_config_and_argv():
     # SPURS is 6 epochs (epochs_per_phase=2), no max_steps, for every arm.
     assert all(b.run.epochs == 6 and b.run.epochs_per_phase == 2 for b in batches)
     assert all(b.run.max_steps is None for b in batches)
+
+
+def test_y18_expands_to_matched_raw_min2_and_min5_arms():
+    """Y18 has both Raw controls across encoders, seeds and identical folds."""
+    batches = _expand("raw_bracket_reuters90.yaml")
+    assert len(batches) == 12  # 2 arms x 2 encoders x 3 training seeds
+
+    min2 = [b for b in batches if "_raw_min2_926" in b.experiment_id]
+    min5 = [b for b in batches if "_raw_min5_926" in b.experiment_id]
+    assert len(min2) == len(min5) == 6
+
+    for batch in batches:
+        assert batch.dataset == "reuters90"
+        assert batch.modes == ["raw"]
+        assert batch.folds == [0, 1, 2, 3, 4]
+        assert batch.run.random_state == 42
+        assert batch.run.max_steps == 926
+
+    # The ordinary min-2 stabilization is already part of split_train_val.
+    # The min-2 control therefore leaves the optional second pass disabled.
+    assert all(b.run.raw_upsample_min_count is None for b in min2)
+    assert all(b.run.raw_upsample_min_count == 5 for b in min5)
+
+    expected_encoders_seeds = {
+        ("answerdotai/ModernBERT-base", None),
+        ("answerdotai/ModernBERT-base", 1042),
+        ("answerdotai/ModernBERT-base", 2042),
+        ("roberta-base", None),
+        ("roberta-base", 1042),
+        ("roberta-base", 2042),
+    }
+    assert {(b.run.hf_model, b.run.train_seed) for b in min2} == expected_encoders_seeds
+    assert {(b.run.hf_model, b.run.train_seed) for b in min5} == expected_encoders_seeds
+
+
+def test_y18_raw_upsample_flag_round_trips_and_is_off_for_min2():
+    """Guard the YAML -> subprocess argv -> parser path that once dropped min-5."""
+    from bio_is_curriculum.cli.args import args_to_config, build_parser
+    from bio_is_curriculum.cli.experiment import _build_cli_args
+
+    batches = _expand("raw_bracket_reuters90.yaml")
+    for batch in batches:
+        argv = _build_cli_args(batch.run, "raw", 0, batch.experiment_id)
+        flag = "--raw-upsample-min-count"
+        if batch.run.raw_upsample_min_count is None:
+            assert flag not in argv
+        else:
+            flag_i = argv.index(flag)
+            assert argv[flag_i + 1] == "5"
+
+        parsed = args_to_config(build_parser().parse_args(argv[3:]))
+        assert parsed.raw_upsample_min_count == batch.run.raw_upsample_min_count

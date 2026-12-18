@@ -533,3 +533,20 @@ def test_per_shard_gate_does_not_scale_by_modes():
     runner.calibration_gate(shard, 0.15 * 3600, 1, no_gate=False, per_shard=True)
     with pytest.raises(SystemExit):
         runner.calibration_gate(shard, 0.15 * 3600, 1, no_gate=False)
+
+
+def test_y18_loads_five_shards_and_uses_its_per_shard_budget():
+    campaign = runner.load_campaign("y18")
+
+    assert len(campaign.shards) == 5
+    assert {(s.dataset, s.fold) for s in campaign.shards} == {
+        ("reuters90", fold) for fold in range(5)
+    }
+    assert campaign.budget_is_per_shard
+    assert campaign.modes_per_shard == 1
+    assert {s.declared_hours for s in campaign.shards} == {1.4}
+    assert runner.PLACEHOLDER_MARKER not in campaign.text
+
+    cmd = runner.shard_command(campaign, campaign.shards[0])
+    assert "--no-docker" in cmd
+    assert "experiments/campaigns/raw_bracket_reuters90.yaml" in cmd

@@ -1,0 +1,123 @@
+# Final Reuters-90 Raw control bracket (Y18).
+#
+# Compare the completed Y17 leak-free SPURS runs with two Raw controls:
+#   1. the standard Raw path, which already has min-2 stabilization in
+#      split_train_val (raw_upsample_min_count is intentionally unset);
+#   2. the same Raw path with the additional min-5 training-only replacement
+#      pass. This is the missing balancing control from the earlier campaign.
+#
+# Do not set raw_upsample_min_count=2 for arm 1: that would add a second min-2
+# pass after split_train_val and would not reproduce the standard Raw baseline.
+# The min-5 pass runs after the shared min-2 split and affects training rows only.
+# Y17 is reused as the SPURS reference; no SPURS jobs are repeated here.
+#
+# Both Raw arms use 926 max_steps. This cap matches the summed Y17 phase
+# compute_proxy to within about 0.5%, using the observed Raw per-step proxy; report
+# realized train_time_s separately. Do not infer the target from summary.csv,
+# whose compute_proxy is a max-over-phases value rather than the phase sum.
+#
+# Scope: 2 Raw variants x 2 encoders x 3 training seeds x 5 folds = 60 fits.
+# The campaign runner shards by fold: 12 fits per shard, 5 shards total.
+# Declared budget: 1.4 GPU-h per fold (7.0 GPU-h total, with execution margin).
+#
+# RunPod: run scripts/pod_bootstrap.sh first; the campaign runner adds --no-docker.
+# Dry-run: uv run python scripts/run_campaign.py --campaign y18 --dry-run
+# Run:     uv run python scripts/run_campaign.py --campaign y18 --fail-fast
+# Status:  uv run python scripts/run_campaign.py --campaign y18 --status
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: y18_reuters90_raw_controls
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - hard_slice_macro_f1
+      - train_time_s
+      - total_time
+
+  datasets:
+    reuters90: { n_splits: 5 }
+
+  defaults:
+    model: modernbert                 # transformer backend selector; encoder = hf_model
+    folds: [0, 1, 2, 3, 4]
+    random_state: 42
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      epochs: 3
+      epochs_per_phase: 2
+      max_steps: 926
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    # ModernBERT Raw-min2: the ordinary min-2 split stabilization only.
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        hf_model: [answerdotai/ModernBERT-base]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_y18_raw_min2_926"
+
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        hf_model: [answerdotai/ModernBERT-base]
+        train_seed: [1042, 2042]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_y18_raw_min2_926"
+
+    # ModernBERT Raw-min5: same split, plus the min-5 training-only pass.
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        hf_model: [answerdotai/ModernBERT-base]
+        training.raw_upsample_min_count: [5]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_y18_raw_min5_926"
+
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        hf_model: [answerdotai/ModernBERT-base]
+        train_seed: [1042, 2042]
+        training.raw_upsample_min_count: [5]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_y18_raw_min5_926"
+
+    # RoBERTa Raw-min2: the ordinary min-2 split stabilization only.
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        hf_model: [roberta-base]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_rb_y18_raw_min2_926"
+
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        hf_model: [roberta-base]
+        train_seed: [1042, 2042]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_rb_y18_raw_min2_926"
+
+    # RoBERTa Raw-min5: same split, plus the min-5 training-only pass.
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        hf_model: [roberta-base]
+        training.raw_upsample_min_count: [5]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_rb_y18_raw_min5_926"
+
+    - datasets: [reuters90]
+      modes: [raw]
+      matrix:
+        hf_model: [roberta-base]
+        train_seed: [1042, 2042]
+        training.raw_upsample_min_count: [5]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_rb_y18_raw_min5_926"
