@@ -6,7 +6,7 @@ entirely by the S1 index (``analysis/paper/out/runs_index.csv``).  Nothing here
 trains, fits or evaluates a model: it reads the saved per-fold
 ``predictions_test.csv`` files and recomputes macro-F1 on CPU.
 
-Protocol (paper/acl_latex_new_experiments_plan.md, section 2):
+Protocol (paper/reports/acl_latex_new_experiments_plan.md, section 2):
   * Paired bootstrap over the *pooled* test instances of the folds.
   * B = 10,000, seed = 42, two-sided 90% percentile CI.
   * Resample indices are SHARED within a resampling unit (one dataset x one
@@ -202,6 +202,105 @@ def build_comparisons(available: set[tuple[str, str, str]] | None = None) -> lis
                 c.append(dict(comparison=name, kind="paired", gate="G-F2",
                               a=spurs, b=raw, role_a=label,
                               role_b="Raw" if k == 6 else f"Raw@{k}"))
+
+    # Elicit follow-up (y8/y9/y10) diagnostics — no new gate is declared. The
+    # budget-matched Raw is the cost-matched G-F2 evidence; the per-seed pairs
+    # answer whether the Reuters-90 inversion is a single-training-seed artefact;
+    # the Medline Raw@2 closes the sixth dataset's short-training neighbour.
+    if available is not None:
+        for ds in ("reuters90", "books"):
+            spurs = ("Y1", ds, "is_cl")
+            budget = ("Y8", ds, "raw_budget")
+            if spurs in available and budget in available:
+                c.append(dict(comparison=f"SPURS-Raw@budget/{ds}", kind="paired",
+                              gate="", a=spurs, b=budget,
+                              role_a="SPURS", role_b="Raw@budget"))
+        for seed in ("1042", "2042"):
+            spurs = ("Y9", "reuters90", f"s{seed}_spurs")
+            raw2 = ("Y9", "reuters90", f"s{seed}_raw_ep2")
+            budget = ("Y9", "reuters90", f"s{seed}_raw_budget")
+            if spurs in available and raw2 in available:
+                c.append(dict(comparison=f"SPURS-s{seed}-Raw@2/reuters90",
+                              kind="paired", gate="", a=spurs, b=raw2,
+                              role_a=f"SPURS (seed {seed})",
+                              role_b=f"Raw@2 (seed {seed})"))
+            if spurs in available and budget in available:
+                c.append(dict(comparison=f"SPURS-s{seed}-Raw@budget/reuters90",
+                              kind="paired", gate="", a=spurs, b=budget,
+                              role_a=f"SPURS (seed {seed})",
+                              role_b=f"Raw@budget (seed {seed})"))
+        med_spurs = ("Y1", "medline", "is_cl")
+        med_raw2 = ("Y2", "medline", "raw_ep2")
+        if med_spurs in available and med_raw2 in available:
+            c.append(dict(comparison="SPURS-Raw@2/medline", kind="paired", gate="",
+                          a=med_spurs, b=med_raw2, role_a="SPURS", role_b="Raw@2"))
+
+        # RoBERTa second encoder (y11/y12) on Reuters-90: the same three-way
+        # budget bracket as ModernBERT, per training seed, on roberta-base.  The
+        # pooled test instances are identical to the ModernBERT runs (same
+        # random_state=42 split), so these arms share the Reuters-90 resample
+        # stream and are directly comparable.
+        for seed in ("42", "1042", "2042"):
+            camp = "Y11" if seed == "42" else "Y12"
+            spurs = (camp, "reuters90", "rb_spurs" if seed == "42" else f"s{seed}_rb_spurs")
+            raw2 = (camp, "reuters90", "rb_raw_ep2" if seed == "42" else f"s{seed}_rb_raw_ep2")
+            budget = ("Y12", "reuters90", "rb_raw_budget" if seed == "42" else f"s{seed}_rb_raw_budget")
+            if spurs in available and raw2 in available:
+                c.append(dict(comparison=f"SPURS-RoBERTa-{seed}-Raw@2/reuters90",
+                              kind="paired", gate="", a=spurs, b=raw2,
+                              role_a=f"SPURS RoBERTa (seed {seed})",
+                              role_b=f"Raw@2 RoBERTa (seed {seed})"))
+            if spurs in available and budget in available:
+                c.append(dict(comparison=f"SPURS-RoBERTa-{seed}-Raw@budget/reuters90",
+                              kind="paired", gate="", a=spurs, b=budget,
+                              role_a=f"SPURS RoBERTa (seed {seed})",
+                              role_b=f"Raw@budget RoBERTa (seed {seed})"))
+
+        # Books RoBERTa second encoder (y13/y14/y16): the three-way bracket on
+        # Books (SPURS vs Raw@2 vs Raw-budget) plus the min-5 control.
+        books_spurs = ("Y13", "books", "rb_spurs")
+        books_raw2 = ("Y13", "books", "rb_raw_ep2")
+        books_budget = ("Y14", "books", "rb_raw_budget")
+        books_min5 = ("Y16", "books", "rb_raw_min5_budget")
+        if books_spurs in available and books_raw2 in available:
+            c.append(dict(comparison="SPURS-RoBERTa-42-Raw@2/books", kind="paired",
+                          gate="", a=books_spurs, b=books_raw2,
+                          role_a="SPURS RoBERTa (seed 42)",
+                          role_b="Raw@2 RoBERTa (seed 42)"))
+        if books_spurs in available and books_budget in available:
+            c.append(dict(comparison="SPURS-RoBERTa-42-Raw@budget/books", kind="paired",
+                          gate="", a=books_spurs, b=books_budget,
+                          role_a="SPURS RoBERTa (seed 42)",
+                          role_b="Raw@budget RoBERTa (seed 42)"))
+        if books_spurs in available and books_min5 in available:
+            c.append(dict(comparison="SPURS-RoBERTa-42-Raw@min5/books", kind="paired",
+                          gate="", a=books_spurs, b=books_min5,
+                          role_a="SPURS RoBERTa (seed 42)",
+                          role_b="Raw@min5 RoBERTa (seed 42)"))
+
+        # Reuters-90 min-5 control (y15): SPURS vs Raw-budget-with-min5, per
+        # encoder and training seed.  The min-5 rule is a no-op on the full
+        # training fold (min class 5/fold), so these should equal the Raw@budget
+        # comparisons up to GPU noise.
+        for seed in ("42", "1042", "2042"):
+            mb_spurs = (("Y1", "reuters90", "is_cl") if seed == "42"
+                        else ("Y9", "reuters90", f"s{seed}_spurs"))
+            mb_min5 = ("Y15", "reuters90",
+                       "raw_min5_budget" if seed == "42" else f"s{seed}_raw_min5_budget")
+            if mb_spurs in available and mb_min5 in available:
+                c.append(dict(comparison=f"SPURS-ModernBERT-{seed}-Raw@min5/reuters90",
+                              kind="paired", gate="", a=mb_spurs, b=mb_min5,
+                              role_a=f"SPURS ModernBERT (seed {seed})",
+                              role_b=f"Raw@min5 ModernBERT (seed {seed})"))
+            rb_spurs = (("Y11", "reuters90", "rb_spurs") if seed == "42"
+                        else ("Y12", "reuters90", f"s{seed}_rb_spurs"))
+            rb_min5 = ("Y15", "reuters90",
+                       "rb_raw_min5_budget" if seed == "42" else f"s{seed}_rb_raw_min5_budget")
+            if rb_spurs in available and rb_min5 in available:
+                c.append(dict(comparison=f"SPURS-RoBERTa-{seed}-Raw@min5/reuters90",
+                              kind="paired", gate="", a=rb_spurs, b=rb_min5,
+                              role_a=f"SPURS RoBERTa (seed {seed})",
+                              role_b=f"Raw@min5 RoBERTa (seed {seed})"))
     return c
 
 

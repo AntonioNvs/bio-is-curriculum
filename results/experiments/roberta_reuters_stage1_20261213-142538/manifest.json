@@ -1,0 +1,47 @@
+{
+  "schema_version": "1",
+  "event_description": "roberta_reuters_stage1",
+  "timestamp": "20261213-142538",
+  "config_path": "experiments/campaigns/roberta_reuters_stage1.yaml",
+  "started_at": "2026-12-13T14:25:38Z",
+  "finished_at": "2026-12-13T14:36:29Z",
+  "docker": {
+    "image": "bio-is-curriculum:latest",
+    "gpu_id": 0,
+    "cpus": 16,
+    "memory": "32g"
+  },
+  "summary": {
+    "layout": "compare_by_dataset",
+    "metrics": [
+      "macro_f1",
+      "train_time_s",
+      "total_time"
+    ],
+    "datasets": null
+  },
+  "runs": [
+    {
+      "experiment_id": "reuters90-5cv-20261213-142538_rb_spurs",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "is_cl"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261213-142538_rb_spurs",
+      "status": "ok"
+    },
+    {
+      "experiment_id": "reuters90-5cv-20261213-142538_rb_raw_ep2",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "raw"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261213-142538_rb_raw_ep2",
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,7794 @@
+{
+  "dataset": "reuters90",
+  "n_instances": 13327,
+  "fold_sizes": [
+    2702,
+    2673,
+    2667,
+    2660,
+    2625
+  ],
+  "n_bootstrap": 10000,
+  "seed": 42,
+  "ci_level": 0.9,
+  "arms": {
+    "ModernBERT/42/spurs": [
+      "Y1",
+      "is_cl"
+    ],
+    "ModernBERT/42/budget": [
+      "Y8",
+      "raw_budget"
+    ],
+    "ModernBERT/42/min5": [
+      "Y15",
+      "raw_min5_budget"
+    ],
+    "ModernBERT/1042/spurs": [
+      "Y9",
+      "s1042_spurs"
+    ],
+    "ModernBERT/1042/budget": [
+      "Y9",
+      "s1042_raw_budget"
+    ],
+    "ModernBERT/1042/min5": [
+      "Y15",
+      "s1042_raw_min5_budget"
+    ],
+    "ModernBERT/2042/spurs": [
+      "Y9",
+      "s2042_spurs"
+    ],
+    "ModernBERT/2042/budget": [
+      "Y9",
+      "s2042_raw_budget"
+    ],
+    "ModernBERT/2042/min5": [
+      "Y15",
+      "s2042_raw_min5_budget"
+    ],
+    "RoBERTa/42/spurs": [
+      "Y11",
+      "rb_spurs"
+    ],
+    "RoBERTa/42/budget": [
+      "Y12",
+      "rb_raw_budget"
+    ],
+    "RoBERTa/42/min5": [
+      "Y15",
+      "rb_raw_min5_budget"
+    ],
+    "RoBERTa/1042/spurs": [
+      "Y12",
+      "s1042_rb_spurs"
+    ],
+    "RoBERTa/1042/budget": [
+      "Y12",
+      "s1042_rb_raw_budget"
+    ],
+    "RoBERTa/1042/min5": [
+      "Y15",
+      "s1042_rb_raw_min5_budget"
+    ],
+    "RoBERTa/2042/spurs": [
+      "Y12",
+      "s2042_rb_spurs"
+    ],
+    "RoBERTa/2042/budget": [
+      "Y12",
+      "s2042_rb_raw_budget"
+    ],
+    "RoBERTa/2042/min5": [
+      "Y15",
+      "s2042_rb_raw_min5_budget"
+    ]
+  },
+  "class_test_presence_folds_hist": {
+    "note": "n de classes presentes no teste em 0..5 folds",
+    "rare": [
+      0,
+      0,
+      5,
+      7,
+      2,
+      16
+    ],
+    "mid": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      30
+    ],
+    "frequent": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      30
+    ]
+  },
+  "class_test_support_min_median_max": {
+    "rare": [
+      2,
+      5.5,
+      14
+    ],
+    "mid": [
+      15,
+      29.0,
+      59
+    ],
+    "frequent": [
+      59,
+      137.5,
+      3964
+    ]
+  },
+  "pooled": {
+    "level/42/ModernBERT/spurs/macro": {
+      "value": 0.34009609673075997,
+      "ci90": [
+        0.32476119681459265,
+        0.34931479968485674
+      ],
+      "excludes_zero": true
+    },
+    "level/42/ModernBERT/spurs/rare": {
+      "value": 0.11402010230425673,
+      "ci90": [
+        0.08020640110015911,
+        0.1361144095343247
+      ],
+      "excludes_zero": true
+    },
+    "level/42/ModernBERT/spurs/mid": {
+      "value": 0.38301651339379156,
+      "ci90": [
+        0.35993577689479267,
+        0.4004323837316753
+      ],
+      "excludes_zero": true
+    },
+    "level/42/ModernBERT/spurs/frequent": {
+      "value": 0.5232516744942317,
+      "ci90": [
+        0.5117793338944508,
+        0.5331751038199541
+      ],
+      "excludes_zero": true
+    },
+    "level/42/ModernBERT/budget/macro": {
+      "value": 0.3518644156766871,
+      "ci90": [
+        0.3375310666382248,
+        0.36041362888349143
+      ],
+      "excludes_zero": true
+    },
+    "level/42/ModernBERT/budget/rare": {
+      "value": 0.10637792181889642,
+      "ci90": [
+        0.07490095327788827,
+        0.12577026069299632
+      ],
+      "excludes_zero": true
+    },
+    "level/42/ModernBERT/budget/mid": {
+      "value": 0.4228292576992984,
+      "ci90": [
+        0.3999934080047843,
+        0.43962113252951046
+      ],
+      "excludes_zero": true
+    },
+    "level/42/ModernBERT/budget/frequent": {
+      "value": 0.5263860675118666,
+      "ci90": [
+        0.5153606860693399,
+        0.5358667673893791
+      ],
+      "excludes_zero": true
+    },
+    "level/42/ModernBERT/min5/macro": {
+      "value": 0.3516551944410993,
+      "ci90": [
+        0.33644559614293784,
+        0.3608564901234662
+      ],
+      "excludes_zero": true
+    },
+    "level/42/ModernBERT/min5/rare": {
+      "value": 0.12263154948499776,
+      "ci90": [
+        0.08877517696455903,
+        0.1457997906331404
+      ],
+      "excludes_zero": true
+    },
+    "level/42/ModernBERT/min5/mid": {
+      "value": 0.407586966333388,
+      "ci90": [
+        0.384620476900578,
+        0.4242397257679118
+      ],
+      "excludes_zero": true
+    },
+    "level/42/ModernBERT/min5/frequent": {
+      "value": 0.5247470675049122,
+      "ci90": [
+        0.5137144599233848,
+        0.5345763690323116
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/spurs/macro": {
+      "value": 0.3407535259219607,
+      "ci90": [
+        0.32346551404814894,
+        0.3505842135364996
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/spurs/rare": {
+      "value": 0.13265078861054092,
+      "ci90": [
+        0.09201819486937093,
+        0.15837036589785947
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/spurs/mid": {
+      "value": 0.38541563188162137,
+      "ci90": [
+        0.36221498088046966,
+        0.40264697113063896
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/spurs/frequent": {
+      "value": 0.5041941572737197,
+      "ci90": [
+        0.4928550592371613,
+        0.5141061222553116
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/budget/macro": {
+      "value": 0.34723791048500574,
+      "ci90": [
+        0.33399679843215996,
+        0.356106184066325
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/budget/rare": {
+      "value": 0.09486493670704196,
+      "ci90": [
+        0.06841698052823371,
+        0.11569655296861175
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/budget/mid": {
+      "value": 0.4256854262582689,
+      "ci90": [
+        0.402839840006957,
+        0.4429847452551524
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/budget/frequent": {
+      "value": 0.5211633684897063,
+      "ci90": [
+        0.5102939502802997,
+        0.5307646224662148
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/min5/macro": {
+      "value": 0.3477234691642493,
+      "ci90": [
+        0.333388954664905,
+        0.35670008484148163
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/min5/rare": {
+      "value": 0.11440424588935402,
+      "ci90": [
+        0.08374897917969142,
+        0.13588569172776127
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/min5/mid": {
+      "value": 0.4048563375969262,
+      "ci90": [
+        0.38201641089826976,
+        0.42248793295192977
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/ModernBERT/min5/frequent": {
+      "value": 0.5239098240064678,
+      "ci90": [
+        0.5127417976008276,
+        0.533755426427242
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/spurs/macro": {
+      "value": 0.32268867101941334,
+      "ci90": [
+        0.3062505049692268,
+        0.33248076296122964
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/spurs/rare": {
+      "value": 0.11135194839522912,
+      "ci90": [
+        0.07442753996281537,
+        0.13599124296183115
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/spurs/mid": {
+      "value": 0.35538496309234635,
+      "ci90": [
+        0.3322514293066948,
+        0.37304832981679165
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/spurs/frequent": {
+      "value": 0.5013291015706647,
+      "ci90": [
+        0.4899982086677323,
+        0.51099996639066
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/budget/macro": {
+      "value": 0.34181689969950374,
+      "ci90": [
+        0.3297137539351653,
+        0.34987047552426853
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/budget/rare": {
+      "value": 0.09236168752742478,
+      "ci90": [
+        0.07060915425621309,
+        0.1094272854951308
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/budget/mid": {
+      "value": 0.4071228485543814,
+      "ci90": [
+        0.3836604936062817,
+        0.42464717800351787
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/budget/frequent": {
+      "value": 0.525966163016705,
+      "ci90": [
+        0.5146421575023604,
+        0.5356041040847341
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/min5/macro": {
+      "value": 0.35950285827239215,
+      "ci90": [
+        0.34378932481185104,
+        0.3688960014944064
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/min5/rare": {
+      "value": 0.14021196038223901,
+      "ci90": [
+        0.1044402767913012,
+        0.16215150714973747
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/min5/mid": {
+      "value": 0.40876035111724784,
+      "ci90": [
+        0.3853641001222927,
+        0.42623510536430576
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/ModernBERT/min5/frequent": {
+      "value": 0.5295362633176898,
+      "ci90": [
+        0.5184938681537886,
+        0.5392777040148128
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/spurs/macro": {
+      "value": 0.4184672466557489,
+      "ci90": [
+        0.4000840870701294,
+        0.4283337919179583
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/spurs/rare": {
+      "value": 0.19959450982852517,
+      "ci90": [
+        0.15605340751847277,
+        0.22563949295865315
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/spurs/mid": {
+      "value": 0.49300623816085504,
+      "ci90": [
+        0.4697032871377408,
+        0.510337971587784
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/spurs/frequent": {
+      "value": 0.5628009919778665,
+      "ci90": [
+        0.5518986049827307,
+        0.5724001543304782
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/budget/macro": {
+      "value": 0.391579996886166,
+      "ci90": [
+        0.3733994582174958,
+        0.40162714351124656
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/budget/rare": {
+      "value": 0.1227415761626288,
+      "ci90": [
+        0.07914308569235244,
+        0.14884529631588453
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/budget/mid": {
+      "value": 0.4866999513842446,
+      "ci90": [
+        0.46357499861240936,
+        0.5035748286423416
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/budget/frequent": {
+      "value": 0.5652984631116247,
+      "ci90": [
+        0.5541868678535092,
+        0.5749226250849497
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/min5/macro": {
+      "value": 0.40309575037151313,
+      "ci90": [
+        0.3869967965940642,
+        0.4125213200025761
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/min5/rare": {
+      "value": 0.15727252685586018,
+      "ci90": [
+        0.12098410125910126,
+        0.18086570597294163
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/min5/mid": {
+      "value": 0.4936149899855939,
+      "ci90": [
+        0.4714377446232018,
+        0.510260038467695
+      ],
+      "excludes_zero": true
+    },
+    "level/42/RoBERTa/min5/frequent": {
+      "value": 0.5583997342730856,
+      "ci90": [
+        0.5474705360524412,
+        0.5679155731964814
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/spurs/macro": {
+      "value": 0.40469231775297465,
+      "ci90": [
+        0.3857578755605701,
+        0.41450053033996803
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/spurs/rare": {
+      "value": 0.17696736725606693,
+      "ci90": [
+        0.1316666024870484,
+        0.20182058409950565
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/spurs/mid": {
+      "value": 0.4724592420672887,
+      "ci90": [
+        0.4486266438580007,
+        0.49034945303529565
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/spurs/frequent": {
+      "value": 0.5646503439355683,
+      "ci90": [
+        0.5534364967353225,
+        0.5744565327264473
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/budget/macro": {
+      "value": 0.38106342388585135,
+      "ci90": [
+        0.36730020857023227,
+        0.38957968573227575
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/budget/rare": {
+      "value": 0.07570606812542295,
+      "ci90": [
+        0.04896776307710843,
+        0.09406033470082706
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/budget/mid": {
+      "value": 0.5043594401027544,
+      "ci90": [
+        0.47930256147888434,
+        0.5224845549982944
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/budget/frequent": {
+      "value": 0.5631247634293768,
+      "ci90": [
+        0.5521985432717466,
+        0.5723740359289653
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/min5/macro": {
+      "value": 0.4030333385528468,
+      "ci90": [
+        0.38582141963834216,
+        0.41260495867937713
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/min5/rare": {
+      "value": 0.132740367159722,
+      "ci90": [
+        0.09391619860433728,
+        0.15663443908755
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/min5/mid": {
+      "value": 0.5048424772184859,
+      "ci90": [
+        0.4801825842275832,
+        0.5225676729266377
+      ],
+      "excludes_zero": true
+    },
+    "level/1042/RoBERTa/min5/frequent": {
+      "value": 0.5715171712803326,
+      "ci90": [
+        0.5602189852795486,
+        0.5811970659284503
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/spurs/macro": {
+      "value": 0.42255916259772924,
+      "ci90": [
+        0.40263589649053594,
+        0.43240663779314986
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/spurs/rare": {
+      "value": 0.21204018172586472,
+      "ci90": [
+        0.1634034842915917,
+        0.23875587161692638
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/spurs/mid": {
+      "value": 0.495094985179857,
+      "ci90": [
+        0.47144866949763303,
+        0.5123930143216445
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/spurs/frequent": {
+      "value": 0.560542320887466,
+      "ci90": [
+        0.5498194403698473,
+        0.5700832495109317
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/budget/macro": {
+      "value": 0.39448229030918003,
+      "ci90": [
+        0.3791370801859492,
+        0.4035289446199285
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/budget/rare": {
+      "value": 0.11013923180163587,
+      "ci90": [
+        0.07694972302021522,
+        0.13244782712700331
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/budget/mid": {
+      "value": 0.5117088304152552,
+      "ci90": [
+        0.4877809170082092,
+        0.5294123554293233
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/budget/frequent": {
+      "value": 0.5615988087106492,
+      "ci90": [
+        0.5507179743258108,
+        0.5709841894232951
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/min5/macro": {
+      "value": 0.4176589416879989,
+      "ci90": [
+        0.3987652781535685,
+        0.427587833126523
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/min5/rare": {
+      "value": 0.1905838155838156,
+      "ci90": [
+        0.1443729569722217,
+        0.21683841160649475
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/min5/mid": {
+      "value": 0.5013353831962646,
+      "ci90": [
+        0.4774203331384449,
+        0.5185364643144753
+      ],
+      "excludes_zero": true
+    },
+    "level/2042/RoBERTa/min5/frequent": {
+      "value": 0.5610576262839168,
+      "ci90": [
+        0.5501544863996316,
+        0.5704682662598275
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/42/ModernBERT/macro": {
+      "value": -0.011559097710339306,
+      "ci90": [
+        -0.02239579862161985,
+        -0.0010595615504189716
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/42/ModernBERT/rare": {
+      "value": -0.008611447180741028,
+      "ci90": [
+        -0.03404624190298352,
+        0.01622712005657943
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/42/ModernBERT/mid": {
+      "value": -0.02457045293959642,
+      "ci90": [
+        -0.0412018051278327,
+        -0.008141881439314904
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/42/ModernBERT/frequent": {
+      "value": -0.001495393010680468,
+      "ci90": [
+        -0.009989823801256053,
+        0.006851851116185651
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/42/ModernBERT/rare_minus_mid": {
+      "value": 0.015959005758855394,
+      "ci90": [
+        -0.014085117519056401,
+        0.045219926230016826
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/42/ModernBERT/rare_minus_frequent": {
+      "value": -0.0071160541700605595,
+      "ci90": [
+        -0.033668464977190546,
+        0.019034643989619203
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/1042/ModernBERT/macro": {
+      "value": -0.006969943242288612,
+      "ci90": [
+        -0.019708528756101622,
+        0.003753326801808945
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/1042/ModernBERT/rare": {
+      "value": 0.018246542721186892,
+      "ci90": [
+        -0.014020621500551955,
+        0.045279062878170434
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/1042/ModernBERT/mid": {
+      "value": -0.019440705715304818,
+      "ci90": [
+        -0.03627019083319001,
+        -0.0025333368995486783
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/1042/ModernBERT/frequent": {
+      "value": -0.01971566673274805,
+      "ci90": [
+        -0.028829135780178334,
+        -0.010914903036196234
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/1042/ModernBERT/rare_minus_mid": {
+      "value": 0.03768724843649171,
+      "ci90": [
+        0.0009195628478142789,
+        0.06975787891900591
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/1042/ModernBERT/rare_minus_frequent": {
+      "value": 0.03796220945393494,
+      "ci90": [
+        0.004150302617731229,
+        0.06653953012468992
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/2042/ModernBERT/macro": {
+      "value": -0.0368141872529788,
+      "ci90": [
+        -0.048881716687880224,
+        -0.025620158007814045
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/2042/ModernBERT/rare": {
+      "value": -0.028860011987009895,
+      "ci90": [
+        -0.05872597106478569,
+        -0.0018456978714969483
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/2042/ModernBERT/mid": {
+      "value": -0.05337538802490149,
+      "ci90": [
+        -0.0710678956633642,
+        -0.03572717973235482
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/2042/ModernBERT/frequent": {
+      "value": -0.02820716174702509,
+      "ci90": [
+        -0.037121203231416544,
+        -0.019463074125741144
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/2042/ModernBERT/rare_minus_mid": {
+      "value": 0.024515376037891598,
+      "ci90": [
+        -0.0099913658751057,
+        0.056551425682415765
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/2042/ModernBERT/rare_minus_frequent": {
+      "value": -0.0006528502399848063,
+      "ci90": [
+        -0.031511664863269284,
+        0.027543788036075083
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/mean3/ModernBERT/macro": {
+      "value": -0.01844774273520224,
+      "ci90": [
+        -0.02539378792189815,
+        -0.01245419555208861
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/mean3/ModernBERT/rare": {
+      "value": -0.00640830548218801,
+      "ci90": [
+        -0.023051919653824873,
+        0.007548038128123899
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/mean3/ModernBERT/mid": {
+      "value": -0.03246218222660091,
+      "ci90": [
+        -0.04257760247291014,
+        -0.02246354317713078
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/mean3/ModernBERT/frequent": {
+      "value": -0.016472740496817868,
+      "ci90": [
+        -0.021867167497921353,
+        -0.011222564458854662
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/mean3/ModernBERT/rare_minus_mid": {
+      "value": 0.0260538767444129,
+      "ci90": [
+        0.006395945694685768,
+        0.04304777186747176
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/mean3/ModernBERT/rare_minus_frequent": {
+      "value": 0.010064435014629858,
+      "ci90": [
+        -0.007068960801541203,
+        0.025001327860607096
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/42/ModernBERT/macro": {
+      "value": -0.011768318945927114,
+      "ci90": [
+        -0.022398615688905697,
+        -0.0020313244841402255
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/42/ModernBERT/rare": {
+      "value": 0.007642180485360306,
+      "ci90": [
+        -0.016158874204068314,
+        0.029416140594979448
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/42/ModernBERT/mid": {
+      "value": -0.03981274430550685,
+      "ci90": [
+        -0.056696338776962264,
+        -0.023478668369901836
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/42/ModernBERT/frequent": {
+      "value": -0.003134393017634851,
+      "ci90": [
+        -0.011927704992129933,
+        0.005277449377177206
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/42/ModernBERT/rare_minus_mid": {
+      "value": 0.04745492479086716,
+      "ci90": [
+        0.01893243438529996,
+        0.07416833277718193
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/42/ModernBERT/rare_minus_frequent": {
+      "value": 0.010776573502995157,
+      "ci90": [
+        -0.0142278184674983,
+        0.03383659758444918
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/1042/ModernBERT/macro": {
+      "value": -0.006484384563045065,
+      "ci90": [
+        -0.020235554843523743,
+        0.004653108065572111
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/1042/ModernBERT/rare": {
+      "value": 0.03778585190349895,
+      "ci90": [
+        0.0022402385383286315,
+        0.06527800315575948
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/ModernBERT/mid": {
+      "value": -0.040269794376647516,
+      "ci90": [
+        -0.05673484528918504,
+        -0.023928686945583786
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/ModernBERT/frequent": {
+      "value": -0.0169692112159866,
+      "ci90": [
+        -0.02602021632939591,
+        -0.00826153213491273
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/ModernBERT/rare_minus_mid": {
+      "value": 0.07805564628014647,
+      "ci90": [
+        0.03850982997967771,
+        0.10950677279869417
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/ModernBERT/rare_minus_frequent": {
+      "value": 0.05475506311948555,
+      "ci90": [
+        0.017587562628715993,
+        0.08368818163670691
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/ModernBERT/macro": {
+      "value": -0.019128228680090398,
+      "ci90": [
+        -0.03271481592380818,
+        -0.008004450307110056
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/ModernBERT/rare": {
+      "value": 0.018990260867804337,
+      "ci90": [
+        -0.015436433452549964,
+        0.04582882823383355
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/2042/ModernBERT/mid": {
+      "value": -0.05173788546203506,
+      "ci90": [
+        -0.06987307897884186,
+        -0.03350646551127863
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/ModernBERT/frequent": {
+      "value": -0.024637061446040276,
+      "ci90": [
+        -0.03383877523414476,
+        -0.015602054415820297
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/ModernBERT/rare_minus_mid": {
+      "value": 0.0707281463298394,
+      "ci90": [
+        0.03124595052048496,
+        0.10272240774577339
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/ModernBERT/rare_minus_frequent": {
+      "value": 0.04362732231384461,
+      "ci90": [
+        0.00840096326711137,
+        0.0713852983228823
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/ModernBERT/macro": {
+      "value": -0.012460310729687526,
+      "ci90": [
+        -0.02121968978643398,
+        -0.005630475355245773
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/ModernBERT/rare": {
+      "value": 0.021472764418887864,
+      "ci90": [
+        -0.0011041745294718278,
+        0.038002741531157715
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/mean3/ModernBERT/mid": {
+      "value": -0.04394014138139648,
+      "ci90": [
+        -0.05447248702773007,
+        -0.033463878105539045
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/ModernBERT/frequent": {
+      "value": -0.01491355522655391,
+      "ci90": [
+        -0.02035525981198857,
+        -0.009505753646102838
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/ModernBERT/rare_minus_mid": {
+      "value": 0.06541290580028435,
+      "ci90": [
+        0.040860328679756315,
+        0.0844847726232058
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/ModernBERT/rare_minus_frequent": {
+      "value": 0.03638631964544178,
+      "ci90": [
+        0.013238249119098058,
+        0.05369764106658436
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/42/ModernBERT/macro": {
+      "value": -0.0002092212355878087,
+      "ci90": [
+        -0.010025306410952561,
+        0.009383721060902095
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/42/ModernBERT/rare": {
+      "value": 0.016253627666101333,
+      "ci90": [
+        -0.007300740861810376,
+        0.03919056910354071
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/42/ModernBERT/mid": {
+      "value": -0.015242291365910432,
+      "ci90": [
+        -0.030612745734951756,
+        0.000182115699480156
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/42/ModernBERT/frequent": {
+      "value": -0.001639000006954383,
+      "ci90": [
+        -0.009457207190036227,
+        0.006125562662502429
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/42/ModernBERT/rare_minus_mid": {
+      "value": 0.031495919032011765,
+      "ci90": [
+        0.003449935635912246,
+        0.058967825395764374
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/42/ModernBERT/rare_minus_frequent": {
+      "value": 0.017892627673055717,
+      "ci90": [
+        -0.006986560775859492,
+        0.04183354140796679
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/1042/ModernBERT/macro": {
+      "value": 0.00048555867924354734,
+      "ci90": [
+        -0.009516617386413228,
+        0.009804688489047777
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/1042/ModernBERT/rare": {
+      "value": 0.01953930918231206,
+      "ci90": [
+        -0.004940453428563732,
+        0.04215672440458822
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/1042/ModernBERT/mid": {
+      "value": -0.0208290886613427,
+      "ci90": [
+        -0.03566346353485282,
+        -0.006081086603154652
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/1042/ModernBERT/frequent": {
+      "value": 0.002746455516761448,
+      "ci90": [
+        -0.0048313352018789614,
+        0.010442672295917903
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/1042/ModernBERT/rare_minus_mid": {
+      "value": 0.04036839784365476,
+      "ci90": [
+        0.011635172803208044,
+        0.06727903348572509
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/1042/ModernBERT/rare_minus_frequent": {
+      "value": 0.01679285366555061,
+      "ci90": [
+        -0.008955204262676092,
+        0.04038305597152093
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/2042/ModernBERT/macro": {
+      "value": 0.017685958572888405,
+      "ci90": [
+        0.005880629426724365,
+        0.02698498424150058
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/2042/ModernBERT/rare": {
+      "value": 0.04785027285481423,
+      "ci90": [
+        0.01784254064142795,
+        0.06956868260462266
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/2042/ModernBERT/mid": {
+      "value": 0.001637502562866433,
+      "ci90": [
+        -0.01335092990474407,
+        0.01697521394165219
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/2042/ModernBERT/frequent": {
+      "value": 0.003570100300984813,
+      "ci90": [
+        -0.004089916813509042,
+        0.011500447935446266
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/2042/ModernBERT/rare_minus_mid": {
+      "value": 0.0462127702919478,
+      "ci90": [
+        0.012951955474856726,
+        0.07203486763583701
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/2042/ModernBERT/rare_minus_frequent": {
+      "value": 0.04428017255382942,
+      "ci90": [
+        0.013376663582538374,
+        0.06711139725497943
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/mean3/ModernBERT/macro": {
+      "value": 0.0059874320055147146,
+      "ci90": [
+        -0.0007735710765937059,
+        0.01158350150245857
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/mean3/ModernBERT/rare": {
+      "value": 0.027881069901075875,
+      "ci90": [
+        0.010994049326208741,
+        0.04151477794983096
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/mean3/ModernBERT/mid": {
+      "value": -0.011477959154795566,
+      "ci90": [
+        -0.02047979459926887,
+        -0.002610639342489096
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/mean3/ModernBERT/frequent": {
+      "value": 0.0015591852702639593,
+      "ci90": [
+        -0.0028964860007651546,
+        0.00605398701895564
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/mean3/ModernBERT/rare_minus_mid": {
+      "value": 0.03935902905587144,
+      "ci90": [
+        0.020208452768678935,
+        0.05541384804575561
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/mean3/ModernBERT/rare_minus_frequent": {
+      "value": 0.026321884630811917,
+      "ci90": [
+        0.008635242472898721,
+        0.04053223796919628
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/42/RoBERTa/macro": {
+      "value": 0.015371496284235786,
+      "ci90": [
+        0.0025163079227837316,
+        0.027072590888624237
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/42/RoBERTa/rare": {
+      "value": 0.042321982972664984,
+      "ci90": [
+        0.009050153345023798,
+        0.07105438673134842
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/42/RoBERTa/mid": {
+      "value": -0.0006087518247388513,
+      "ci90": [
+        -0.017143534540060495,
+        0.015632621324304468
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/42/RoBERTa/frequent": {
+      "value": 0.0044012577047808366,
+      "ci90": [
+        -0.0035792394864395836,
+        0.012293400829951394
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/42/RoBERTa/rare_minus_mid": {
+      "value": 0.042930734797403836,
+      "ci90": [
+        0.005982062779093652,
+        0.07610134477215398
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/42/RoBERTa/rare_minus_frequent": {
+      "value": 0.03792072526788415,
+      "ci90": [
+        0.0038007940389603962,
+        0.06783447773446302
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/1042/RoBERTa/macro": {
+      "value": 0.0016589792001278636,
+      "ci90": [
+        -0.01255504778750645,
+        0.014456257206649736
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/1042/RoBERTa/rare": {
+      "value": 0.04422700009634492,
+      "ci90": [
+        0.00742223801312323,
+        0.0770432580812263
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/1042/RoBERTa/mid": {
+      "value": -0.032383235151197176,
+      "ci90": [
+        -0.05024934310998046,
+        -0.014608261269585884
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/1042/RoBERTa/frequent": {
+      "value": -0.0068668273447642925,
+      "ci90": [
+        -0.01459454548358785,
+        0.0010011003212769644
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/1042/RoBERTa/rare_minus_mid": {
+      "value": 0.0766102352475421,
+      "ci90": [
+        0.03607308611198868,
+        0.1128716839114799
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/1042/RoBERTa/rare_minus_frequent": {
+      "value": 0.05109382744110921,
+      "ci90": [
+        0.013714880187020195,
+        0.08430274009125854
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/2042/RoBERTa/macro": {
+      "value": 0.004900220909730357,
+      "ci90": [
+        -0.00812794291992124,
+        0.01729750105011498
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/2042/RoBERTa/rare": {
+      "value": 0.021456366142049127,
+      "ci90": [
+        -0.011983459169173033,
+        0.05478682622283249
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/2042/RoBERTa/mid": {
+      "value": -0.006240398016407578,
+      "ci90": [
+        -0.0226366097134326,
+        0.010343950411466364
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/2042/RoBERTa/frequent": {
+      "value": -0.000515305396450727,
+      "ci90": [
+        -0.007446930436777998,
+        0.006542959059692921
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/2042/RoBERTa/rare_minus_mid": {
+      "value": 0.027696764158456705,
+      "ci90": [
+        -0.009181269041855839,
+        0.06465842239574075
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/2042/RoBERTa/rare_minus_frequent": {
+      "value": 0.021971671538499854,
+      "ci90": [
+        -0.012104040571692124,
+        0.05582487848456824
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/mean3/RoBERTa/macro": {
+      "value": 0.007310232131364669,
+      "ci90": [
+        -0.0019528812237857138,
+        0.015576884724756478
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/mean3/RoBERTa/rare": {
+      "value": 0.03600178307035301,
+      "ci90": [
+        0.011954318153662151,
+        0.05757330977076258
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/mean3/RoBERTa/mid": {
+      "value": -0.013077461664114534,
+      "ci90": [
+        -0.024460386889464256,
+        -0.0016305662008467778
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/mean3/RoBERTa/frequent": {
+      "value": -0.0009936250121447276,
+      "ci90": [
+        -0.005766093455343664,
+        0.0038342705870470306
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/mean3/RoBERTa/rare_minus_mid": {
+      "value": 0.04907924473446754,
+      "ci90": [
+        0.022331935874806003,
+        0.07307505399041848
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/mean3/RoBERTa/rare_minus_frequent": {
+      "value": 0.03699540808249774,
+      "ci90": [
+        0.012239464591197052,
+        0.059022011739151836
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/42/RoBERTa/macro": {
+      "value": 0.0268872497695829,
+      "ci90": [
+        0.012685735749387037,
+        0.04134637848408217
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/42/RoBERTa/rare": {
+      "value": 0.07685293366589636,
+      "ci90": [
+        0.03977643208110904,
+        0.11526329473199469
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/42/RoBERTa/mid": {
+      "value": 0.006306286776610437,
+      "ci90": [
+        -0.010751024998391503,
+        0.023149692437556355
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/42/RoBERTa/frequent": {
+      "value": -0.0024974711337582,
+      "ci90": [
+        -0.010403628460438602,
+        0.005587330040316832
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/42/RoBERTa/rare_minus_mid": {
+      "value": 0.07054664688928593,
+      "ci90": [
+        0.029611229156916375,
+        0.11279013523299505
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/42/RoBERTa/rare_minus_frequent": {
+      "value": 0.07935040479965456,
+      "ci90": [
+        0.04153399376224762,
+        0.11818662543172889
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/RoBERTa/macro": {
+      "value": 0.023628893867123302,
+      "ci90": [
+        0.007568371201503252,
+        0.035647437071101386
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/RoBERTa/rare": {
+      "value": 0.10126129913064398,
+      "ci90": [
+        0.05990792191454333,
+        0.13048742914860686
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/RoBERTa/mid": {
+      "value": -0.03190019803546568,
+      "ci90": [
+        -0.05099263333963479,
+        -0.012148337643020616
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/RoBERTa/frequent": {
+      "value": 0.0015255805061915595,
+      "ci90": [
+        -0.006248362118606599,
+        0.009189030382004368
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/1042/RoBERTa/rare_minus_mid": {
+      "value": 0.13316149716610964,
+      "ci90": [
+        0.08693978628193809,
+        0.16694057756903088
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/RoBERTa/rare_minus_frequent": {
+      "value": 0.09973571862445242,
+      "ci90": [
+        0.057869405895479155,
+        0.12975222156149938
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/RoBERTa/macro": {
+      "value": 0.028076872288549215,
+      "ci90": [
+        0.011403342377226015,
+        0.04099638244242339
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/RoBERTa/rare": {
+      "value": 0.10190094992422885,
+      "ci90": [
+        0.05716009413045524,
+        0.13600867420041313
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/RoBERTa/mid": {
+      "value": -0.01661384523539816,
+      "ci90": [
+        -0.032350277322549185,
+        -0.0011745748953696387
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/RoBERTa/frequent": {
+      "value": -0.0010564878231831276,
+      "ci90": [
+        -0.008357403493865444,
+        0.006320298526253845
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/2042/RoBERTa/rare_minus_mid": {
+      "value": 0.11851479515962701,
+      "ci90": [
+        0.07177293306352484,
+        0.15526010568453008
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/RoBERTa/rare_minus_frequent": {
+      "value": 0.10295743774741198,
+      "ci90": [
+        0.05803676511089023,
+        0.13730108055283094
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/RoBERTa/macro": {
+      "value": 0.02619767197508514,
+      "ci90": [
+        0.014548380450889062,
+        0.035730081355439786
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/RoBERTa/rare": {
+      "value": 0.0933383942402564,
+      "ci90": [
+        0.061304481527612156,
+        0.11863581368554586
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/RoBERTa/mid": {
+      "value": -0.014069252164751134,
+      "ci90": [
+        -0.02527007376647296,
+        -0.00279150431218239
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/RoBERTa/frequent": {
+      "value": -0.0006761261502499227,
+      "ci90": [
+        -0.00584199996320365,
+        0.0044512661689293095
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/mean3/RoBERTa/rare_minus_mid": {
+      "value": 0.10740764640500751,
+      "ci90": [
+        0.07356196075291893,
+        0.134272334262017
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/RoBERTa/rare_minus_frequent": {
+      "value": 0.09401452039050633,
+      "ci90": [
+        0.061516868435327554,
+        0.11967340204325429
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/42/RoBERTa/macro": {
+      "value": 0.011515753485347113,
+      "ci90": [
+        0.0010296614991080256,
+        0.023491592881528515
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/42/RoBERTa/rare": {
+      "value": 0.03453095069323138,
+      "ci90": [
+        0.007194476736924147,
+        0.06679141432591534
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/42/RoBERTa/mid": {
+      "value": 0.006915038601349288,
+      "ci90": [
+        -0.006659550028584934,
+        0.020607482237191804
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/42/RoBERTa/frequent": {
+      "value": -0.006898728838539037,
+      "ci90": [
+        -0.014106818714721293,
+        0.0004341712048220359
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/42/RoBERTa/rare_minus_mid": {
+      "value": 0.02761591209188209,
+      "ci90": [
+        -0.0026276226795031847,
+        0.06230701005980418
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/42/RoBERTa/rare_minus_frequent": {
+      "value": 0.041429679531770416,
+      "ci90": [
+        0.013448698114758406,
+        0.07419953151165913
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/1042/RoBERTa/macro": {
+      "value": 0.021969914666995438,
+      "ci90": [
+        0.00894568015101403,
+        0.03274289218874917
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/1042/RoBERTa/rare": {
+      "value": 0.05703429903429906,
+      "ci90": [
+        0.025167139171630805,
+        0.0829936840170791
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/1042/RoBERTa/mid": {
+      "value": 0.00048303711573149943,
+      "ci90": [
+        -0.017872531476075915,
+        0.018649668864208227
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/1042/RoBERTa/frequent": {
+      "value": 0.008392407850955852,
+      "ci90": [
+        0.0008995672393997236,
+        0.015682716340545428
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/1042/RoBERTa/rare_minus_mid": {
+      "value": 0.05655126191856756,
+      "ci90": [
+        0.01975890750147167,
+        0.08760268528120937
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/1042/RoBERTa/rare_minus_frequent": {
+      "value": 0.04864189118334321,
+      "ci90": [
+        0.015969129684162822,
+        0.07520046740527196
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/2042/RoBERTa/macro": {
+      "value": 0.023176651378818858,
+      "ci90": [
+        0.008188850754699687,
+        0.035413350416081686
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/2042/RoBERTa/rare": {
+      "value": 0.08044458378217972,
+      "ci90": [
+        0.03839091974276866,
+        0.11284336544146044
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/2042/RoBERTa/mid": {
+      "value": -0.010373447218990584,
+      "ci90": [
+        -0.025136447967862244,
+        0.004735119855406165
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/2042/RoBERTa/frequent": {
+      "value": -0.0005411824267324006,
+      "ci90": [
+        -0.006855731382304331,
+        0.005865652264125489
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/2042/RoBERTa/rare_minus_mid": {
+      "value": 0.09081803100117031,
+      "ci90": [
+        0.04597385560861836,
+        0.12597193314168667
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/2042/RoBERTa/rare_minus_frequent": {
+      "value": 0.08098576620891212,
+      "ci90": [
+        0.03881604321757486,
+        0.11387881499111782
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/mean3/RoBERTa/macro": {
+      "value": 0.01888743984372047,
+      "ci90": [
+        0.010881094434997664,
+        0.025764086391868727
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/mean3/RoBERTa/rare": {
+      "value": 0.057336611169903386,
+      "ci90": [
+        0.03565501342329106,
+        0.0755191193227074
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/mean3/RoBERTa/mid": {
+      "value": -0.0009917905006365986,
+      "ci90": [
+        -0.009648491750529864,
+        0.007851961620021842
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/mean3/RoBERTa/frequent": {
+      "value": 0.0003174988618948049,
+      "ci90": [
+        -0.003649201451219225,
+        0.004195161173853357
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/mean3/RoBERTa/rare_minus_mid": {
+      "value": 0.05832840167053999,
+      "ci90": [
+        0.03483357932236648,
+        0.07847004747227554
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/mean3/RoBERTa/rare_minus_frequent": {
+      "value": 0.05701911230800858,
+      "ci90": [
+        0.0350860764087603,
+        0.07557268914721127
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/42/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.02693059399457509,
+      "ci90": [
+        0.010248774844520123,
+        0.04247094184813137
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/42/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.05093343015340601,
+      "ci90": [
+        0.008691575781688856,
+        0.08916506166855809
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/42/RoBERTa_minus_ModernBERT/mid": {
+      "value": 0.02396170111485757,
+      "ci90": [
+        0.00043582335799609366,
+        0.04724072077337781
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/42/RoBERTa_minus_ModernBERT/frequent": {
+      "value": 0.005896650715461305,
+      "ci90": [
+        -0.004990411314019432,
+        0.017210294523865164
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/42/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": 0.026971729038548442,
+      "ci90": [
+        -0.021337712178344535,
+        0.07171338732093349
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/42/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.04503677943794471,
+      "ci90": [
+        0.001496900784457284,
+        0.08452704406544731
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/1042/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.008628922442416476,
+      "ci90": [
+        -0.0075539622648623725,
+        0.025528548699448195
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/1042/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.025980457375158028,
+      "ci90": [
+        -0.015407978552929717,
+        0.06968642132168171
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/1042/RoBERTa_minus_ModernBERT/mid": {
+      "value": -0.012942529435892358,
+      "ci90": [
+        -0.03486343752233186,
+        0.009887402435397446
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/1042/RoBERTa_minus_ModernBERT/frequent": {
+      "value": 0.012848839387983757,
+      "ci90": [
+        0.0013709877681043158,
+        0.0243474151073767
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/1042/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": 0.038922986811050386,
+      "ci90": [
+        -0.008213828940743954,
+        0.08805106903946747
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/1042/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.013131617987174271,
+      "ci90": [
+        -0.029510622880950205,
+        0.05860123499414036
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/2042/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.04171440816270916,
+      "ci90": [
+        0.025937313440438304,
+        0.057292952444355116
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/2042/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.05031637812905902,
+      "ci90": [
+        0.011577681943447965,
+        0.0883373623201684
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/2042/RoBERTa_minus_ModernBERT/mid": {
+      "value": 0.047134990008493916,
+      "ci90": [
+        0.023040292351050477,
+        0.07079407765197358
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/2042/RoBERTa_minus_ModernBERT/frequent": {
+      "value": 0.027691856350574362,
+      "ci90": [
+        0.016753176555046226,
+        0.038938251884819655
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/2042/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": 0.0031813881205651068,
+      "ci90": [
+        -0.040863961153920283,
+        0.04815948061357773
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/2042/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.02262452177848466,
+      "ci90": [
+        -0.017096998898606407,
+        0.062420552126204266
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/mean3/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.025757974866566908,
+      "ci90": [
+        0.015482835720303503,
+        0.03559796447087825
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/mean3/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.04241008855254102,
+      "ci90": [
+        0.017708785257892296,
+        0.06721299985481649
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/mean3/RoBERTa_minus_ModernBERT/mid": {
+      "value": 0.019384720562486378,
+      "ci90": [
+        0.005156406156474081,
+        0.03346428292475176
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/mean3/RoBERTa_minus_ModernBERT/frequent": {
+      "value": 0.01547911548467314,
+      "ci90": [
+        0.008808462663471694,
+        0.02231416073822493
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-min5/mean3/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": 0.023025367990054644,
+      "ci90": [
+        -0.0048333558705616,
+        0.051385379726066785
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-min5/mean3/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.026930973067867882,
+      "ci90": [
+        0.0008202395423176905,
+        0.05217864979082749
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/42/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.038655568715510014,
+      "ci90": [
+        0.02198116123968554,
+        0.05624726056640719
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/42/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.06921075318053606,
+      "ci90": [
+        0.026511708853883605,
+        0.11493739910021025
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/42/RoBERTa_minus_ModernBERT/mid": {
+      "value": 0.04611903108211729,
+      "ci90": [
+        0.024191098502172728,
+        0.06858618628863179
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/42/RoBERTa_minus_ModernBERT/frequent": {
+      "value": 0.000636921883876651,
+      "ci90": [
+        -0.01003450422448463,
+        0.011944962776098952
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/42/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": 0.023091722098418768,
+      "ci90": [
+        -0.024422527724553642,
+        0.07365132308055947
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/42/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.06857383129665941,
+      "ci90": [
+        0.02452596222454467,
+        0.11529662653201912
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.030113278430168366,
+      "ci90": [
+        0.012739381463484365,
+        0.0465930561426575
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.06347544722714503,
+      "ci90": [
+        0.01986949188922356,
+        0.10385976179696313
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/RoBERTa_minus_ModernBERT/mid": {
+      "value": 0.00836959634118184,
+      "ci90": [
+        -0.014422310285529363,
+        0.031636092449373834
+      ],
+      "excludes_zero": false
+    },
+    "delta/spurs-budget/1042/RoBERTa_minus_ModernBERT/frequent": {
+      "value": 0.01849479172217816,
+      "ci90": [
+        0.0074017940966472915,
+        0.02990113999716128
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": 0.055105850885963176,
+      "ci90": [
+        0.006301872094466254,
+        0.10097351194573823
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/1042/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.04498065550496687,
+      "ci90": [
+        0.000664502218295234,
+        0.08637855660006977
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.04720510096863961,
+      "ci90": [
+        0.03091548869180055,
+        0.06326792845141008
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.08291068905642451,
+      "ci90": [
+        0.042136976449199885,
+        0.12318662992066329
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/RoBERTa_minus_ModernBERT/mid": {
+      "value": 0.0351240402266369,
+      "ci90": [
+        0.011565670768279596,
+        0.05873228755410703
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/RoBERTa_minus_ModernBERT/frequent": {
+      "value": 0.02358057362285715,
+      "ci90": [
+        0.012139178860837554,
+        0.035062965162820474
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": 0.047786648829787615,
+      "ci90": [
+        0.0007458231580933225,
+        0.09450909138482372
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/2042/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.059330115433567365,
+      "ci90": [
+        0.017898299514648643,
+        0.10089622581280686
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.038657982704772664,
+      "ci90": [
+        0.027337881728350555,
+        0.049803290641314224
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.07186562982136854,
+      "ci90": [
+        0.04262896166673792,
+        0.10065986084450251
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/RoBERTa_minus_ModernBERT/mid": {
+      "value": 0.029870889216645345,
+      "ci90": [
+        0.015716270366372607,
+        0.043991955314233076
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/RoBERTa_minus_ModernBERT/frequent": {
+      "value": 0.014237429076303987,
+      "ci90": [
+        0.007368108510868082,
+        0.021122947460041057
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": 0.04199474060472316,
+      "ci90": [
+        0.009545419013430555,
+        0.07382215310045864
+      ],
+      "excludes_zero": true
+    },
+    "delta/spurs-budget/mean3/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.05762820074506455,
+      "ci90": [
+        0.027667735113262974,
+        0.08701474236699995
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/42/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.011724974720934922,
+      "ci90": [
+        -0.0009561971517730857,
+        0.026864932052699343
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/42/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.018277323027130046,
+      "ci90": [
+        -0.012627569475627275,
+        0.05575028134581483
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/42/RoBERTa_minus_ModernBERT/mid": {
+      "value": 0.02215732996725972,
+      "ci90": [
+        0.002026858683792955,
+        0.04267904323598603
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/42/RoBERTa_minus_ModernBERT/frequent": {
+      "value": -0.0052597288315846535,
+      "ci90": [
+        -0.015727860033712814,
+        0.0051685216022592404
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/42/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": -0.003880006940129674,
+      "ci90": [
+        -0.04105385536961819,
+        0.03876436808168442
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/42/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.0235370518587147,
+      "ci90": [
+        -0.008915495588418414,
+        0.06252995626202142
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/1042/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.02148435598775189,
+      "ci90": [
+        0.005780829370904628,
+        0.0356068955503516
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/1042/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.037494989851987,
+      "ci90": [
+        -0.0015923436668492546,
+        0.07225669349482092
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/1042/RoBERTa_minus_ModernBERT/mid": {
+      "value": 0.021312125777074198,
+      "ci90": [
+        -0.0018583402690762918,
+        0.04390583990792246
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/1042/RoBERTa_minus_ModernBERT/frequent": {
+      "value": 0.005645952334194404,
+      "ci90": [
+        -0.0045861713259058075,
+        0.015684425024326275
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/1042/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": 0.016182864074912803,
+      "ci90": [
+        -0.02910032368842359,
+        0.05713784219822206
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/1042/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.0318490375177926,
+      "ci90": [
+        -0.008489696310991078,
+        0.06785598749076685
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/2042/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.005490692805930453,
+      "ci90": [
+        -0.009268009629052583,
+        0.01970856547676318
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/2042/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.03259431092736549,
+      "ci90": [
+        -0.004180524413707081,
+        0.06771425604326657
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/2042/RoBERTa_minus_ModernBERT/mid": {
+      "value": -0.012010949781857017,
+      "ci90": [
+        -0.03336647311997247,
+        0.009198641435959333
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/2042/RoBERTa_minus_ModernBERT/frequent": {
+      "value": -0.004111282727717214,
+      "ci90": [
+        -0.013921616848915451,
+        0.005439934589753109
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/2042/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": 0.04460526070922251,
+      "ci90": [
+        0.0017199762828841655,
+        0.08493281220248676
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/2042/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.036705593655082705,
+      "ci90": [
+        -0.001008317162937258,
+        0.0727246115289181
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/mean3/RoBERTa_minus_ModernBERT/macro": {
+      "value": 0.012900007838205756,
+      "ci90": [
+        0.004534276662437896,
+        0.021343686973862946
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/mean3/RoBERTa_minus_ModernBERT/rare": {
+      "value": 0.02945554126882751,
+      "ci90": [
+        0.008368136853556321,
+        0.05088067940210646
+      ],
+      "excludes_zero": true
+    },
+    "delta/min5-budget/mean3/RoBERTa_minus_ModernBERT/mid": {
+      "value": 0.010486168654158967,
+      "ci90": [
+        -0.001378219971252257,
+        0.022544784298730514
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/mean3/RoBERTa_minus_ModernBERT/frequent": {
+      "value": -0.0012416864083691543,
+      "ci90": [
+        -0.007166395395135395,
+        0.004565807745569128
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/mean3/RoBERTa_minus_ModernBERT/rare_minus_mid": {
+      "value": 0.018969372614668543,
+      "ci90": [
+        -0.005073720160077858,
+        0.043335889838463273
+      ],
+      "excludes_zero": false
+    },
+    "delta/min5-budget/mean3/RoBERTa_minus_ModernBERT/rare_minus_frequent": {
+      "value": 0.030697227677196664,
+      "ci90": [
+        0.009186127107938395,
+        0.05294961156629231
+      ],
+      "excludes_zero": true
+    }
+  },
+  "aggregation": {
+    "spurs-min5/42/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-min5/42/ModernBERT/n_active_a": {
+      "value": 88.4,
+      "ci90": [
+        86.42300662157874,
+        90.37699337842128
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        85.0,
+        89.0,
+        90.0,
+        88.0
+      ]
+    },
+    "spurs-min5/42/ModernBERT/n_active_ref": {
+      "value": 88.2,
+      "ci90": [
+        85.6417838568,
+        90.7582161432
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        84.0,
+        90.0,
+        90.0,
+        87.0
+      ]
+    },
+    "spurs-min5/42/ModernBERT/fp_only_classes_a": {
+      "value": 4.6,
+      "ci90": [
+        0.047621008907309914,
+        9.15237899109269
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        9.0,
+        4.0,
+        0.0,
+        10.0
+      ]
+    },
+    "spurs-min5/42/ModernBERT/fp_only_classes_ref": {
+      "value": 4.4,
+      "ci90": [
+        0.3215369522991365,
+        8.478463047700863
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        8.0,
+        5.0,
+        0.0,
+        9.0
+      ]
+    },
+    "spurs-min5/42/ModernBERT/fp_only_docs_a": {
+      "value": 12.0,
+      "ci90": [
+        -0.8619459713846744,
+        24.861945971384674
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        30.0,
+        8.0,
+        0.0,
+        22.0
+      ]
+    },
+    "spurs-min5/42/ModernBERT/fp_only_docs_ref": {
+      "value": 11.8,
+      "ci90": [
+        0.07678087972801251,
+        23.52321912027199
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        25.0,
+        10.0,
+        0.0,
+        24.0
+      ]
+    },
+    "spurs-min5/42/ModernBERT/active": {
+      "value": -0.016892305948076936,
+      "ci90": [
+        -0.03382938315827995,
+        4.4771262126080263e-05
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.0024620302468537636,
+        -0.035080007108666544,
+        -0.037205348701788044,
+        -0.008101708346967273,
+        -0.0016124353361090527
+      ]
+    },
+    "spurs-min5/42/ModernBERT/test_present": {
+      "value": -0.017172384150634754,
+      "ci90": [
+        -0.03669274487147535,
+        0.002347976570205839
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.0024620302468537462,
+        -0.034348786797972576,
+        -0.043510940463667346,
+        -0.008101708346967287,
+        0.002561545102287173
+      ]
+    },
+    "spurs-min5/42/ModernBERT/pair_union": {
+      "value": -0.015883658338026883,
+      "ci90": [
+        -0.033747502047153766,
+        0.001980185371099997
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.0024620302468537462,
+        -0.030005836743056503,
+        -0.041093665993463604,
+        -0.008101708346967287,
+        0.0022449496402067357
+      ]
+    },
+    "spurs-min5/42/ModernBERT/fixed90": {
+      "value": -0.015688608203384743,
+      "ci90": [
+        -0.03337126032026026,
+        0.0019940439134907735
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.0024620302468537462,
+        -0.02900564218495462,
+        -0.041093665993463604,
+        -0.008101708346967287,
+        0.00222000575531555
+      ]
+    },
+    "spurs-min5/42/ModernBERT/term_rescaled_present": {
+      "value": -0.016087664135793246,
+      "ci90": [
+        -0.034160693237348605,
+        0.0019853649657621125
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.0024620302468537462,
+        -0.031077473769594233,
+        -0.041093665993463604,
+        -0.008101708346967287,
+        0.0022965576779126378
+      ]
+    },
+    "spurs-min5/42/ModernBERT/term_active_set_penalty": {
+      "value": -0.0008046418122836796,
+      "ci90": [
+        -0.003937160847455215,
+        0.0023278772228878556
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.004002533339072301,
+        0.0038883172916756026,
+        0.0,
+        -0.0039089930140217
+      ]
+    },
+    "spurs-min5/42/ModernBERT/fixed90_contrib_rare": {
+      "value": -0.0060533417200083865,
+      "ci90": [
+        -0.021227495336636065,
+        0.009120811896619294
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.011878306878306879,
+        -0.014137960804627469,
+        -0.028835978835978836,
+        -0.0030246913580246905,
+        0.0038536155202821875
+      ]
+    },
+    "spurs-min5/42/ModernBERT/fixed90_contrib_mid": {
+      "value": -0.009216107042344244,
+      "ci90": [
+        -0.012278204053266507,
+        -0.00615401003142198
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.012973290129517048,
+        -0.011062150909594061,
+        -0.0053786287580436494,
+        -0.010263654784727579,
+        -0.006402810629838883
+      ]
+    },
+    "spurs-min5/42/ModernBERT/fixed90_contrib_frequent": {
+      "value": -0.0004191594410321223,
+      "ci90": [
+        -0.0054739371925125666,
+        0.004635618310448323
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.0013670469956435958,
+        -0.0038055304707330156,
+        -0.00687905839944122,
+        0.00518663779578497,
+        0.0047692008648722506
+      ]
+    },
+    "spurs-min5/42/ModernBERT/pooled": {
+      "value": -0.011559097710339306,
+      "ci90": [
+        -0.02239579862161985,
+        -0.0010595615504189716
+      ],
+      "excludes_zero": true
+    },
+    "spurs-min5/42/ModernBERT/pooled_contrib_rare": {
+      "value": -0.002870482393580345,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/42/ModernBERT/pooled_contrib_mid": {
+      "value": -0.008190150979865458,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/42/ModernBERT/pooled_contrib_frequent": {
+      "value": -0.0004984643368934922,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/42/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-budget/42/ModernBERT/n_active_a": {
+      "value": 88.4,
+      "ci90": [
+        86.42300662157874,
+        90.37699337842128
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        85.0,
+        89.0,
+        90.0,
+        88.0
+      ]
+    },
+    "spurs-budget/42/ModernBERT/n_active_ref": {
+      "value": 85.8,
+      "ci90": [
+        81.41025879481842,
+        90.18974120518158
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        82.0,
+        87.0,
+        90.0,
+        80.0
+      ]
+    },
+    "spurs-budget/42/ModernBERT/fp_only_classes_a": {
+      "value": 4.6,
+      "ci90": [
+        0.047621008907309914,
+        9.15237899109269
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        9.0,
+        4.0,
+        0.0,
+        10.0
+      ]
+    },
+    "spurs-budget/42/ModernBERT/fp_only_classes_ref": {
+      "value": 2.0,
+      "ci90": [
+        -0.33532114767417687,
+        4.335321147674177
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        6.0,
+        2.0,
+        0.0,
+        2.0
+      ]
+    },
+    "spurs-budget/42/ModernBERT/fp_only_docs_a": {
+      "value": 12.0,
+      "ci90": [
+        -0.8619459713846744,
+        24.861945971384674
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        30.0,
+        8.0,
+        0.0,
+        22.0
+      ]
+    },
+    "spurs-budget/42/ModernBERT/fp_only_docs_ref": {
+      "value": 4.0,
+      "ci90": [
+        -1.089714441712582,
+        9.089714441712582
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        13.0,
+        4.0,
+        0.0,
+        3.0
+      ]
+    },
+    "spurs-budget/42/ModernBERT/active": {
+      "value": -0.025980733209574402,
+      "ci90": [
+        -0.048282957620398026,
+        -0.0036785087987507743
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0020639862130120146,
+        -0.03547018291328241,
+        -0.027574184690860593,
+        -0.010317334885888985,
+        -0.05860594977085204
+      ]
+    },
+    "spurs-budget/42/ModernBERT/test_present": {
+      "value": -0.015693915541321206,
+      "ci90": [
+        -0.026773236419793726,
+        -0.004614594662848685
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.002063986213011996,
+        -0.02499890259793336,
+        -0.01998890536003853,
+        -0.010317334885888959,
+        -0.02522842107575717
+      ]
+    },
+    "spurs-budget/42/ModernBERT/pair_union": {
+      "value": -0.014411478255652602,
+      "ci90": [
+        -0.024369181616420148,
+        -0.004453774894885056
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.002063986213011996,
+        -0.022351959969916884,
+        -0.019090527591048036,
+        -0.010317334885888959,
+        -0.022361555044421125
+      ]
+    },
+    "spurs-budget/42/ModernBERT/fixed90": {
+      "value": -0.014021315061142658,
+      "ci90": [
+        -0.02364793645596122,
+        -0.004394693666324095
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.002063986213011996,
+        -0.021110184416032615,
+        -0.01887841061781417,
+        -0.010317334885888959,
+        -0.021864631598989544
+      ]
+    },
+    "spurs-budget/42/ModernBERT/term_rescaled_present": {
+      "value": -0.015110032823798669,
+      "ci90": [
+        -0.02568818378321796,
+        -0.004531881864379379
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.002063986213011996,
+        -0.023169714602962625,
+        -0.01952939029429052,
+        -0.010317334885888959,
+        -0.024597710548863238
+      ]
+    },
+    "spurs-budget/42/ModernBERT/term_active_set_penalty": {
+      "value": -0.010870700385775733,
+      "ci90": [
+        -0.024198749540197857,
+        0.002457348768646393
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.012300468310319779,
+        -0.008044794396570076,
+        0.0,
+        -0.03400823922198881
+      ]
+    },
+    "spurs-budget/42/ModernBERT/fixed90_contrib_rare": {
+      "value": 0.0004953194953194958,
+      "ci90": [
+        -0.009025049059993413,
+        0.010015688050632406
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.01558201058201058,
+        -0.012488129154795819,
+        -0.0010582010582010576,
+        -2.6455026455026053e-05,
+        0.0004673721340388015
+      ]
+    },
+    "spurs-budget/42/ModernBERT/fixed90_contrib_mid": {
+      "value": -0.013847377693365439,
+      "ci90": [
+        -0.019325203459582666,
+        -0.008369551927148212
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.010973424202974749,
+        -0.01093576958395604,
+        -0.011461834208596028,
+        -0.011758894728179026,
+        -0.024106965743121354
+      ]
+    },
+    "spurs-budget/42/ModernBERT/fixed90_contrib_frequent": {
+      "value": -0.0006692568630967232,
+      "ci90": [
+        -0.004214897983356724,
+        0.0028763842571632777
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.0025446001660238194,
+        0.0023137143227192993,
+        -0.00635837535101719,
+        0.0014680148687450933,
+        0.0017749620100930002
+      ]
+    },
+    "spurs-budget/42/ModernBERT/pooled": {
+      "value": -0.011768318945927114,
+      "ci90": [
+        -0.022398615688905697,
+        -0.0020313244841402255
+      ],
+      "excludes_zero": true
+    },
+    "spurs-budget/42/ModernBERT/pooled_contrib_rare": {
+      "value": 0.002547393495120098,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/42/ModernBERT/pooled_contrib_mid": {
+      "value": -0.013270914768502277,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/42/ModernBERT/pooled_contrib_frequent": {
+      "value": -0.0010447976725449384,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/42/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "min5-budget/42/ModernBERT/n_active_a": {
+      "value": 88.2,
+      "ci90": [
+        85.6417838568,
+        90.7582161432
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        84.0,
+        90.0,
+        90.0,
+        87.0
+      ]
+    },
+    "min5-budget/42/ModernBERT/n_active_ref": {
+      "value": 85.8,
+      "ci90": [
+        81.41025879481842,
+        90.18974120518158
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        82.0,
+        87.0,
+        90.0,
+        80.0
+      ]
+    },
+    "min5-budget/42/ModernBERT/fp_only_classes_a": {
+      "value": 4.4,
+      "ci90": [
+        0.3215369522991365,
+        8.478463047700863
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        8.0,
+        5.0,
+        0.0,
+        9.0
+      ]
+    },
+    "min5-budget/42/ModernBERT/fp_only_classes_ref": {
+      "value": 2.0,
+      "ci90": [
+        -0.33532114767417687,
+        4.335321147674177
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        6.0,
+        2.0,
+        0.0,
+        2.0
+      ]
+    },
+    "min5-budget/42/ModernBERT/fp_only_docs_a": {
+      "value": 11.8,
+      "ci90": [
+        0.07678087972801251,
+        23.52321912027199
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        25.0,
+        10.0,
+        0.0,
+        24.0
+      ]
+    },
+    "min5-budget/42/ModernBERT/fp_only_docs_ref": {
+      "value": 4.0,
+      "ci90": [
+        -1.089714441712582,
+        9.089714441712582
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        13.0,
+        4.0,
+        0.0,
+        3.0
+      ]
+    },
+    "min5-budget/42/ModernBERT/active": {
+      "value": -0.009088427261497467,
+      "ci90": [
+        -0.0349952716549057,
+        0.016818417131910762
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.004526016459865778,
+        -0.00039017580461586654,
+        0.009631164010927451,
+        -0.002215626538921711,
+        -0.05699351443474299
+      ]
+    },
+    "min5-budget/42/ModernBERT/test_present": {
+      "value": 0.0014784686093135524,
+      "ci90": [
+        -0.016531871982963468,
+        0.01948880920159057
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.004526016459865743,
+        0.009349884200039215,
+        0.023522035103628814,
+        -0.0022156265389216717,
+        -0.02778996617804434
+      ]
+    },
+    "min5-budget/42/ModernBERT/pair_union": {
+      "value": 0.0015746383137516828,
+      "ci90": [
+        -0.014907931211465998,
+        0.018057207838969365
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.004526016459865743,
+        0.008262688362825352,
+        0.022215255375649435,
+        -0.0022156265389216717,
+        -0.024915142090660442
+      ]
+    },
+    "min5-budget/42/ModernBERT/fixed90": {
+      "value": 0.0016672931422420842,
+      "ci90": [
+        -0.014480092342360982,
+        0.01781467862684515
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.004526016459865743,
+        0.007895457768922004,
+        0.022215255375649435,
+        -0.0022156265389216717,
+        -0.024084637354305095
+      ]
+    },
+    "min5-budget/42/ModernBERT/term_rescaled_present": {
+      "value": 0.001372443578711887,
+      "ci90": [
+        -0.016164259815958974,
+        0.01890914697338275
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.004526016459865743,
+        0.008665746331743662,
+        0.02298129866446493,
+        -0.0022156265389216717,
+        -0.027095217023593233
+      ]
+    },
+    "min5-budget/42/ModernBERT/term_active_set_penalty": {
+      "value": -0.010460870840209358,
+      "ci90": [
+        -0.022205343408502998,
+        0.0012836017280842844
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.009055922136359529,
+        -0.013350134653537515,
+        0.0,
+        -0.029898297411149743
+      ]
+    },
+    "min5-budget/42/ModernBERT/fixed90_contrib_rare": {
+      "value": 0.006548661215327882,
+      "ci90": [
+        -0.005070153628634906,
+        0.01816747605929067
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0037037037037037034,
+        0.0016498316498316512,
+        0.027777777777777783,
+        0.0029982363315696646,
+        -0.003386243386243386
+      ]
+    },
+    "min5-budget/42/ModernBERT/fixed90_contrib_mid": {
+      "value": -0.004631270651021197,
+      "ci90": [
+        -0.012160196813467736,
+        0.002897655511425341
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0019998659265422943,
+        0.00012638132563802344,
+        -0.00608320545055238,
+        -0.001495239943451449,
+        -0.017704155113282473
+      ]
+    },
+    "min5-budget/42/ModernBERT/fixed90_contrib_frequent": {
+      "value": -0.00025009742206460095,
+      "ci90": [
+        -0.003990980690472395,
+        0.003490785846343193
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.0011775531703802232,
+        0.006119244793452315,
+        0.0005206830484240301,
+        -0.0037186229270398763,
+        -0.00299423885477925
+      ]
+    },
+    "min5-budget/42/ModernBERT/pooled": {
+      "value": -0.0002092212355878087,
+      "ci90": [
+        -0.010025306410952561,
+        0.009383721060902095
+      ],
+      "excludes_zero": false
+    },
+    "min5-budget/42/ModernBERT/pooled_contrib_rare": {
+      "value": 0.005417875888700443,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/42/ModernBERT/pooled_contrib_mid": {
+      "value": -0.0050807637886368185,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/42/ModernBERT/pooled_contrib_frequent": {
+      "value": -0.0005463333356514462,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/1042/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/n_active_a": {
+      "value": 88.6,
+      "ci90": [
+        86.51122526580308,
+        90.68877473419691
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        85.0,
+        90.0,
+        90.0,
+        88.0
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/n_active_ref": {
+      "value": 88.0,
+      "ci90": [
+        85.06145199697892,
+        90.93854800302108
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        83.0,
+        90.0,
+        90.0,
+        87.0
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/fp_only_classes_a": {
+      "value": 4.8,
+      "ci90": [
+        0.25761526682706837,
+        9.342384733172931
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        9.0,
+        5.0,
+        0.0,
+        10.0
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/fp_only_classes_ref": {
+      "value": 4.2,
+      "ci90": [
+        0.30390782945419925,
+        8.096092170545802
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        7.0,
+        5.0,
+        0.0,
+        9.0
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/fp_only_docs_a": {
+      "value": 12.0,
+      "ci90": [
+        0.779922062850666,
+        23.220077937149334
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        24.0,
+        13.0,
+        0.0,
+        23.0
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/fp_only_docs_ref": {
+      "value": 11.4,
+      "ci90": [
+        0.8565142487783071,
+        21.943485751221694
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        21.0,
+        13.0,
+        0.0,
+        23.0
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/active": {
+      "value": -0.01836231272608032,
+      "ci90": [
+        -0.03900561658869123,
+        0.002280991136530592
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.011106704402020828,
+        -0.036283318000513376,
+        -0.04284223976997087,
+        -0.013091147703289507,
+        -0.01070156255864868
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/test_present": {
+      "value": -0.017186802625373292,
+      "ci90": [
+        -0.03795230027014081,
+        0.003578695019394222
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.011106704402020837,
+        -0.0310739770932169,
+        -0.04536237152114566,
+        -0.013091147703289528,
+        -0.007513221211235204
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/pair_union": {
+      "value": -0.015726242516517424,
+      "ci90": [
+        -0.03523482357763634,
+        0.0037823385446014955
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.011106704402020837,
+        -0.027145083437752692,
+        -0.042842239769970904,
+        -0.013091147703289528,
+        -0.006659446073594841
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/fixed90": {
+      "value": -0.015515677755494211,
+      "ci90": [
+        -0.03492287871765461,
+        0.0038915232066661816
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.011106704402020837,
+        -0.026240247323160937,
+        -0.042842239769970904,
+        -0.013091147703289528,
+        -0.0065114583830705106
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/term_rescaled_present": {
+      "value": -0.01600319094638715,
+      "ci90": [
+        -0.03568469023841163,
+        0.0036783083456373294
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.011106704402020837,
+        -0.028453280229933545,
+        -0.042842239769970904,
+        -0.013091147703289528,
+        -0.006735991430762598
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/term_active_set_penalty": {
+      "value": -0.002359121779693185,
+      "ci90": [
+        -0.005703063556365922,
+        0.000984819996979551
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.007830037770579834,
+        0.0,
+        0.0,
+        -0.003965571127886092
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/fixed90_contrib_rare": {
+      "value": -0.0014681429681429696,
+      "ci90": [
+        -0.012600689033384654,
+        0.009664403097098716
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.010154320987654319,
+        -0.004197530864197532,
+        -0.017283950617283952,
+        -0.006030389363722697,
+        0.010016835016835016
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/fixed90_contrib_mid": {
+      "value": -0.007122310261807155,
+      "ci90": [
+        -0.015541745581189412,
+        0.0012971250575751032
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0067815456795721415,
+        -0.015991691210182225,
+        -0.012769520151022628,
+        -0.004830065043406906,
+        -0.008801820583996157
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/fixed90_contrib_frequent": {
+      "value": -0.00692522452554407,
+      "ci90": [
+        -0.010587640295014798,
+        -0.0032628087560733422
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.005829162265205633,
+        -0.0060510252487811795,
+        -0.012788769001664287,
+        -0.002230693296159929,
+        -0.007726472815909322
+      ]
+    },
+    "spurs-min5/1042/ModernBERT/pooled": {
+      "value": -0.006969943242288612,
+      "ci90": [
+        -0.019708528756101622,
+        0.003753326801808945
+      ],
+      "excludes_zero": false
+    },
+    "spurs-min5/1042/ModernBERT/pooled_contrib_rare": {
+      "value": 0.006082180907062308,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/1042/ModernBERT/pooled_contrib_mid": {
+      "value": -0.006480235238434951,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/1042/ModernBERT/pooled_contrib_frequent": {
+      "value": -0.006571888910916012,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/1042/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/n_active_a": {
+      "value": 88.6,
+      "ci90": [
+        86.51122526580308,
+        90.68877473419691
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        85.0,
+        90.0,
+        90.0,
+        88.0
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/n_active_ref": {
+      "value": 85.8,
+      "ci90": [
+        81.1099370708,
+        90.4900629292
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        80.0,
+        88.0,
+        90.0,
+        81.0
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/fp_only_classes_a": {
+      "value": 4.8,
+      "ci90": [
+        0.25761526682706837,
+        9.342384733172931
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        9.0,
+        5.0,
+        0.0,
+        10.0
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/fp_only_classes_ref": {
+      "value": 2.0,
+      "ci90": [
+        0.21636901145865628,
+        3.7836309885413435
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        4.0,
+        3.0,
+        0.0,
+        3.0
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/fp_only_docs_a": {
+      "value": 12.0,
+      "ci90": [
+        0.779922062850666,
+        23.220077937149334
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        24.0,
+        13.0,
+        0.0,
+        23.0
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/fp_only_docs_ref": {
+      "value": 3.4,
+      "ci90": [
+        0.1249948249217483,
+        6.675005175078251
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        8.0,
+        5.0,
+        0.0,
+        4.0
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/active": {
+      "value": -0.02609114755533202,
+      "ci90": [
+        -0.05435765093358991,
+        0.0021753558229258736
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.01419475645104451,
+        -0.05014515056890073,
+        -0.054760504951903766,
+        -0.005462673156913622,
+        -0.034282165549986476
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/test_present": {
+      "value": -0.015251733404549963,
+      "ci90": [
+        -0.0389517437277739,
+        0.008448276918673975
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.014194756451044515,
+        -0.03140630536995713,
+        -0.04894569375889441,
+        -0.005462673156913627,
+        -0.00463875118802917
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/pair_union": {
+      "value": -0.013872087004770006,
+      "ci90": [
+        -0.03619680255946145,
+        0.008452628549921442
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.014194756451044515,
+        -0.027754409396706304,
+        -0.046226488550066946,
+        -0.005462673156913627,
+        -0.004111620371207673
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/fixed90": {
+      "value": -0.013607107275149471,
+      "ci90": [
+        -0.03577202405806054,
+        0.008557809507761601
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.014194756451044515,
+        -0.026520880090186022,
+        -0.046226488550066946,
+        -0.005462673156913627,
+        -0.00402025102962528
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/term_rescaled_present": {
+      "value": -0.014569588591673876,
+      "ci90": [
+        -0.03750666775723602,
+        0.008367490573888267
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.014194756451044515,
+        -0.029835990101459275,
+        -0.047277090562568465,
+        -0.005462673156913627,
+        -0.004466945588472534
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/term_active_set_penalty": {
+      "value": -0.011521558963658151,
+      "ci90": [
+        -0.024076663575966332,
+        0.0010335456486500298
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.020309160467441467,
+        -0.007483414389335308,
+        0.0,
+        -0.029815219961513983
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/fixed90_contrib_rare": {
+      "value": 0.006509361009361008,
+      "ci90": [
+        -0.008251264443490142,
+        0.02126998646221216
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.023064373897707227,
+        -0.0077777777777777776,
+        -0.00648148148148148,
+        0.0005935422602089266,
+        0.023148148148148143
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/fixed90_contrib_mid": {
+      "value": -0.01449910462454374,
+      "ci90": [
+        -0.021144635963003092,
+        -0.007853573286084388
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.00930217724369216,
+        -0.018146778594289974,
+        -0.022052813193311704,
+        -0.00521404384417576,
+        -0.017779710247249114
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/fixed90_contrib_frequent": {
+      "value": -0.005617363659966737,
+      "ci90": [
+        -0.013073332751971225,
+        0.001838605432037752
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.00043255979702944624,
+        -0.0005963237181182344,
+        -0.017692193875273845,
+        -0.0008421715729467844,
+        -0.009388688930524266
+      ]
+    },
+    "spurs-budget/1042/ModernBERT/pooled": {
+      "value": -0.006484384563045065,
+      "ci90": [
+        -0.020235554843523743,
+        0.004653108065572111
+      ],
+      "excludes_zero": false
+    },
+    "spurs-budget/1042/ModernBERT/pooled_contrib_rare": {
+      "value": 0.012595283967832984,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/1042/ModernBERT/pooled_contrib_mid": {
+      "value": -0.01342326479221583,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/1042/ModernBERT/pooled_contrib_frequent": {
+      "value": -0.0056564037386622155,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/1042/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "min5-budget/1042/ModernBERT/n_active_a": {
+      "value": 88.0,
+      "ci90": [
+        85.06145199697892,
+        90.93854800302108
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        83.0,
+        90.0,
+        90.0,
+        87.0
+      ]
+    },
+    "min5-budget/1042/ModernBERT/n_active_ref": {
+      "value": 85.8,
+      "ci90": [
+        81.1099370708,
+        90.4900629292
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        80.0,
+        88.0,
+        90.0,
+        81.0
+      ]
+    },
+    "min5-budget/1042/ModernBERT/fp_only_classes_a": {
+      "value": 4.2,
+      "ci90": [
+        0.30390782945419925,
+        8.096092170545802
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        7.0,
+        5.0,
+        0.0,
+        9.0
+      ]
+    },
+    "min5-budget/1042/ModernBERT/fp_only_classes_ref": {
+      "value": 2.0,
+      "ci90": [
+        0.21636901145865628,
+        3.7836309885413435
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        4.0,
+        3.0,
+        0.0,
+        3.0
+      ]
+    },
+    "min5-budget/1042/ModernBERT/fp_only_docs_a": {
+      "value": 11.4,
+      "ci90": [
+        0.8565142487783071,
+        21.943485751221694
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        21.0,
+        13.0,
+        0.0,
+        23.0
+      ]
+    },
+    "min5-budget/1042/ModernBERT/fp_only_docs_ref": {
+      "value": 3.4,
+      "ci90": [
+        0.1249948249217483,
+        6.675005175078251
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        8.0,
+        5.0,
+        0.0,
+        4.0
+      ]
+    },
+    "min5-budget/1042/ModernBERT/active": {
+      "value": -0.007728834829251696,
+      "ci90": [
+        -0.0199688247021084,
+        0.004511155043605007
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.003088052049023682,
+        -0.013861832568387356,
+        -0.011918265181932897,
+        0.007628474546375885,
+        -0.023580602991337796
+      ]
+    },
+    "min5-budget/1042/ModernBERT/test_present": {
+      "value": 0.0019350692208233253,
+      "ci90": [
+        -0.002059525965205246,
+        0.005929664406851896
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.003088052049023678,
+        -0.0003323282767402347,
+        -0.0035833222377487524,
+        0.007628474546375901,
+        0.002874470023206035
+      ]
+    },
+    "min5-budget/1042/ModernBERT/pair_union": {
+      "value": 0.0019224496587483223,
+      "ci90": [
+        -0.0019920750076703013,
+        0.0058369743251669454
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.003088052049023678,
+        -0.0002971405768500922,
+        -0.003384248780096044,
+        0.007628474546375901,
+        0.002577111055288169
+      ]
+    },
+    "min5-budget/1042/ModernBERT/fixed90": {
+      "value": 0.0019085704803447356,
+      "ci90": [
+        -0.00200075327293174,
+        0.005817894233621211
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.003088052049023678,
+        -0.00028063276702508706,
+        -0.003384248780096044,
+        0.007628474546375901,
+        0.00249120735344523
+      ]
+    },
+    "min5-budget/1042/ModernBERT/term_rescaled_present": {
+      "value": 0.0019415318755785656,
+      "ci90": [
+        -0.0020073699168017254,
+        0.005890433667958857
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.003088052049023678,
+        -0.00031571186290322293,
+        -0.003461163525098227,
+        0.007628474546375901,
+        0.0027680081704947
+      ]
+    },
+    "min5-budget/1042/ModernBERT/term_active_set_penalty": {
+      "value": -0.009670366704830268,
+      "ci90": [
+        -0.020132602228931568,
+        0.0007918688192710289
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.013546120705484166,
+        -0.008457101656834665,
+        0.0,
+        -0.026348611161832514
+      ]
+    },
+    "min5-budget/1042/ModernBERT/fixed90_contrib_rare": {
+      "value": 0.007977503977503981,
+      "ci90": [
+        0.001333012907471053,
+        0.014621995047536909
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.012910052910052913,
+        -0.0035802469135802466,
+        0.010802469135802472,
+        0.006623931623931624,
+        0.013131313131313133
+      ]
+    },
+    "min5-budget/1042/ModernBERT/fixed90_contrib_mid": {
+      "value": -0.007376794362736588,
+      "ci90": [
+        -0.013372071775423062,
+        -0.0013815169500501134
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.0160837229232643,
+        -0.002155087384107746,
+        -0.00928329304228908,
+        -0.00038397880076885703,
+        -0.008977889663252955
+      ]
+    },
+    "min5-budget/1042/ModernBERT/fixed90_contrib_frequent": {
+      "value": 0.0013078608655773328,
+      "ci90": [
+        -0.0031929358089173056,
+        0.005808657540071972
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.006261722062235079,
+        0.005454701530662946,
+        -0.004903424873609559,
+        0.0013885217232131439,
+        -0.001662216114614946
+      ]
+    },
+    "min5-budget/1042/ModernBERT/pooled": {
+      "value": 0.00048555867924354734,
+      "ci90": [
+        -0.009516617386413228,
+        0.009804688489047777
+      ],
+      "excludes_zero": false
+    },
+    "min5-budget/1042/ModernBERT/pooled_contrib_rare": {
+      "value": 0.006513103060770677,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/1042/ModernBERT/pooled_contrib_mid": {
+      "value": -0.0069430295537808795,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/1042/ModernBERT/pooled_contrib_frequent": {
+      "value": 0.0009154851722537974,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/2042/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/n_active_a": {
+      "value": 88.8,
+      "ci90": [
+        87.0945225712,
+        90.50547742879999
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        86.0,
+        90.0,
+        90.0,
+        88.0
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/n_active_ref": {
+      "value": 88.2,
+      "ci90": [
+        85.3082223247766,
+        91.09177767522341
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        83.0,
+        90.0,
+        90.0,
+        88.0
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/fp_only_classes_a": {
+      "value": 5.0,
+      "ci90": [
+        0.23304566888955325,
+        9.766954331110448
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        10.0,
+        5.0,
+        0.0,
+        10.0
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/fp_only_classes_ref": {
+      "value": 4.4,
+      "ci90": [
+        0.21158562517303903,
+        8.58841437482696
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        7.0,
+        5.0,
+        0.0,
+        10.0
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/fp_only_docs_a": {
+      "value": 13.4,
+      "ci90": [
+        0.509817011157093,
+        26.290182988842908
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        28.0,
+        13.0,
+        0.0,
+        26.0
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/fp_only_docs_ref": {
+      "value": 12.2,
+      "ci90": [
+        1.1349142267544252,
+        23.265085773245573
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        23.0,
+        15.0,
+        0.0,
+        23.0
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/active": {
+      "value": -0.03894615417530942,
+      "ci90": [
+        -0.04792130927550365,
+        -0.029970999075115197
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.043873256438689,
+        -0.04676940223130699,
+        -0.030185702448975227,
+        -0.02735163137029084,
+        -0.04655077838728505
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/test_present": {
+      "value": -0.03876732134453241,
+      "ci90": [
+        -0.04820803507342397,
+        -0.029326607615640845
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.04387325643868903,
+        -0.03813156001040947,
+        -0.03196133200479728,
+        -0.027351631370290817,
+        -0.05251882689847548
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/pair_union": {
+      "value": -0.03622719677501361,
+      "ci90": [
+        -0.04414933389928603,
+        -0.02830505965074119
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.04387325643868903,
+        -0.03369765768361767,
+        -0.03018570244897521,
+        -0.027351631370290817,
+        -0.046027735933495365
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/fixed90": {
+      "value": -0.03582537818241814,
+      "ci90": [
+        -0.04373674810584756,
+        -0.027914008258988723
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.04387325643868903,
+        -0.03219998400879022,
+        -0.03018570244897521,
+        -0.027351631370290817,
+        -0.04551631664534542
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/term_rescaled_present": {
+      "value": -0.036575402791195304,
+      "ci90": [
+        -0.0445723549408971,
+        -0.02857845064149351
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.04387325643868903,
+        -0.03491564531073638,
+        -0.03018570244897521,
+        -0.027351631370290817,
+        -0.04655077838728508
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/term_active_set_penalty": {
+      "value": -0.0023707513841141224,
+      "ci90": [
+        -0.007424830102742867,
+        0.002683327334514622
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.011853756920570613,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/fixed90_contrib_rare": {
+      "value": -0.009014960348293683,
+      "ci90": [
+        -0.020805370862132893,
+        0.0027754501655455274
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.006049382716049384,
+        -0.003684710351377019,
+        -0.003148148148148148,
+        -0.0012666345999679334,
+        -0.030925925925925926
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/fixed90_contrib_mid": {
+      "value": -0.01771286685595442,
+      "ci90": [
+        -0.024330185646933608,
+        -0.01109554806497523
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.02322383513626492,
+        -0.021840351584162594,
+        -0.014808341709097133,
+        -0.021901831894017176,
+        -0.006789973956230284
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/fixed90_contrib_frequent": {
+      "value": -0.009097550978170022,
+      "ci90": [
+        -0.013136473911515994,
+        -0.00505862804482405
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.014600038586374708,
+        -0.006674922073250594,
+        -0.01222921259172991,
+        -0.004183164876305644,
+        -0.0078004167631892515
+      ]
+    },
+    "spurs-min5/2042/ModernBERT/pooled": {
+      "value": -0.0368141872529788,
+      "ci90": [
+        -0.048881716687880224,
+        -0.025620158007814045
+      ],
+      "excludes_zero": true
+    },
+    "spurs-min5/2042/ModernBERT/pooled_contrib_rare": {
+      "value": -0.009620003995669963,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/2042/ModernBERT/pooled_contrib_mid": {
+      "value": -0.017791796008300463,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/2042/ModernBERT/pooled_contrib_frequent": {
+      "value": -0.009402387249008345,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/2042/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/n_active_a": {
+      "value": 88.8,
+      "ci90": [
+        87.0945225712,
+        90.50547742879999
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        86.0,
+        90.0,
+        90.0,
+        88.0
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/n_active_ref": {
+      "value": 86.2,
+      "ci90": [
+        82.3626757852,
+        90.03732421480001
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        82.0,
+        87.0,
+        90.0,
+        82.0
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/fp_only_classes_a": {
+      "value": 5.0,
+      "ci90": [
+        0.23304566888955325,
+        9.766954331110448
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        10.0,
+        5.0,
+        0.0,
+        10.0
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/fp_only_classes_ref": {
+      "value": 2.4,
+      "ci90": [
+        -0.0861392112693129,
+        4.886139211269313
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        6.0,
+        2.0,
+        0.0,
+        4.0
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/fp_only_docs_a": {
+      "value": 13.4,
+      "ci90": [
+        0.509817011157093,
+        26.290182988842908
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        28.0,
+        13.0,
+        0.0,
+        26.0
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/fp_only_docs_ref": {
+      "value": 4.6,
+      "ci90": [
+        -0.24262500199315618,
+        9.442625001993155
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        12.0,
+        4.0,
+        0.0,
+        7.0
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/active": {
+      "value": -0.034775053010275225,
+      "ci90": [
+        -0.04882297449830684,
+        -0.020727131522243612
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.03667847648958067,
+        -0.029502033079461976,
+        -0.03502898158561929,
+        -0.015935598535668005,
+        -0.05673017536104619
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/test_present": {
+      "value": -0.02546014681978729,
+      "ci90": [
+        -0.03553488518472663,
+        -0.015385408454847947
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.03667847648958068,
+        -0.014570407192623685,
+        -0.02417460838446877,
+        -0.015935598535667988,
+        -0.03594164349659529
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/pair_union": {
+      "value": -0.02396424826092107,
+      "ci90": [
+        -0.03358261013560751,
+        -0.014345886386234631
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.03667847648958068,
+        -0.012876173798132558,
+        -0.022831574585331617,
+        -0.015935598535667988,
+        -0.0314994178958925
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/fixed90": {
+      "value": -0.02377979467628013,
+      "ci90": [
+        -0.03348864414838531,
+        -0.014070945204174947
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.03667847648958068,
+        -0.012303899407104444,
+        -0.022831574585331617,
+        -0.015935598535667988,
+        -0.031149424363715913
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/term_rescaled_present": {
+      "value": -0.02478512354346495,
+      "ci90": [
+        -0.03474800093127255,
+        -0.014822246155657344
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.03667847648958068,
+        -0.013504279837065853,
+        -0.023618870260687878,
+        -0.015935598535667988,
+        -0.034188392594322346
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/term_active_set_penalty": {
+      "value": -0.009989929466810276,
+      "ci90": [
+        -0.0194671485949302,
+        -0.0005127103386903531
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        -0.015997753242396107,
+        -0.011410111324931416,
+        0.0,
+        -0.02254178276672386
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/fixed90_contrib_rare": {
+      "value": 0.0018632355299021952,
+      "ci90": [
+        -0.005422443581379147,
+        0.009148914641183538
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0011992945326278642,
+        0.0020987654320987646,
+        0.003164983164983165,
+        0.012174122174122172,
+        -0.009320987654320987
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/fixed90_contrib_mid": {
+      "value": -0.017527942785612417,
+      "ci90": [
+        -0.027012097299030476,
+        -0.008043788272194357
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.025021788382256896,
+        -0.0038579941885045037,
+        -0.017732650617911336,
+        -0.028727654932001166,
+        -0.01229962580738818
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/fixed90_contrib_frequent": {
+      "value": -0.008115087420569916,
+      "ci90": [
+        -0.013038347233557058,
+        -0.0031918276075827727
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.01285598263995171,
+        -0.010544670650698635,
+        -0.008263907132403435,
+        0.000617934222211022,
+        -0.009528810902006826
+      ]
+    },
+    "spurs-budget/2042/ModernBERT/pooled": {
+      "value": -0.019128228680090398,
+      "ci90": [
+        -0.03271481592380818,
+        -0.008004450307110056
+      ],
+      "excludes_zero": true
+    },
+    "spurs-budget/2042/ModernBERT/pooled_contrib_rare": {
+      "value": 0.006330086955934779,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/2042/ModernBERT/pooled_contrib_mid": {
+      "value": -0.017245961820678345,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/2042/ModernBERT/pooled_contrib_frequent": {
+      "value": -0.00821235381534677,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/2042/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "min5-budget/2042/ModernBERT/n_active_a": {
+      "value": 88.2,
+      "ci90": [
+        85.3082223247766,
+        91.09177767522341
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        83.0,
+        90.0,
+        90.0,
+        88.0
+      ]
+    },
+    "min5-budget/2042/ModernBERT/n_active_ref": {
+      "value": 86.2,
+      "ci90": [
+        82.3626757852,
+        90.03732421480001
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        82.0,
+        87.0,
+        90.0,
+        82.0
+      ]
+    },
+    "min5-budget/2042/ModernBERT/fp_only_classes_a": {
+      "value": 4.4,
+      "ci90": [
+        0.21158562517303903,
+        8.58841437482696
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        7.0,
+        5.0,
+        0.0,
+        10.0
+      ]
+    },
+    "min5-budget/2042/ModernBERT/fp_only_classes_ref": {
+      "value": 2.4,
+      "ci90": [
+        -0.0861392112693129,
+        4.886139211269313
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        6.0,
+        2.0,
+        0.0,
+        4.0
+      ]
+    },
+    "min5-budget/2042/ModernBERT/fp_only_docs_a": {
+      "value": 12.2,
+      "ci90": [
+        1.1349142267544252,
+        23.265085773245573
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        23.0,
+        15.0,
+        0.0,
+        23.0
+      ]
+    },
+    "min5-budget/2042/ModernBERT/fp_only_docs_ref": {
+      "value": 4.6,
+      "ci90": [
+        -0.24262500199315618,
+        9.442625001993155
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        12.0,
+        4.0,
+        0.0,
+        7.0
+      ]
+    },
+    "min5-budget/2042/ModernBERT/active": {
+      "value": 0.004171101165034196,
+      "ci90": [
+        -0.006702777791412951,
+        0.015044980121481344
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.007194779949108332,
+        0.017267369151845013,
+        -0.004843279136644063,
+        0.011416032834622836,
+        -0.010179396973761135
+      ]
+    },
+    "min5-budget/2042/ModernBERT/test_present": {
+      "value": 0.013307174524745133,
+      "ci90": [
+        0.006784103211763364,
+        0.0198302458377269
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.007194779949108347,
+        0.023561152817785785,
+        0.0077867236203285105,
+        0.011416032834622827,
+        0.01657718340188019
+      ]
+    },
+    "min5-budget/2042/ModernBERT/pair_union": {
+      "value": 0.012344959145512842,
+      "ci90": [
+        0.006829381783640095,
+        0.017860536507385588
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.007194779949108347,
+        0.021066442519431995,
+        0.007354127863643593,
+        0.011416032834622827,
+        0.014693412560757442
+      ]
+    },
+    "min5-budget/2042/ModernBERT/fixed90": {
+      "value": 0.012045583506138009,
+      "ci90": [
+        0.006979245534820962,
+        0.017111921477455057
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.007194779949108347,
+        0.019896084601685772,
+        0.007354127863643593,
+        0.011416032834622827,
+        0.014366892281629498
+      ]
+    },
+    "min5-budget/2042/ModernBERT/term_rescaled_present": {
+      "value": 0.0127648475197417,
+      "ci90": [
+        0.006911577550493377,
+        0.018618117488990026
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.007194779949108347,
+        0.021837166026240484,
+        0.007607718479631303,
+        0.011416032834622827,
+        0.015768540309105548
+      ]
+    },
+    "min5-budget/2042/ModernBERT/term_active_set_penalty": {
+      "value": -0.008593746354707499,
+      "ci90": [
+        -0.019037004823205268,
+        0.00184951211379027
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.00456979687439546,
+        -0.012450997616275328,
+        0.0,
+        -0.025947937282866707
+      ]
+    },
+    "min5-budget/2042/ModernBERT/fixed90_contrib_rare": {
+      "value": 0.010878195878195876,
+      "ci90": [
+        0.0044543094620269645,
+        0.017302082294364786
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0072486772486772474,
+        0.005783475783475782,
+        0.006313131313131312,
+        0.013440756774090104,
+        0.021604938271604937
+      ]
+    },
+    "min5-budget/2042/ModernBERT/fixed90_contrib_mid": {
+      "value": 0.00018492407034200847,
+      "ci90": [
+        -0.009490073746223569,
+        0.009859921886907584
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.00179795324599197,
+        0.0179823573956581,
+        -0.0029243089088142045,
+        -0.0068258230379839874,
+        -0.005509651851157895
+      ]
+    },
+    "min5-budget/2042/ModernBERT/fixed90_contrib_frequent": {
+      "value": 0.0009824635576001046,
+      "ci90": [
+        -0.002551263265251579,
+        0.004516190380451789
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0017440559464230007,
+        -0.0038697485774480444,
+        0.003965305459326475,
+        0.0048010990985166676,
+        -0.0017283941388175758
+      ]
+    },
+    "min5-budget/2042/ModernBERT/pooled": {
+      "value": 0.017685958572888405,
+      "ci90": [
+        0.005880629426724365,
+        0.02698498424150058
+      ],
+      "excludes_zero": true
+    },
+    "min5-budget/2042/ModernBERT/pooled_contrib_rare": {
+      "value": 0.01595009095160474,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/2042/ModernBERT/pooled_contrib_mid": {
+      "value": 0.0005458341876221144,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/2042/ModernBERT/pooled_contrib_frequent": {
+      "value": 0.001190033433661575,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/42/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-min5/42/RoBERTa/n_active_a": {
+      "value": 88.0,
+      "ci90": [
+        85.06145199697892,
+        90.93854800302108
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        83.0,
+        90.0,
+        90.0,
+        87.0
+      ]
+    },
+    "spurs-min5/42/RoBERTa/n_active_ref": {
+      "value": 86.2,
+      "ci90": [
+        82.3626757852,
+        90.03732421480001
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        82.0,
+        87.0,
+        90.0,
+        82.0
+      ]
+    },
+    "spurs-min5/42/RoBERTa/fp_only_classes_a": {
+      "value": 4.2,
+      "ci90": [
+        0.30390782945419925,
+        8.096092170545802
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        7.0,
+        5.0,
+        0.0,
+        9.0
+      ]
+    },
+    "spurs-min5/42/RoBERTa/fp_only_classes_ref": {
+      "value": 2.4,
+      "ci90": [
+        -0.0861392112693129,
+        4.886139211269313
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        6.0,
+        2.0,
+        0.0,
+        4.0
+      ]
+    },
+    "spurs-min5/42/RoBERTa/fp_only_docs_a": {
+      "value": 11.6,
+      "ci90": [
+        1.1430796360198165,
+        22.056920363980183
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        20.0,
+        15.0,
+        0.0,
+        23.0
+      ]
+    },
+    "spurs-min5/42/RoBERTa/fp_only_docs_ref": {
+      "value": 9.4,
+      "ci90": [
+        1.044901063212345,
+        17.755098936787654
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        18.0,
+        13.0,
+        0.0,
+        16.0
+      ]
+    },
+    "spurs-min5/42/RoBERTa/active": {
+      "value": 0.0034114873155441706,
+      "ci90": [
+        -0.025375991952668372,
+        0.03219896658375671
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.052825414120780956,
+        -0.011600684099005831,
+        -0.014095297193726819,
+        0.011252081969456318,
+        -0.02132407821978377
+      ]
+    },
+    "spurs-min5/42/RoBERTa/test_present": {
+      "value": 0.012264371447174474,
+      "ci90": [
+        -0.01026634938442109,
+        0.034795092278770035
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.052825414120780956,
+        -0.006974629165958129,
+        -0.00026935649486073117,
+        0.011252081969456325,
+        0.0044883468064539555
+      ]
+    },
+    "spurs-min5/42/RoBERTa/pair_union": {
+      "value": 0.01230735202874922,
+      "ci90": [
+        -0.010132082881855338,
+        0.03474678693935378
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.052825414120780956,
+        -0.0063103787692002115,
+        -0.0002543922451462461,
+        0.011252081969456325,
+        0.0040240350678552705
+      ]
+    },
+    "spurs-min5/42/RoBERTa/fixed90": {
+      "value": 0.012364663511886188,
+      "ci90": [
+        -0.01000751024405053,
+        0.03473683726782291
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.052825414120780956,
+        -0.005889686851253531,
+        -0.0002543922451462461,
+        0.011252081969456325,
+        0.003889900565593428
+      ]
+    },
+    "spurs-min5/42/RoBERTa/term_rescaled_present": {
+      "value": 0.012323888862401312,
+      "ci90": [
+        -0.01012551382902302,
+        0.03477329155382564
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.052825414120780956,
+        -0.006464290446497777,
+        -0.0002631643915305994,
+        0.011252081969456325,
+        0.004269403059797665
+      ]
+    },
+    "spurs-min5/42/RoBERTa/term_active_set_penalty": {
+      "value": -0.008912401546857152,
+      "ci90": [
+        -0.019308102882036205,
+        0.0014832997883219012
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.0051363936525080645,
+        -0.01383213280219625,
+        0.0,
+        -0.025593481279581443
+      ]
+    },
+    "spurs-min5/42/RoBERTa/fixed90_contrib_rare": {
+      "value": 0.01084832451499118,
+      "ci90": [
+        -0.008019296457009084,
+        0.02971594548699144
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.04597883597883597,
+        0.0019135802469135797,
+        0.0037566137566137562,
+        0.0044444444444444444,
+        -0.0018518518518518521
+      ]
+    },
+    "spurs-min5/42/RoBERTa/fixed90_contrib_mid": {
+      "value": -0.0010183788961428248,
+      "ci90": [
+        -0.00962912044845991,
+        0.007592362656174259
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.01028164248671343,
+        -0.012839511585684478,
+        -0.005766689828100301,
+        0.004964988080865093,
+        -0.001732323634507867
+      ]
+    },
+    "spurs-min5/42/RoBERTa/fixed90_contrib_frequent": {
+      "value": 0.002534717893037857,
+      "ci90": [
+        -0.0013782242248805568,
+        0.006447660010956271
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.003435064344768428,
+        0.005036244487517478,
+        0.001755683826340205,
+        0.0018426494441467866,
+        0.007474076051953244
+      ]
+    },
+    "spurs-min5/42/RoBERTa/pooled": {
+      "value": 0.015371496284235786,
+      "ci90": [
+        0.0025163079227837316,
+        0.027072590888624237
+      ],
+      "excludes_zero": true
+    },
+    "spurs-min5/42/RoBERTa/pooled_contrib_rare": {
+      "value": 0.014107327657554998,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/42/RoBERTa/pooled_contrib_mid": {
+      "value": -0.00020291727491292358,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/42/RoBERTa/pooled_contrib_frequent": {
+      "value": 0.0014670859015936473,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/42/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-budget/42/RoBERTa/n_active_a": {
+      "value": 88.0,
+      "ci90": [
+        85.06145199697892,
+        90.93854800302108
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        83.0,
+        90.0,
+        90.0,
+        87.0
+      ]
+    },
+    "spurs-budget/42/RoBERTa/n_active_ref": {
+      "value": 84.0,
+      "ci90": [
+        78.00803131851222,
+        89.99196868148778
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        77.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-budget/42/RoBERTa/fp_only_classes_a": {
+      "value": 4.2,
+      "ci90": [
+        0.30390782945419925,
+        8.096092170545802
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        7.0,
+        5.0,
+        0.0,
+        9.0
+      ]
+    },
+    "spurs-budget/42/RoBERTa/fp_only_classes_ref": {
+      "value": 0.2,
+      "ci90": [
+        -0.22636935720000012,
+        0.6263693572000002
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "spurs-budget/42/RoBERTa/fp_only_docs_a": {
+      "value": 11.6,
+      "ci90": [
+        1.1430796360198165,
+        22.056920363980183
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        20.0,
+        15.0,
+        0.0,
+        23.0
+      ]
+    },
+    "spurs-budget/42/RoBERTa/fp_only_docs_ref": {
+      "value": 0.2,
+      "ci90": [
+        -0.22636935720000012,
+        0.6263693572000002
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "spurs-budget/42/RoBERTa/active": {
+      "value": 0.009992886013603574,
+      "ci90": [
+        -0.018594934593459934,
+        0.038580706620667087
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.04303268895381912,
+        -0.004549693207488603,
+        -0.01551756842821883,
+        0.04194250780897735,
+        -0.01494350505907116
+      ]
+    },
+    "spurs-budget/42/RoBERTa/test_present": {
+      "value": 0.03103653778401757,
+      "ci90": [
+        0.017539544858378737,
+        0.044533530709656405
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.04303268895381909,
+        0.02864183289549123,
+        0.008078422822586534,
+        0.041942507808977326,
+        0.03348723643921366
+      ]
+    },
+    "spurs-budget/42/RoBERTa/pair_union": {
+      "value": 0.029770822902169963,
+      "ci90": [
+        0.016063136217880185,
+        0.04347850958645974
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.04303268895381909,
+        0.026226256627196787,
+        0.007629621554665059,
+        0.041942507808977326,
+        0.030023039566191564
+      ]
+    },
+    "spurs-budget/42/RoBERTa/fixed90": {
+      "value": 0.029162705313083404,
+      "ci90": [
+        0.015312619417349158,
+        0.04301279120881765
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.04303268895381909,
+        0.024186436667303704,
+        0.007629621554665059,
+        0.041942507808977326,
+        0.029022271580651845
+      ]
+    },
+    "spurs-budget/42/RoBERTa/term_rescaled_present": {
+      "value": 0.030962143412860448,
+      "ci90": [
+        0.017449230978850927,
+        0.04447505584686997
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.04303268895381909,
+        0.028269861039705628,
+        0.008078422822586534,
+        0.041942507808977326,
+        0.03348723643921366
+      ]
+    },
+    "spurs-budget/42/RoBERTa/term_active_set_penalty": {
+      "value": -0.02096925739925688,
+      "ci90": [
+        -0.041086041253813516,
+        -0.0008524735447002427
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        -0.03281955424719424,
+        -0.02359599125080536,
+        0.0,
+        -0.0484307414982848
+      ]
+    },
+    "spurs-budget/42/RoBERTa/fixed90_contrib_rare": {
+      "value": 0.027334776334776333,
+      "ci90": [
+        0.011722584152729724,
+        0.04294696851682294
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0523015873015873,
+        0.0175998075998076,
+        0.00968253968253968,
+        0.03301587301587301,
+        0.024074074074074074
+      ]
+    },
+    "spurs-budget/42/RoBERTa/fixed90_contrib_mid": {
+      "value": 0.00237746832112199,
+      "ci90": [
+        0.0006333099988029773,
+        0.0041216266434410025
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.0005981012235350124,
+        0.0035808688643300755,
+        0.0018033187819610393,
+        0.003587791329940731,
+        0.0035134638529131144
+      ]
+    },
+    "spurs-budget/42/RoBERTa/fixed90_contrib_frequent": {
+      "value": -0.0005495393428149243,
+      "ci90": [
+        -0.0059456731744922334,
+        0.0048465944888623855
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.008670797124233277,
+        0.0030057602031660267,
+        -0.0038562369098356923,
+        0.005338843463163603,
+        0.0014347336536647177
+      ]
+    },
+    "spurs-budget/42/RoBERTa/pooled": {
+      "value": 0.0268872497695829,
+      "ci90": [
+        0.012685735749387037,
+        0.04134637848408217
+      ],
+      "excludes_zero": true
+    },
+    "spurs-budget/42/RoBERTa/pooled_contrib_rare": {
+      "value": 0.025617644555298785,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/42/RoBERTa/pooled_contrib_mid": {
+      "value": 0.0021020955922034985,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/42/RoBERTa/pooled_contrib_frequent": {
+      "value": -0.0008324903779193911,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/42/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "min5-budget/42/RoBERTa/n_active_a": {
+      "value": 86.2,
+      "ci90": [
+        82.3626757852,
+        90.03732421480001
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        82.0,
+        87.0,
+        90.0,
+        82.0
+      ]
+    },
+    "min5-budget/42/RoBERTa/n_active_ref": {
+      "value": 84.0,
+      "ci90": [
+        78.00803131851222,
+        89.99196868148778
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        77.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "min5-budget/42/RoBERTa/fp_only_classes_a": {
+      "value": 2.4,
+      "ci90": [
+        -0.0861392112693129,
+        4.886139211269313
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        6.0,
+        2.0,
+        0.0,
+        4.0
+      ]
+    },
+    "min5-budget/42/RoBERTa/fp_only_classes_ref": {
+      "value": 0.2,
+      "ci90": [
+        -0.22636935720000012,
+        0.6263693572000002
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "min5-budget/42/RoBERTa/fp_only_docs_a": {
+      "value": 9.4,
+      "ci90": [
+        1.044901063212345,
+        17.755098936787654
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        18.0,
+        13.0,
+        0.0,
+        16.0
+      ]
+    },
+    "min5-budget/42/RoBERTa/fp_only_docs_ref": {
+      "value": 0.2,
+      "ci90": [
+        -0.22636935720000012,
+        0.6263693572000002
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "min5-budget/42/RoBERTa/active": {
+      "value": 0.006581398698059404,
+      "ci90": [
+        -0.007827714950303632,
+        0.020990512346422442
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.009792725166961835,
+        0.007050990891517228,
+        -0.0014222712344920119,
+        0.03069042583952103,
+        0.00638057316071261
+      ]
+    },
+    "min5-budget/42/RoBERTa/test_present": {
+      "value": 0.018772166336843095,
+      "ci90": [
+        0.0005889881804374102,
+        0.036955344493248776
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.00979272516696186,
+        0.03561646206144936,
+        0.008347779317447264,
+        0.030690425839521,
+        0.02899888963275971
+      ]
+    },
+    "min5-budget/42/RoBERTa/pair_union": {
+      "value": 0.017929653227890523,
+      "ci90": [
+        0.00043074244923415814,
+        0.035428564006546884
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.00979272516696186,
+        0.03301037947158721,
+        0.008155876344632385,
+        0.030690425839521,
+        0.02758430965067387
+      ]
+    },
+    "min5-budget/42/RoBERTa/fixed90": {
+      "value": 0.01679804180119722,
+      "ci90": [
+        0.0001116886450830204,
+        0.03348439495731142
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.00979272516696186,
+        0.030076123518557235,
+        0.007884013799811306,
+        0.030690425839521,
+        0.025132371015058417
+      ]
+    },
+    "min5-budget/42/RoBERTa/term_rescaled_present": {
+      "value": 0.018679656045774394,
+      "ci90": [
+        0.0005930347142616074,
+        0.03676627737728718
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.00979272516696186,
+        0.035153910606105856,
+        0.008347779317447264,
+        0.030690425839521,
+        0.02899888963275971
+      ]
+    },
+    "min5-budget/42/RoBERTa/term_active_set_penalty": {
+      "value": -0.012098257347715014,
+      "ci90": [
+        -0.024390873661438252,
+        0.00019435896600822518
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.02810291971458867,
+        -0.009770050551939302,
+        0.0,
+        -0.022618316472047095
+      ]
+    },
+    "min5-budget/42/RoBERTa/fixed90_contrib_rare": {
+      "value": 0.016486451819785152,
+      "ci90": [
+        0.006367293380229257,
+        0.026605610259341047
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.006322751322751325,
+        0.015686227352894017,
+        0.005925925925925926,
+        0.028571428571428567,
+        0.02592592592592593
+      ]
+    },
+    "min5-budget/42/RoBERTa/fixed90_contrib_mid": {
+      "value": 0.0033958472172648134,
+      "ci90": [
+        -0.006339235429701142,
+        0.01313092986423077
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.01087974371024844,
+        0.01642038045001455,
+        0.007570008610061338,
+        -0.0013771967509243618,
+        0.005245787487420982
+      ]
+    },
+    "min5-budget/42/RoBERTa/fixed90_contrib_frequent": {
+      "value": -0.0030842572358527817,
+      "ci90": [
+        -0.006902680917636328,
+        0.0007341664459307646
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.0052357327794648485,
+        -0.0020304842843514516,
+        -0.005611920736175898,
+        0.0034961940190168165,
+        -0.006039342398288526
+      ]
+    },
+    "min5-budget/42/RoBERTa/pooled": {
+      "value": 0.011515753485347113,
+      "ci90": [
+        0.0010296614991080256,
+        0.023491592881528515
+      ],
+      "excludes_zero": true
+    },
+    "min5-budget/42/RoBERTa/pooled_contrib_rare": {
+      "value": 0.011510316897743796,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/42/RoBERTa/pooled_contrib_mid": {
+      "value": 0.0023050128671164216,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/42/RoBERTa/pooled_contrib_frequent": {
+      "value": -0.0022995762795130384,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/1042/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/n_active_a": {
+      "value": 88.0,
+      "ci90": [
+        85.06145199697892,
+        90.93854800302108
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        83.0,
+        90.0,
+        90.0,
+        87.0
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/n_active_ref": {
+      "value": 86.2,
+      "ci90": [
+        82.3626757852,
+        90.03732421480001
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        82.0,
+        87.0,
+        90.0,
+        82.0
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/fp_only_classes_a": {
+      "value": 4.2,
+      "ci90": [
+        0.30390782945419925,
+        8.096092170545802
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        7.0,
+        5.0,
+        0.0,
+        9.0
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/fp_only_classes_ref": {
+      "value": 2.4,
+      "ci90": [
+        -0.0861392112693129,
+        4.886139211269313
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        6.0,
+        2.0,
+        0.0,
+        4.0
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/fp_only_docs_a": {
+      "value": 11.2,
+      "ci90": [
+        1.4213510172770665,
+        20.97864898272293
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        20.0,
+        18.0,
+        0.0,
+        18.0
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/fp_only_docs_ref": {
+      "value": 7.2,
+      "ci90": [
+        -0.3492665084755595,
+        14.74926650847556
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        17.0,
+        5.0,
+        0.0,
+        14.0
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/active": {
+      "value": -0.012008661246908369,
+      "ci90": [
+        -0.027372329274769878,
+        0.0033550067809531396
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.014844651202121029,
+        -0.028475944891035943,
+        -0.017658314036051503,
+        -0.013085465526687545,
+        -0.015668232982887886
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/test_present": {
+      "value": -0.0035150501043042445,
+      "ci90": [
+        -0.019264677187518824,
+        0.012234576978910335
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.014844651202121008,
+        -0.025465780483762624,
+        -0.0038070884574472243,
+        -0.013085465526687538,
+        0.009938432744255156
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/pair_union": {
+      "value": -0.0032135601074990625,
+      "ci90": [
+        -0.01799380359857925,
+        0.011566683383581128
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.014844651202121008,
+        -0.023040468056737613,
+        -0.0035955835431446008,
+        -0.013085465526687538,
+        0.008809065386953434
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/fixed90": {
+      "value": -0.002945505268462354,
+      "ci90": [
+        -0.017228649460091526,
+        0.01133763892316682
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.014844651202121008,
+        -0.021504436852955108,
+        -0.0035955835431446008,
+        -0.013085465526687538,
+        0.00861330837835447
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/term_rescaled_present": {
+      "value": -0.003221836610484659,
+      "ci90": [
+        -0.01829606623973746,
+        0.011852393018768143
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.014844651202121008,
+        -0.0236024306922678,
+        -0.00371956918256338,
+        -0.013085465526687538,
+        0.009453631146974416
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/term_active_set_penalty": {
+      "value": -0.008786824636423708,
+      "ci90": [
+        -0.01904526572359918,
+        0.0014716164507517643
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.004873514198768136,
+        -0.013938744853488116,
+        0.0,
+        -0.02512186412986228
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/fixed90_contrib_rare": {
+      "value": 0.011883597883597883,
+      "ci90": [
+        -0.001516189200187562,
+        0.02528338496738333
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.03333333333333333,
+        -0.0005555555555555554,
+        0.006172839506172837,
+        0.001948853615520282,
+        0.018518518518518517
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/fixed90_contrib_mid": {
+      "value": -0.01211094009933417,
+      "ci90": [
+        -0.01703399005984725,
+        -0.007187890138821089
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.011160618948116706,
+        -0.019764794314076788,
+        -0.005336214348413218,
+        -0.012944113949546823,
+        -0.011348958936517313
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/fixed90_contrib_frequent": {
+      "value": -0.002718163052726045,
+      "ci90": [
+        -0.005889472793893475,
+        0.0004531466884413848
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.007328063183095633,
+        -0.001184086983322766,
+        -0.004432208700904258,
+        -0.002090205192660944,
+        0.0014437487963533768
+      ]
+    },
+    "spurs-min5/1042/RoBERTa/pooled": {
+      "value": 0.0016589792001278636,
+      "ci90": [
+        -0.01255504778750645,
+        0.014456257206649736
+      ],
+      "excludes_zero": false
+    },
+    "spurs-min5/1042/RoBERTa/pooled_contrib_rare": {
+      "value": 0.01474233336544832,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/1042/RoBERTa/pooled_contrib_mid": {
+      "value": -0.010794411717065687,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/1042/RoBERTa/pooled_contrib_frequent": {
+      "value": -0.0022889424482548148,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/1042/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/n_active_a": {
+      "value": 88.0,
+      "ci90": [
+        85.06145199697892,
+        90.93854800302108
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        83.0,
+        90.0,
+        90.0,
+        87.0
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/n_active_ref": {
+      "value": 84.4,
+      "ci90": [
+        78.81635180798497,
+        89.98364819201504
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        77.0,
+        85.0,
+        90.0,
+        80.0
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/fp_only_classes_a": {
+      "value": 4.2,
+      "ci90": [
+        0.30390782945419925,
+        8.096092170545802
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        7.0,
+        5.0,
+        0.0,
+        9.0
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/fp_only_classes_ref": {
+      "value": 0.6,
+      "ci90": [
+        -0.25273871440000006,
+        1.4527387144000001
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/fp_only_docs_a": {
+      "value": 11.2,
+      "ci90": [
+        1.4213510172770665,
+        20.97864898272293
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        20.0,
+        18.0,
+        0.0,
+        18.0
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/fp_only_docs_ref": {
+      "value": 1.6,
+      "ci90": [
+        -0.5948706025907864,
+        3.7948706025907866
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        5.0,
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/active": {
+      "value": -0.0017913486680355417,
+      "ci90": [
+        -0.03392181808721953,
+        0.030339120751148446
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.03108899125351655,
+        -0.05316272475532913,
+        0.008334619421095035,
+        0.020903898735686155,
+        -0.016121527995146323
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/test_present": {
+      "value": 0.016446411238637406,
+      "ci90": [
+        -0.004860902228672824,
+        0.037753724705947636
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.031088991253516537,
+        -0.02231264237324223,
+        0.032112478288810066,
+        0.020903898735686176,
+        0.020439330288416484
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/pair_union": {
+      "value": 0.016043081051858008,
+      "ci90": [
+        -0.004123070832973086,
+        0.0362092329366891
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.031088991253516537,
+        -0.02043085325742662,
+        0.030328451717209503,
+        0.020903898735686176,
+        0.018324916810304435
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/fixed90": {
+      "value": 0.016238728212682612,
+      "ci90": [
+        -0.003262914338992836,
+        0.035740370764358056
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.031088991253516537,
+        -0.018841786892960104,
+        0.030328451717209503,
+        0.020903898735686176,
+        0.017714086249960955
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/term_rescaled_present": {
+      "value": 0.0164021695024505,
+      "ci90": [
+        -0.004764930262127761,
+        0.03756926926702876
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.031088991253516537,
+        -0.022022867796966356,
+        0.032112478288810066,
+        0.020903898735686176,
+        0.01992834703120607
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/term_active_set_penalty": {
+      "value": -0.018193518170486044,
+      "ci90": [
+        -0.03456611700417226,
+        -0.0018209193367998283
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        -0.031139856958362744,
+        -0.02377785886771505,
+        0.0,
+        -0.03604987502635243
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/fixed90_contrib_rare": {
+      "value": 0.02614814814814815,
+      "ci90": [
+        0.0070555110737153745,
+        0.045240785222580925
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.04259259259259259,
+        -0.007962962962962965,
+        0.0382716049382716,
+        0.02694003527336861,
+        0.0308994708994709
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/fixed90_contrib_mid": {
+      "value": -0.010310639115760856,
+      "ci90": [
+        -0.012984369165165374,
+        -0.007636909066356337
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.006378125005709524,
+        -0.012027961325636542,
+        -0.008298479819339137,
+        -0.012248675316480405,
+        -0.012599954111638664
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/fixed90_contrib_frequent": {
+      "value": 0.0004012191802953426,
+      "ci90": [
+        -0.0034670919827972154,
+        0.0042695303433879
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.005125476333366597,
+        0.0011491373956394337,
+        0.00035532659827703435,
+        0.006212538778798053,
+        -0.0005854305378712115
+      ]
+    },
+    "spurs-budget/1042/RoBERTa/pooled": {
+      "value": 0.023628893867123302,
+      "ci90": [
+        0.007568371201503252,
+        0.035647437071101386
+      ],
+      "excludes_zero": true
+    },
+    "spurs-budget/1042/RoBERTa/pooled_contrib_rare": {
+      "value": 0.03375376637688132,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/1042/RoBERTa/pooled_contrib_mid": {
+      "value": -0.0106333993451552,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/1042/RoBERTa/pooled_contrib_frequent": {
+      "value": 0.0005085268353971868,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/1042/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "min5-budget/1042/RoBERTa/n_active_a": {
+      "value": 86.2,
+      "ci90": [
+        82.3626757852,
+        90.03732421480001
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        82.0,
+        87.0,
+        90.0,
+        82.0
+      ]
+    },
+    "min5-budget/1042/RoBERTa/n_active_ref": {
+      "value": 84.4,
+      "ci90": [
+        78.81635180798497,
+        89.98364819201504
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        77.0,
+        85.0,
+        90.0,
+        80.0
+      ]
+    },
+    "min5-budget/1042/RoBERTa/fp_only_classes_a": {
+      "value": 2.4,
+      "ci90": [
+        -0.0861392112693129,
+        4.886139211269313
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        6.0,
+        2.0,
+        0.0,
+        4.0
+      ]
+    },
+    "min5-budget/1042/RoBERTa/fp_only_classes_ref": {
+      "value": 0.6,
+      "ci90": [
+        -0.25273871440000006,
+        1.4527387144000001
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "min5-budget/1042/RoBERTa/fp_only_docs_a": {
+      "value": 7.2,
+      "ci90": [
+        -0.3492665084755595,
+        14.74926650847556
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        17.0,
+        5.0,
+        0.0,
+        14.0
+      ]
+    },
+    "min5-budget/1042/RoBERTa/fp_only_docs_ref": {
+      "value": 1.6,
+      "ci90": [
+        -0.5948706025907864,
+        3.7948706025907866
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        5.0,
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "min5-budget/1042/RoBERTa/active": {
+      "value": 0.010217312578872827,
+      "ci90": [
+        -0.012052392267640984,
+        0.032487017425386636
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.016244340051395523,
+        -0.024686779864293185,
+        0.02599293345714654,
+        0.0339893642623737,
+        -0.0004532950122584367
+      ]
+    },
+    "min5-budget/1042/RoBERTa/test_present": {
+      "value": 0.01996146134294165,
+      "ci90": [
+        0.006167883999462897,
+        0.03375503868642041
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.01624434005139553,
+        0.003153138110520397,
+        0.035919566746257285,
+        0.033989364262373714,
+        0.01050089754416133
+      ]
+    },
+    "min5-budget/1042/RoBERTa/pair_union": {
+      "value": 0.019647722644162677,
+      "ci90": [
+        0.00592351989017308,
+        0.03337192539815227
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.01624434005139553,
+        0.002922420687799392,
+        0.03509382957967666,
+        0.033989364262373714,
+        0.009988658639568094
+      ]
+    },
+    "min5-budget/1042/RoBERTa/fixed90": {
+      "value": 0.01918423348114497,
+      "ci90": [
+        0.005535956001580031,
+        0.03283251096070991
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.01624434005139553,
+        0.0026626499599950015,
+        0.033924035260354105,
+        0.033989364262373714,
+        0.009100777871606486
+      ]
+    },
+    "min5-budget/1042/RoBERTa/term_rescaled_present": {
+      "value": 0.019900766886102608,
+      "ci90": [
+        0.006054605252370268,
+        0.03374692851983495
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.01624434005139553,
+        0.0031121882649292228,
+        0.035919566746257285,
+        0.033989364262373714,
+        0.010238375105557296
+      ]
+    },
+    "min5-budget/1042/RoBERTa/term_active_set_penalty": {
+      "value": -0.009683454307229777,
+      "ci90": [
+        -0.02052013763681041,
+        0.001153229022350856
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.02779896812922239,
+        -0.009926633289110753,
+        0.0,
+        -0.010691670117815744
+      ]
+    },
+    "min5-budget/1042/RoBERTa/fixed90_contrib_rare": {
+      "value": 0.014264550264550263,
+      "ci90": [
+        -0.00028360144072623467,
+        0.02881270196982676
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.009259259259259259,
+        -0.0074074074074074086,
+        0.03209876543209877,
+        0.024991181657848326,
+        0.012380952380952381
+      ]
+    },
+    "min5-budget/1042/RoBERTa/fixed90_contrib_mid": {
+      "value": 0.001800300983573316,
+      "ci90": [
+        -0.0023921548721776093,
+        0.005992756839324241
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.004782493942407183,
+        0.007736832988440246,
+        -0.0029622654709259197,
+        0.0006954386330664191,
+        -0.0012509951751213477
+      ]
+    },
+    "min5-budget/1042/RoBERTa/fixed90_contrib_frequent": {
+      "value": 0.0031193822330213873,
+      "ci90": [
+        -0.0004989910149990977,
+        0.006737755481041873
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0022025868497290366,
+        0.0023332243789622002,
+        0.004787535299181294,
+        0.008302743971458996,
+        -0.002029179334224588
+      ]
+    },
+    "min5-budget/1042/RoBERTa/pooled": {
+      "value": 0.021969914666995438,
+      "ci90": [
+        0.00894568015101403,
+        0.03274289218874917
+      ],
+      "excludes_zero": true
+    },
+    "min5-budget/1042/RoBERTa/pooled_contrib_rare": {
+      "value": 0.01901143301143301,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/1042/RoBERTa/pooled_contrib_mid": {
+      "value": 0.000161012371910485,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/1042/RoBERTa/pooled_contrib_frequent": {
+      "value": 0.002797469283652001,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/2042/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/n_active_a": {
+      "value": 88.4,
+      "ci90": [
+        86.20512939740922,
+        90.59487060259079
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        85.0,
+        90.0,
+        90.0,
+        87.0
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/n_active_ref": {
+      "value": 86.2,
+      "ci90": [
+        81.7079200817144,
+        90.6920799182856
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        79.0,
+        88.0,
+        90.0,
+        84.0
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/fp_only_classes_a": {
+      "value": 4.6,
+      "ci90": [
+        0.3044477515629227,
+        8.895552248437077
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        9.0,
+        5.0,
+        0.0,
+        9.0
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/fp_only_classes_ref": {
+      "value": 2.4,
+      "ci90": [
+        0.007007917707844147,
+        4.792992082292155
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        6.0
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/fp_only_docs_a": {
+      "value": 11.0,
+      "ci90": [
+        0.9102594629436052,
+        21.089740537056393
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        20.0,
+        13.0,
+        0.0,
+        22.0
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/fp_only_docs_ref": {
+      "value": 8.0,
+      "ci90": [
+        0.8336962718248273,
+        15.166303728175173
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        16.0,
+        11.0,
+        0.0,
+        13.0
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/active": {
+      "value": -0.004666822766103007,
+      "ci90": [
+        -0.021678212204403774,
+        0.012344566672197762
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.01051169269045954,
+        -0.016078988266254535,
+        0.007434717432967308,
+        0.005295166341726942,
+        -0.03049670202941429
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/test_present": {
+      "value": 0.006708489586412869,
+      "ci90": [
+        -0.006616518687750121,
+        0.020033497860575858
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.01051169269045952,
+        0.016677614428543583,
+        0.01769210881620174,
+        0.005295166341726956,
+        -0.016634134344867445
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/pair_union": {
+      "value": 0.006502892091825116,
+      "ci90": [
+        -0.005660437238582723,
+        0.018666221422232954
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.01051169269045952,
+        0.014911749371403674,
+        0.01670921388196831,
+        0.005295166341726956,
+        -0.014913361826432882
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/fixed90": {
+      "value": 0.006436628399874628,
+      "ci90": [
+        -0.005401836592023137,
+        0.01827509339177239
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.01051169269045952,
+        0.014083318850770136,
+        0.01670921388196831,
+        0.005295166341726956,
+        -0.014416249765551786
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/term_rescaled_present": {
+      "value": 0.006698826636358343,
+      "ci90": [
+        -0.005933093638273647,
+        0.019330746910990335
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.01051169269045952,
+        0.016044287298345724,
+        0.017088968742922137,
+        0.005295166341726956,
+        -0.015445981891662627
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/term_active_set_penalty": {
+      "value": -0.011365649402461353,
+      "ci90": [
+        -0.02402946213581197,
+        0.0012981633308892654
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        -0.03212327556460026,
+        -0.009654251309954842,
+        0.0,
+        -0.01505072013775166
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/fixed90_contrib_rare": {
+      "value": 0.007205757205757206,
+      "ci90": [
+        -0.0031144776904279666,
+        0.01752599210194238
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.012804232804232802,
+        0.020641025641025643,
+        0.008888888888888889,
+        0.0012872312872312874,
+        -0.007592592592592593
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/fixed90_contrib_mid": {
+      "value": -0.00015193406862697923,
+      "ci90": [
+        -0.006129225732035894,
+        0.005825357594781935
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.002429215853825234,
+        -0.007006617828717887,
+        0.009890176608262104,
+        0.0007706819311548393,
+        -0.0019846952000087195
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/fixed90_contrib_frequent": {
+      "value": -0.0006171947372556071,
+      "ci90": [
+        -0.003496971824760371,
+        0.002262582350249157
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.00013667574005197324,
+        0.00044891103846237095,
+        -0.002069851615182696,
+        0.0032372531233408677,
+        -0.004838961972950551
+      ]
+    },
+    "spurs-min5/2042/RoBERTa/pooled": {
+      "value": 0.004900220909730357,
+      "ci90": [
+        -0.00812794291992124,
+        0.01729750105011498
+      ],
+      "excludes_zero": false
+    },
+    "spurs-min5/2042/RoBERTa/pooled_contrib_rare": {
+      "value": 0.007152122047349712,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/2042/RoBERTa/pooled_contrib_mid": {
+      "value": -0.0020801326721358667,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/2042/RoBERTa/pooled_contrib_frequent": {
+      "value": -0.00017176846548358108,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/2042/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/n_active_a": {
+      "value": 88.4,
+      "ci90": [
+        86.20512939740922,
+        90.59487060259079
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        85.0,
+        90.0,
+        90.0,
+        87.0
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/n_active_ref": {
+      "value": 84.0,
+      "ci90": [
+        77.9326576803574,
+        90.0673423196426
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        79.0
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/fp_only_classes_a": {
+      "value": 4.6,
+      "ci90": [
+        0.3044477515629227,
+        8.895552248437077
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        9.0,
+        5.0,
+        0.0,
+        9.0
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/fp_only_classes_ref": {
+      "value": 0.2,
+      "ci90": [
+        -0.22636935720000007,
+        0.6263693572000001
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/fp_only_docs_a": {
+      "value": 11.0,
+      "ci90": [
+        0.9102594629436052,
+        21.089740537056393
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        20.0,
+        13.0,
+        0.0,
+        22.0
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/fp_only_docs_ref": {
+      "value": 0.2,
+      "ci90": [
+        -0.22636935720000007,
+        0.6263693572000001
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/active": {
+      "value": 0.0015186525564532371,
+      "ci90": [
+        -0.02685087100416635,
+        0.029888176117072823
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.029425227271394017,
+        -0.033278083770982625,
+        0.03160667976370246,
+        0.003664438942672099,
+        -0.023824999424519766
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/test_present": {
+      "value": 0.02511696367177695,
+      "ci90": [
+        0.006199249537036107,
+        0.04403467780651779
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.02942522727139405,
+        0.016808865629084874,
+        0.05659415374240917,
+        0.003664438942672079,
+        0.01909213277332456
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/pair_union": {
+      "value": 0.023737177649103793,
+      "ci90": [
+        0.0056618147491805035,
+        0.04181254054902708
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.02942522727139405,
+        0.015029103386005297,
+        0.053450034090053104,
+        0.003664438942672079,
+        0.01711708455539443
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/fixed90": {
+      "value": 0.023456073714445545,
+      "ci90": [
+        0.00523843296432959,
+        0.0416737144645615
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.02942522727139405,
+        0.014194153197893892,
+        0.053450034090053104,
+        0.003664438942672079,
+        0.016546515070214617
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/term_rescaled_present": {
+      "value": 0.02506862915842676,
+      "ci90": [
+        0.006133152908082733,
+        0.04400410540877078
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.02942522727139405,
+        0.016808865629084874,
+        0.05659415374240917,
+        0.003664438942672079,
+        0.018850460206573615
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/term_active_set_penalty": {
+      "value": -0.02354997660197351,
+      "ci90": [
+        -0.045813563197524526,
+        -0.0012863900064224963
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        -0.05008694940006747,
+        -0.02498747397870671,
+        0.0,
+        -0.04267545963109337
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/fixed90_contrib_rare": {
+      "value": 0.028404829738163072,
+      "ci90": [
+        0.013836940504421101,
+        0.04297271897190504
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.036772486772486776,
+        0.02027065527065527,
+        0.049753086419753074,
+        0.01022792022792023,
+        0.025
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/fixed90_contrib_mid": {
+      "value": -0.004114873026656355,
+      "ci90": [
+        -0.008039908932636348,
+        -0.00018983712067636126
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.006255867059708838,
+        -0.0053769988060020655,
+        0.003223059101500848,
+        -0.006210245490003301,
+        -0.005954312879068419
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/fixed90_contrib_frequent": {
+      "value": -0.0008338829970611359,
+      "ci90": [
+        -0.0018781446884190952,
+        0.00021037869429682337
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.0010913924413838243,
+        -0.0006995032667592496,
+        0.00047388856879912363,
+        -0.0003532357952448546,
+        -0.0024991720507168747
+      ]
+    },
+    "spurs-budget/2042/RoBERTa/pooled": {
+      "value": 0.028076872288549215,
+      "ci90": [
+        0.011403342377226015,
+        0.04099638244242339
+      ],
+      "excludes_zero": true
+    },
+    "spurs-budget/2042/RoBERTa/pooled_contrib_rare": {
+      "value": 0.03396698330807627,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/2042/RoBERTa/pooled_contrib_mid": {
+      "value": -0.0055379484117993516,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/2042/RoBERTa/pooled_contrib_frequent": {
+      "value": -0.00035216260772773125,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/2042/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": [
+        77.53367579740926,
+        90.06632420259074
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        78.0
+      ]
+    },
+    "min5-budget/2042/RoBERTa/n_active_a": {
+      "value": 86.2,
+      "ci90": [
+        81.7079200817144,
+        90.6920799182856
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        79.0,
+        88.0,
+        90.0,
+        84.0
+      ]
+    },
+    "min5-budget/2042/RoBERTa/n_active_ref": {
+      "value": 84.0,
+      "ci90": [
+        77.9326576803574,
+        90.0673423196426
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        90.0,
+        76.0,
+        85.0,
+        90.0,
+        79.0
+      ]
+    },
+    "min5-budget/2042/RoBERTa/fp_only_classes_a": {
+      "value": 2.4,
+      "ci90": [
+        0.007007917707844147,
+        4.792992082292155
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        6.0
+      ]
+    },
+    "min5-budget/2042/RoBERTa/fp_only_classes_ref": {
+      "value": 0.2,
+      "ci90": [
+        -0.22636935720000007,
+        0.6263693572000001
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "min5-budget/2042/RoBERTa/fp_only_docs_a": {
+      "value": 8.0,
+      "ci90": [
+        0.8336962718248273,
+        15.166303728175173
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        16.0,
+        11.0,
+        0.0,
+        13.0
+      ]
+    },
+    "min5-budget/2042/RoBERTa/fp_only_docs_ref": {
+      "value": 0.2,
+      "ci90": [
+        -0.22636935720000007,
+        0.6263693572000001
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "min5-budget/2042/RoBERTa/active": {
+      "value": 0.006185475322556244,
+      "ci90": [
+        -0.009579274381181252,
+        0.021950225026293742
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        0.018913534580934477,
+        -0.01719909550472809,
+        0.024171962330735153,
+        -0.0016307273990548432,
+        0.006671702604894525
+      ]
+    },
+    "min5-budget/2042/RoBERTa/test_present": {
+      "value": 0.018408474085364075,
+      "ci90": [
+        0.00022034764714006644,
+        0.03659660052358808
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.01891353458093453,
+        0.00013125120054129007,
+        0.03890204492620743,
+        -0.0016307273990548766,
+        0.035726267118192004
+      ]
+    },
+    "min5-budget/2042/RoBERTa/pair_union": {
+      "value": 0.01763186078085144,
+      "ci90": [
+        0.0003227068948723627,
+        0.03494101466683052
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.01891353458093453,
+        0.00012626697773592463,
+        0.03757583884917763,
+        -0.0016307273990548766,
+        0.033174390895464
+      ]
+    },
+    "min5-budget/2042/RoBERTa/fixed90": {
+      "value": 0.01701944531457092,
+      "ci90": [
+        0.00036464264304173627,
+        0.0336742479861001
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.01891353458093453,
+        0.00011083434712375607,
+        0.03674082020808479,
+        -0.0016307273990548766,
+        0.0309627648357664
+      ]
+    },
+    "min5-budget/2042/RoBERTa/term_rescaled_present": {
+      "value": 0.018318027839495234,
+      "ci90": [
+        0.00022698535943601814,
+        0.036409070319554454
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.01891353458093453,
+        0.00013125120054129007,
+        0.03890204492620743,
+        -0.0016307273990548766,
+        0.0352740358888478
+      ]
+    },
+    "min5-budget/2042/RoBERTa/term_active_set_penalty": {
+      "value": -0.012132552516938965,
+      "ci90": [
+        -0.023803470037811057,
+        -0.0004616349960668738
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.0,
+        -0.01733034670526934,
+        -0.01473008259547226,
+        0.0,
+        -0.02860233328395323
+      ]
+    },
+    "min5-budget/2042/RoBERTa/fixed90_contrib_rare": {
+      "value": 0.021199072532405865,
+      "ci90": [
+        0.00510605327882838,
+        0.03729209178598335
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        0.02396825396825397,
+        -0.0003703703703703703,
+        0.0408641975308642,
+        0.008940688940688942,
+        0.03259259259259259
+      ]
+    },
+    "min5-budget/2042/RoBERTa/fixed90_contrib_mid": {
+      "value": -0.003962938958029375,
+      "ci90": [
+        -0.007255802495133671,
+        -0.0006700754209250782
+      ],
+      "excludes_zero": true,
+      "per_fold": [
+        -0.0038266512058836026,
+        0.001629619022715822,
+        -0.0066671175067612555,
+        -0.0069809274211581375,
+        -0.003969617679059701
+      ]
+    },
+    "min5-budget/2042/RoBERTa/fixed90_contrib_frequent": {
+      "value": -0.00021668825980552877,
+      "ci90": [
+        -0.0027132747049025212,
+        0.002279898185291464
+      ],
+      "excludes_zero": false,
+      "per_fold": [
+        -0.001228068181435797,
+        -0.0011484143052216216,
+        0.00254374018398182,
+        -0.003590488918585722,
+        0.0023397899222336767
+      ]
+    },
+    "min5-budget/2042/RoBERTa/pooled": {
+      "value": 0.023176651378818858,
+      "ci90": [
+        0.008188850754699687,
+        0.035413350416081686
+      ],
+      "excludes_zero": true
+    },
+    "min5-budget/2042/RoBERTa/pooled_contrib_rare": {
+      "value": 0.02681486126072656,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/2042/RoBERTa/pooled_contrib_mid": {
+      "value": -0.0034578157396634866,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/2042/RoBERTa/pooled_contrib_frequent": {
+      "value": -0.0001803941422441505,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/ModernBERT/active": {
+      "value": -0.02473359094982223,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/ModernBERT/test_present": {
+      "value": -0.02437550270684682,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/ModernBERT/fixed90": {
+      "value": -0.022343221380432366,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/ModernBERT/pooled": {
+      "value": -0.01844774273520224,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/ModernBERT/term_rescaled_present": {
+      "value": -0.022888752624458567,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/ModernBERT/term_active_set_penalty": {
+      "value": -0.0018448383253636621,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/ModernBERT/fp_only_classes_a": {
+      "value": 4.8,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/ModernBERT/fp_only_classes_ref": {
+      "value": 4.333333333333334,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/ModernBERT/fp_only_docs_a": {
+      "value": 12.466666666666667,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/ModernBERT/fp_only_docs_ref": {
+      "value": 11.800000000000002,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/ModernBERT/active": {
+      "value": -0.028948977925060546,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/ModernBERT/test_present": {
+      "value": -0.018801931921886155,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/ModernBERT/fixed90": {
+      "value": -0.017136072337524084,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/ModernBERT/pooled": {
+      "value": -0.012460310729687526,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/ModernBERT/term_rescaled_present": {
+      "value": -0.018154914986312498,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/ModernBERT/term_active_set_penalty": {
+      "value": -0.010794062938748053,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/ModernBERT/fp_only_classes_a": {
+      "value": 4.8,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/ModernBERT/fp_only_classes_ref": {
+      "value": 2.1333333333333333,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/ModernBERT/fp_only_docs_a": {
+      "value": 12.466666666666667,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/ModernBERT/fp_only_docs_ref": {
+      "value": 4.0,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/ModernBERT/active": {
+      "value": -0.004215386975238323,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/ModernBERT/test_present": {
+      "value": 0.00557357078496067,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/ModernBERT/fixed90": {
+      "value": 0.005207149042908276,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/ModernBERT/pooled": {
+      "value": 0.0059874320055147146,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/ModernBERT/term_rescaled_present": {
+      "value": 0.005359607658010718,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/ModernBERT/term_active_set_penalty": {
+      "value": -0.009574994633249042,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/ModernBERT/fp_only_classes_a": {
+      "value": 4.333333333333334,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/ModernBERT/fp_only_classes_ref": {
+      "value": 2.1333333333333333,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/ModernBERT/fp_only_docs_a": {
+      "value": 11.800000000000002,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/ModernBERT/fp_only_docs_ref": {
+      "value": 4.0,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/ModernBERT/n_test_classes": {
+      "value": 83.8,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/RoBERTa/active": {
+      "value": -0.004421332232489069,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/RoBERTa/test_present": {
+      "value": 0.005152603643094366,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/RoBERTa/fixed90": {
+      "value": 0.00528526221443282,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/RoBERTa/pooled": {
+      "value": 0.007310232131364669,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/RoBERTa/term_rescaled_present": {
+      "value": 0.005266959629424999,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/RoBERTa/term_active_set_penalty": {
+      "value": -0.009688291861914071,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/RoBERTa/fp_only_classes_a": {
+      "value": 4.333333333333333,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/RoBERTa/fp_only_classes_ref": {
+      "value": 2.4,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/RoBERTa/fp_only_docs_a": {
+      "value": 11.266666666666666,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/RoBERTa/fp_only_docs_ref": {
+      "value": 8.200000000000001,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-min5/mean3/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/RoBERTa/active": {
+      "value": 0.0032400633006737563,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/RoBERTa/test_present": {
+      "value": 0.024199970898143974,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/RoBERTa/fixed90": {
+      "value": 0.022952502413403852,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/RoBERTa/pooled": {
+      "value": 0.02619767197508514,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/RoBERTa/term_rescaled_present": {
+      "value": 0.024144314024579238,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/RoBERTa/term_active_set_penalty": {
+      "value": -0.020904250723905476,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/RoBERTa/fp_only_classes_a": {
+      "value": 4.333333333333333,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/RoBERTa/fp_only_classes_ref": {
+      "value": 0.3333333333333333,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/RoBERTa/fp_only_docs_a": {
+      "value": 11.266666666666666,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/RoBERTa/fp_only_docs_ref": {
+      "value": 0.6666666666666666,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "spurs-budget/mean3/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/RoBERTa/active": {
+      "value": 0.007661395533162825,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/RoBERTa/test_present": {
+      "value": 0.019047367255049606,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/RoBERTa/fixed90": {
+      "value": 0.017667240198971035,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/RoBERTa/pooled": {
+      "value": 0.01888743984372047,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/RoBERTa/term_rescaled_present": {
+      "value": 0.018966150257124077,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/RoBERTa/term_active_set_penalty": {
+      "value": -0.011304754723961252,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/RoBERTa/fp_only_classes_a": {
+      "value": 2.4,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/RoBERTa/fp_only_classes_ref": {
+      "value": 0.3333333333333333,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/RoBERTa/fp_only_docs_a": {
+      "value": 8.200000000000001,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/RoBERTa/fp_only_docs_ref": {
+      "value": 0.6666666666666666,
+      "ci90": null,
+      "excludes_zero": false
+    },
+    "min5-budget/mean3/RoBERTa/n_test_classes": {
+      "value": 83.8,
+      "ci90": null,
+      "excludes_zero": false
+    }
+  },
+  "times": {
+    "42/ModernBERT/spurs": {
+      "campaign": "Y1",
+      "arm": "is_cl",
+      "model_train_time_s_mean": 313.08146981787866,
+      "is_fit_time_s_mean": 68.2679840755649,
+      "cl_signal_extract_mean": 2.419858240429312,
+      "cl_phase_build_mean": 0.023500416986644238,
+      "total_run_time_s_mean": 397.5928341261577,
+      "visits_mean": 23046.0,
+      "n_train_mean": 5827.6,
+      "max_steps_mean": null,
+      "epochs_mean": 6.0,
+      "total_run_time_s_sum": 1987.9641706307884,
+      "model_train_time_s_sum": 1565.4073490893934,
+      "f1_final_foldmean_active": 0.33900013685236957
+    },
+    "42/ModernBERT/budget": {
+      "campaign": "Y8",
+      "arm": "raw_budget",
+      "model_train_time_s_mean": 365.5210220318055,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 390.7785116988001,
+      "visits_mean": 26860.8,
+      "n_train_mean": 9596.8,
+      "max_steps_mean": 840.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 1953.8925584940007,
+      "model_train_time_s_sum": 1827.6051101590274,
+      "f1_final_foldmean_active": 0.36498087006194396
+    },
+    "42/ModernBERT/min5": {
+      "campaign": "Y15",
+      "arm": "raw_min5_budget",
+      "model_train_time_s_mean": 380.1389564985875,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 405.9213079825975,
+      "visits_mean": 26844.8,
+      "n_train_mean": 9640.0,
+      "max_steps_mean": 840.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 2029.6065399129875,
+      "model_train_time_s_sum": 1900.6947824929375,
+      "f1_final_foldmean_active": 0.3558924428004465
+    },
+    "1042/ModernBERT/spurs": {
+      "campaign": "Y9",
+      "arm": "s1042_spurs",
+      "model_train_time_s_mean": 313.01057699932716,
+      "is_fit_time_s_mean": 72.39008822082542,
+      "cl_signal_extract_mean": 2.4262630373705174,
+      "cl_phase_build_mean": 0.02313482630997892,
+      "total_run_time_s_mean": 401.5952099188231,
+      "visits_mean": 23046.0,
+      "n_train_mean": 5827.6,
+      "max_steps_mean": null,
+      "epochs_mean": 6.0,
+      "total_run_time_s_sum": 2007.9760495941155,
+      "model_train_time_s_sum": 1565.0528849966358,
+      "f1_final_foldmean_active": 0.3346391202280544
+    },
+    "1042/ModernBERT/budget": {
+      "campaign": "Y9",
+      "arm": "s1042_raw_budget",
+      "model_train_time_s_mean": 375.3545839398168,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 401.30711439205334,
+      "visits_mean": 26860.8,
+      "n_train_mean": 9596.8,
+      "max_steps_mean": 840.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 2006.5355719602667,
+      "model_train_time_s_sum": 1876.772919699084,
+      "f1_final_foldmean_active": 0.36073026778338646
+    },
+    "1042/ModernBERT/min5": {
+      "campaign": "Y15",
+      "arm": "s1042_raw_min5_budget",
+      "model_train_time_s_mean": 383.3896129996516,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 409.3402206564788,
+      "visits_mean": 26844.8,
+      "n_train_mean": 9640.0,
+      "max_steps_mean": 840.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 2046.701103282394,
+      "model_train_time_s_sum": 1916.948064998258,
+      "f1_final_foldmean_active": 0.35300143295413466
+    },
+    "2042/ModernBERT/spurs": {
+      "campaign": "Y9",
+      "arm": "s2042_spurs",
+      "model_train_time_s_mean": 310.46147276805715,
+      "is_fit_time_s_mean": 98.43886029636488,
+      "cl_signal_extract_mean": 2.4202899516094476,
+      "cl_phase_build_mean": 0.022456059837713777,
+      "total_run_time_s_mean": 425.164311107574,
+      "visits_mean": 23046.0,
+      "n_train_mean": 5827.6,
+      "max_steps_mean": null,
+      "epochs_mean": 6.0,
+      "total_run_time_s_sum": 2125.82155553787,
+      "model_train_time_s_sum": 1552.3073638402857,
+      "f1_final_foldmean_active": 0.32076230520573074
+    },
+    "2042/ModernBERT/budget": {
+      "campaign": "Y9",
+      "arm": "s2042_raw_budget",
+      "model_train_time_s_mean": 380.92917675063944,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 406.780145189818,
+      "visits_mean": 26860.8,
+      "n_train_mean": 9596.8,
+      "max_steps_mean": 840.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 2033.90072594909,
+      "model_train_time_s_sum": 1904.6458837531973,
+      "f1_final_foldmean_active": 0.35553735821600596
+    },
+    "2042/ModernBERT/min5": {
+      "campaign": "Y15",
+      "arm": "s2042_raw_min5_budget",
+      "model_train_time_s_mean": 378.0277202739846,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 403.7033587577287,
+      "visits_mean": 26844.8,
+      "n_train_mean": 9640.0,
+      "max_steps_mean": 840.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 2018.5167937886436,
+      "model_train_time_s_sum": 1890.138601369923,
+      "f1_final_foldmean_active": 0.3597084593810401
+    },
+    "42/RoBERTa/spurs": {
+      "campaign": "Y11",
+      "arm": "rb_spurs",
+      "model_train_time_s_mean": 236.91457620258444,
+      "is_fit_time_s_mean": 67.36979824297596,
+      "cl_signal_extract_mean": 2.3594627015991136,
+      "cl_phase_build_mean": 0.022877379995770702,
+      "total_run_time_s_mean": 316.99327236374376,
+      "visits_mean": 23046.0,
+      "n_train_mean": 5827.6,
+      "max_steps_mean": null,
+      "epochs_mean": 6.0,
+      "total_run_time_s_sum": 1584.9663618187187,
+      "model_train_time_s_sum": 1184.5728810129222,
+      "f1_final_foldmean_active": 0.4165724468901793
+    },
+    "42/RoBERTa/budget": {
+      "campaign": "Y12",
+      "arm": "rb_raw_budget",
+      "model_train_time_s_mean": 301.00504768472166,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 320.4228611011989,
+      "visits_mean": 27916.8,
+      "n_train_mean": 9596.8,
+      "max_steps_mean": 873.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 1602.1143055059947,
+      "model_train_time_s_sum": 1505.0252384236082,
+      "f1_final_foldmean_active": 0.40657956087657576
+    },
+    "42/RoBERTa/min5": {
+      "campaign": "Y15",
+      "arm": "rb_raw_min5_budget",
+      "model_train_time_s_mean": 306.12912649521604,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 325.5442303245421,
+      "visits_mean": 27900.8,
+      "n_train_mean": 9640.0,
+      "max_steps_mean": 873.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 1627.7211516227107,
+      "model_train_time_s_sum": 1530.6456324760802,
+      "f1_final_foldmean_active": 0.4131609595746351
+    },
+    "1042/RoBERTa/spurs": {
+      "campaign": "Y12",
+      "arm": "s1042_rb_spurs",
+      "model_train_time_s_mean": 237.2369466402568,
+      "is_fit_time_s_mean": 69.67597011020408,
+      "cl_signal_extract_mean": 2.2084922233596442,
+      "cl_phase_build_mean": 0.01967921219766136,
+      "total_run_time_s_mean": 319.599217577558,
+      "visits_mean": 23046.0,
+      "n_train_mean": 5827.6,
+      "max_steps_mean": null,
+      "epochs_mean": 6.0,
+      "total_run_time_s_sum": 1597.99608788779,
+      "model_train_time_s_sum": 1186.184733201284,
+      "f1_final_foldmean_active": 0.4004685536030365
+    },
+    "1042/RoBERTa/budget": {
+      "campaign": "Y12",
+      "arm": "s1042_rb_raw_budget",
+      "model_train_time_s_mean": 296.06223518978805,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 315.2714969845489,
+      "visits_mean": 27916.8,
+      "n_train_mean": 9596.8,
+      "max_steps_mean": 873.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 1576.3574849227443,
+      "model_train_time_s_sum": 1480.3111759489402,
+      "f1_final_foldmean_active": 0.402259902271072
+    },
+    "1042/RoBERTa/min5": {
+      "campaign": "Y15",
+      "arm": "s1042_rb_raw_min5_budget",
+      "model_train_time_s_mean": 292.92407062142155,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 311.91346313506364,
+      "visits_mean": 27900.8,
+      "n_train_mean": 9640.0,
+      "max_steps_mean": 873.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 1559.5673156753182,
+      "model_train_time_s_sum": 1464.6203531071078,
+      "f1_final_foldmean_active": 0.4124772148499448
+    },
+    "2042/RoBERTa/spurs": {
+      "campaign": "Y12",
+      "arm": "s2042_rb_spurs",
+      "model_train_time_s_mean": 236.24046275392175,
+      "is_fit_time_s_mean": 69.48729155333713,
+      "cl_signal_extract_mean": 2.341505943890661,
+      "cl_phase_build_mean": 0.02112812325358386,
+      "total_run_time_s_mean": 318.46220355872066,
+      "visits_mean": 23046.0,
+      "n_train_mean": 5827.6,
+      "max_steps_mean": null,
+      "epochs_mean": 6.0,
+      "total_run_time_s_sum": 1592.3110177936032,
+      "model_train_time_s_sum": 1181.2023137696087,
+      "f1_final_foldmean_active": 0.41739479926108947
+    },
+    "2042/RoBERTa/budget": {
+      "campaign": "Y12",
+      "arm": "s2042_rb_raw_budget",
+      "model_train_time_s_mean": 293.1257407350466,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 312.69462160533294,
+      "visits_mean": 27916.8,
+      "n_train_mean": 9596.8,
+      "max_steps_mean": 873.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 1563.4731080266647,
+      "model_train_time_s_sum": 1465.6287036752328,
+      "f1_final_foldmean_active": 0.41587614670463624
+    },
+    "2042/RoBERTa/min5": {
+      "campaign": "Y15",
+      "arm": "s2042_rb_raw_min5_budget",
+      "model_train_time_s_mean": 293.7395260117948,
+      "is_fit_time_s_mean": null,
+      "cl_signal_extract_mean": null,
+      "cl_phase_build_mean": null,
+      "total_run_time_s_mean": 312.81229505478404,
+      "visits_mean": 27900.8,
+      "n_train_mean": 9640.0,
+      "max_steps_mean": 873.0,
+      "epochs_mean": 3.0,
+      "total_run_time_s_sum": 1564.0614752739202,
+      "model_train_time_s_sum": 1468.697630058974,
+      "f1_final_foldmean_active": 0.42206162202719255
+    }
+  }
+}

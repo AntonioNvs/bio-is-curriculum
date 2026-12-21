@@ -44,7 +44,7 @@ set -euo pipefail
 
 WORKSPACE="${WORKSPACE:-/workspace}"
 REPO_DIR="$WORKSPACE/bio-is-curriculum"
-REPO_URL="${REPO_URL:-https://github.com/AntonioNvs/bio-is-curriculum.git}"
+REPO_URL="${REPO_URL:-https://github.com/ORG/bio-is-curriculum.git}"
 REPO_REF="${REPO_REF:-main}"
 HF_CACHE="$WORKSPACE/hf-cache"
 UV_CACHE="$WORKSPACE/uv-cache"

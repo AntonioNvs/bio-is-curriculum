@@ -1,0 +1,9 @@
+name,seconds
+data_load_time_s,2.7647163349902257
+is_fit_time_s,19.19081395000103
+preprocess_time_s,19.19081395000103
+cl_signal_extract,22.424380154989194
+cl_phase_build,0.011486011993838474
+model_train_time_s,1719.3726585019904
+metric_eval_time_s,168.24483565898845
+total_run_time_s,1825.3782902840176

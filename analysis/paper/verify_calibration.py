@@ -4,7 +4,7 @@ Reads only:
   - runpod_results/<dir>/<fold>/timings.csv  (raw)
   - analysis/paper/out/calibration_pairs.csv (the pairs the G script used)
   - analysis/paper/out/time_calibration.csv  (the G script's output)
-  - paper/acl_latex_new_experiments_plan.md  (the spec: model + targets)
+  - paper/reports/acl_latex_new_experiments_plan.md  (the spec: model + targets)
 
 Model (plan L120):  t_cal = t_probe / c_probe[d] + (t_total - t_probe) / c_rest
   c_rest        = geomean over 30 anchor pairs of (legacy_total-legacy_probe)/(y1_total-y1_probe)
@@ -24,7 +24,7 @@ import math
 import os
 from statistics import median
 
-ROOT = "/home/antoniocaetanonevesneto/ufmg/bio-is-curriculum"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "analysis/paper/out")
 PAIRS = os.path.join(OUT, "calibration_pairs.csv")
 TICAL = os.path.join(OUT, "time_calibration.csv")

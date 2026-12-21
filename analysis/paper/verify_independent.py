@@ -4,7 +4,7 @@
 Written WITHOUT reading any generator source under analysis/paper/*.py. Reads
 only:
 
-  * paper/acl_latex_new_experiments_plan.md            (the protocol/spec)
+  * paper/reports/acl_latex_new_experiments_plan.md            (the protocol/spec)
   * runpod_results/**/predictions_test.csv              (raw saved predictions)
   * analysis/paper/out/bootstrap.csv                    (generator output, schema)
   * analysis/paper/out/bootstrap_meta.json              (public schema)

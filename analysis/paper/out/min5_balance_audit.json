@@ -1,0 +1,751 @@
+{
+  "mode": "paired_rare_mid_frequent_decomposition",
+  "dataset": "reuters90",
+  "n_instances": 13327,
+  "n_classes": 90,
+  "n_bootstrap": 10000,
+  "seed": 42,
+  "ci_level": 0.9,
+  "nominal_block": 64,
+  "groups_Y1_IS_rare_mid_frequent": [
+    [
+      1,
+      9,
+      10,
+      14,
+      20,
+      21,
+      34,
+      35,
+      37,
+      38,
+      45,
+      46,
+      50,
+      53,
+      56,
+      65,
+      66,
+      74,
+      80,
+      82,
+      86,
+      88,
+      0,
+      51,
+      61,
+      70,
+      36,
+      54,
+      2,
+      49
+    ],
+    [
+      42,
+      11,
+      28,
+      58,
+      23,
+      78,
+      19,
+      32,
+      57,
+      79,
+      68,
+      25,
+      64,
+      81,
+      5,
+      47,
+      75,
+      69,
+      48,
+      13,
+      22,
+      7,
+      4,
+      29,
+      62,
+      84,
+      59,
+      72,
+      12,
+      27
+    ],
+    [
+      30,
+      77,
+      60,
+      8,
+      15,
+      33,
+      73,
+      3,
+      6,
+      83,
+      89,
+      87,
+      67,
+      85,
+      76,
+      18,
+      43,
+      26,
+      55,
+      44,
+      63,
+      71,
+      40,
+      24,
+      52,
+      31,
+      17,
+      16,
+      39,
+      41
+    ]
+  ],
+  "definitions": {
+    "spurs_minus_budget": "SPURS - Raw-budget (controle original, assimétrico)",
+    "spurs_minus_min5": "SPURS - Raw-min5 (controle balanceado; isola currículo+seleção)",
+    "min5_minus_budget": "Raw-min5 - Raw-budget (componente de balanceamento isolado)",
+    "macro": "média das F1 por classe (90 classes)",
+    "rare": "média das F1 por classe nas 30 classes raras (Y1/IS suporte ascendente)",
+    "mid": "média das 30 classes médias",
+    "frequent": "média das 30 classes frequentes"
+  },
+  "point_per_arm": {
+    "42/ModernBERT/spurs": {
+      "macro": 0.34009609673075997,
+      "rare": 0.11402010230425673,
+      "mid": 0.38301651339379156,
+      "frequent": 0.5232516744942317
+    },
+    "42/ModernBERT/budget": {
+      "macro": 0.3518644156766871,
+      "rare": 0.10637792181889642,
+      "mid": 0.4228292576992984,
+      "frequent": 0.5263860675118666
+    },
+    "42/ModernBERT/min5": {
+      "macro": 0.3516551944410993,
+      "rare": 0.12263154948499776,
+      "mid": 0.407586966333388,
+      "frequent": 0.5247470675049122
+    },
+    "1042/ModernBERT/spurs": {
+      "macro": 0.3407535259219607,
+      "rare": 0.13265078861054092,
+      "mid": 0.38541563188162137,
+      "frequent": 0.5041941572737197
+    },
+    "1042/ModernBERT/budget": {
+      "macro": 0.34723791048500574,
+      "rare": 0.09486493670704196,
+      "mid": 0.4256854262582689,
+      "frequent": 0.5211633684897063
+    },
+    "1042/ModernBERT/min5": {
+      "macro": 0.3477234691642493,
+      "rare": 0.11440424588935402,
+      "mid": 0.4048563375969262,
+      "frequent": 0.5239098240064678
+    },
+    "2042/ModernBERT/spurs": {
+      "macro": 0.32268867101941334,
+      "rare": 0.11135194839522912,
+      "mid": 0.35538496309234635,
+      "frequent": 0.5013291015706647
+    },
+    "2042/ModernBERT/budget": {
+      "macro": 0.34181689969950374,
+      "rare": 0.09236168752742478,
+      "mid": 0.4071228485543814,
+      "frequent": 0.525966163016705
+    },
+    "2042/ModernBERT/min5": {
+      "macro": 0.35950285827239215,
+      "rare": 0.14021196038223901,
+      "mid": 0.40876035111724784,
+      "frequent": 0.5295362633176898
+    },
+    "42/RoBERTa/spurs": {
+      "macro": 0.4184672466557489,
+      "rare": 0.19959450982852517,
+      "mid": 0.49300623816085504,
+      "frequent": 0.5628009919778665
+    },
+    "42/RoBERTa/budget": {
+      "macro": 0.391579996886166,
+      "rare": 0.1227415761626288,
+      "mid": 0.4866999513842446,
+      "frequent": 0.5652984631116247
+    },
+    "42/RoBERTa/min5": {
+      "macro": 0.40309575037151313,
+      "rare": 0.15727252685586018,
+      "mid": 0.4936149899855939,
+      "frequent": 0.5583997342730856
+    },
+    "1042/RoBERTa/spurs": {
+      "macro": 0.40469231775297465,
+      "rare": 0.17696736725606693,
+      "mid": 0.4724592420672887,
+      "frequent": 0.5646503439355683
+    },
+    "1042/RoBERTa/budget": {
+      "macro": 0.38106342388585135,
+      "rare": 0.07570606812542295,
+      "mid": 0.5043594401027544,
+      "frequent": 0.5631247634293768
+    },
+    "1042/RoBERTa/min5": {
+      "macro": 0.4030333385528468,
+      "rare": 0.132740367159722,
+      "mid": 0.5048424772184859,
+      "frequent": 0.5715171712803326
+    },
+    "2042/RoBERTa/spurs": {
+      "macro": 0.42255916259772924,
+      "rare": 0.21204018172586472,
+      "mid": 0.495094985179857,
+      "frequent": 0.560542320887466
+    },
+    "2042/RoBERTa/budget": {
+      "macro": 0.39448229030918003,
+      "rare": 0.11013923180163587,
+      "mid": 0.5117088304152552,
+      "frequent": 0.5615988087106492
+    },
+    "2042/RoBERTa/min5": {
+      "macro": 0.4176589416879989,
+      "rare": 0.1905838155838156,
+      "mid": 0.5013353831962646,
+      "frequent": 0.5610576262839168
+    }
+  },
+  "paired": {
+    "42/ModernBERT": {
+      "point": {
+        "spurs_minus_budget": {
+          "macro": -0.011768318945927114,
+          "rare": 0.007642180485360306,
+          "mid": -0.03981274430550685,
+          "frequent": -0.003134393017634851
+        },
+        "spurs_minus_min5": {
+          "macro": -0.011559097710339306,
+          "rare": -0.008611447180741028,
+          "mid": -0.02457045293959642,
+          "frequent": -0.001495393010680468
+        },
+        "min5_minus_budget": {
+          "macro": -0.0002092212355878087,
+          "rare": 0.016253627666101333,
+          "mid": -0.015242291365910432,
+          "frequent": -0.001639000006954383
+        }
+      },
+      "ci90": {
+        "spurs_minus_budget_macro": [
+          -0.022398615688905697,
+          -0.0020313244841402255
+        ],
+        "spurs_minus_budget_rare": [
+          -0.016158874204068325,
+          0.029416140594979448
+        ],
+        "spurs_minus_budget_mid": [
+          -0.056696338776962264,
+          -0.023478668369901836
+        ],
+        "spurs_minus_budget_frequent": [
+          -0.011927704992129935,
+          0.005277449377177206
+        ],
+        "spurs_minus_min5_macro": [
+          -0.022395798621619854,
+          -0.0010595615504189716
+        ],
+        "spurs_minus_min5_rare": [
+          -0.03404624190298352,
+          0.01622712005657943
+        ],
+        "spurs_minus_min5_mid": [
+          -0.041201805127832704,
+          -0.008141881439314904
+        ],
+        "spurs_minus_min5_frequent": [
+          -0.009989823801256055,
+          0.006851851116185651
+        ],
+        "min5_minus_budget_macro": [
+          -0.010025306410952561,
+          0.009383721060902095
+        ],
+        "min5_minus_budget_rare": [
+          -0.007300740861810381,
+          0.03919056910354071
+        ],
+        "min5_minus_budget_mid": [
+          -0.03061274573495176,
+          0.000182115699480156
+        ],
+        "min5_minus_budget_frequent": [
+          -0.009457207190036227,
+          0.006125562662502429
+        ]
+      },
+      "ci_excludes_zero": {
+        "spurs_minus_budget_macro": true,
+        "spurs_minus_budget_rare": false,
+        "spurs_minus_budget_mid": true,
+        "spurs_minus_budget_frequent": false,
+        "spurs_minus_min5_macro": true,
+        "spurs_minus_min5_rare": false,
+        "spurs_minus_min5_mid": true,
+        "spurs_minus_min5_frequent": false,
+        "min5_minus_budget_macro": false,
+        "min5_minus_budget_rare": false,
+        "min5_minus_budget_mid": false,
+        "min5_minus_budget_frequent": false
+      },
+      "balancing_fraction_rare": 2.1268311704018887
+    },
+    "1042/ModernBERT": {
+      "point": {
+        "spurs_minus_budget": {
+          "macro": -0.006484384563045065,
+          "rare": 0.03778585190349895,
+          "mid": -0.040269794376647516,
+          "frequent": -0.0169692112159866
+        },
+        "spurs_minus_min5": {
+          "macro": -0.006969943242288612,
+          "rare": 0.018246542721186892,
+          "mid": -0.019440705715304818,
+          "frequent": -0.01971566673274805
+        },
+        "min5_minus_budget": {
+          "macro": 0.00048555867924354734,
+          "rare": 0.01953930918231206,
+          "mid": -0.0208290886613427,
+          "frequent": 0.002746455516761448
+        }
+      },
+      "ci90": {
+        "spurs_minus_budget_macro": [
+          -0.020235554843523743,
+          0.004653108065572111
+        ],
+        "spurs_minus_budget_rare": [
+          0.0022402385383286263,
+          0.06527800315575948
+        ],
+        "spurs_minus_budget_mid": [
+          -0.05673484528918504,
+          -0.023928686945583786
+        ],
+        "spurs_minus_budget_frequent": [
+          -0.02602021632939591,
+          -0.00826153213491273
+        ],
+        "spurs_minus_min5_macro": [
+          -0.019708528756101622,
+          0.003753326801808945
+        ],
+        "spurs_minus_min5_rare": [
+          -0.014020621500551956,
+          0.045279062878170434
+        ],
+        "spurs_minus_min5_mid": [
+          -0.03627019083319001,
+          -0.0025333368995486783
+        ],
+        "spurs_minus_min5_frequent": [
+          -0.028829135780178334,
+          -0.010914903036196234
+        ],
+        "min5_minus_budget_macro": [
+          -0.009516617386413231,
+          0.009804688489047777
+        ],
+        "min5_minus_budget_rare": [
+          -0.0049404534285637375,
+          0.04215672440458822
+        ],
+        "min5_minus_budget_mid": [
+          -0.03566346353485282,
+          -0.006081086603154652
+        ],
+        "min5_minus_budget_frequent": [
+          -0.0048313352018789614,
+          0.010442672295917903
+        ]
+      },
+      "ci_excludes_zero": {
+        "spurs_minus_budget_macro": false,
+        "spurs_minus_budget_rare": true,
+        "spurs_minus_budget_mid": true,
+        "spurs_minus_budget_frequent": true,
+        "spurs_minus_min5_macro": false,
+        "spurs_minus_min5_rare": false,
+        "spurs_minus_min5_mid": true,
+        "spurs_minus_min5_frequent": true,
+        "min5_minus_budget_macro": false,
+        "min5_minus_budget_rare": false,
+        "min5_minus_budget_mid": true,
+        "min5_minus_budget_frequent": false
+      },
+      "balancing_fraction_rare": 0.5171064882224536
+    },
+    "2042/ModernBERT": {
+      "point": {
+        "spurs_minus_budget": {
+          "macro": -0.019128228680090398,
+          "rare": 0.018990260867804337,
+          "mid": -0.05173788546203506,
+          "frequent": -0.024637061446040276
+        },
+        "spurs_minus_min5": {
+          "macro": -0.0368141872529788,
+          "rare": -0.028860011987009895,
+          "mid": -0.05337538802490149,
+          "frequent": -0.02820716174702509
+        },
+        "min5_minus_budget": {
+          "macro": 0.017685958572888405,
+          "rare": 0.04785027285481423,
+          "mid": 0.001637502562866433,
+          "frequent": 0.003570100300984813
+        }
+      },
+      "ci90": {
+        "spurs_minus_budget_macro": [
+          -0.03271481592380818,
+          -0.008004450307110056
+        ],
+        "spurs_minus_budget_rare": [
+          -0.015436433452549966,
+          0.04582882823383355
+        ],
+        "spurs_minus_budget_mid": [
+          -0.06987307897884186,
+          -0.03350646551127863
+        ],
+        "spurs_minus_budget_frequent": [
+          -0.03383877523414476,
+          -0.015602054415820297
+        ],
+        "spurs_minus_min5_macro": [
+          -0.048881716687880224,
+          -0.025620158007814045
+        ],
+        "spurs_minus_min5_rare": [
+          -0.0587259710647857,
+          -0.0018456978714969483
+        ],
+        "spurs_minus_min5_mid": [
+          -0.0710678956633642,
+          -0.03572717973235482
+        ],
+        "spurs_minus_min5_frequent": [
+          -0.037121203231416544,
+          -0.019463074125741144
+        ],
+        "min5_minus_budget_macro": [
+          0.005880629426724365,
+          0.02698498424150058
+        ],
+        "min5_minus_budget_rare": [
+          0.01784254064142795,
+          0.06956868260462266
+        ],
+        "min5_minus_budget_mid": [
+          -0.013350929904744072,
+          0.01697521394165219
+        ],
+        "min5_minus_budget_frequent": [
+          -0.004089916813509043,
+          0.011500447935446266
+        ]
+      },
+      "ci_excludes_zero": {
+        "spurs_minus_budget_macro": true,
+        "spurs_minus_budget_rare": false,
+        "spurs_minus_budget_mid": true,
+        "spurs_minus_budget_frequent": true,
+        "spurs_minus_min5_macro": true,
+        "spurs_minus_min5_rare": true,
+        "spurs_minus_min5_mid": true,
+        "spurs_minus_min5_frequent": true,
+        "min5_minus_budget_macro": true,
+        "min5_minus_budget_rare": true,
+        "min5_minus_budget_mid": false,
+        "min5_minus_budget_frequent": false
+      },
+      "balancing_fraction_rare": 2.5197269899508603
+    },
+    "42/RoBERTa": {
+      "point": {
+        "spurs_minus_budget": {
+          "macro": 0.0268872497695829,
+          "rare": 0.07685293366589636,
+          "mid": 0.006306286776610437,
+          "frequent": -0.0024974711337582
+        },
+        "spurs_minus_min5": {
+          "macro": 0.015371496284235786,
+          "rare": 0.042321982972664984,
+          "mid": -0.0006087518247388513,
+          "frequent": 0.0044012577047808366
+        },
+        "min5_minus_budget": {
+          "macro": 0.011515753485347113,
+          "rare": 0.03453095069323138,
+          "mid": 0.006915038601349288,
+          "frequent": -0.006898728838539037
+        }
+      },
+      "ci90": {
+        "spurs_minus_budget_macro": [
+          0.012685735749387037,
+          0.04134637848408217
+        ],
+        "spurs_minus_budget_rare": [
+          0.03977643208110904,
+          0.11526329473199469
+        ],
+        "spurs_minus_budget_mid": [
+          -0.010751024998391505,
+          0.023149692437556355
+        ],
+        "spurs_minus_budget_frequent": [
+          -0.010403628460438602,
+          0.005587330040316832
+        ],
+        "spurs_minus_min5_macro": [
+          0.002516307922783729,
+          0.027072590888624237
+        ],
+        "spurs_minus_min5_rare": [
+          0.009050153345023794,
+          0.07105438673134842
+        ],
+        "spurs_minus_min5_mid": [
+          -0.017143534540060498,
+          0.015632621324304468
+        ],
+        "spurs_minus_min5_frequent": [
+          -0.0035792394864395845,
+          0.012293400829951394
+        ],
+        "min5_minus_budget_macro": [
+          0.0010296614991080252,
+          0.023491592881528515
+        ],
+        "min5_minus_budget_rare": [
+          0.007194476736924147,
+          0.06679141432591534
+        ],
+        "min5_minus_budget_mid": [
+          -0.006659550028584935,
+          0.020607482237191804
+        ],
+        "min5_minus_budget_frequent": [
+          -0.014106818714721293,
+          0.0004341712048220359
+        ]
+      },
+      "ci_excludes_zero": {
+        "spurs_minus_budget_macro": true,
+        "spurs_minus_budget_rare": true,
+        "spurs_minus_budget_mid": false,
+        "spurs_minus_budget_frequent": false,
+        "spurs_minus_min5_macro": true,
+        "spurs_minus_min5_rare": true,
+        "spurs_minus_min5_mid": false,
+        "spurs_minus_min5_frequent": false,
+        "min5_minus_budget_macro": true,
+        "min5_minus_budget_rare": true,
+        "min5_minus_budget_mid": false,
+        "min5_minus_budget_frequent": false
+      },
+      "balancing_fraction_rare": 0.4493120697688416
+    },
+    "1042/RoBERTa": {
+      "point": {
+        "spurs_minus_budget": {
+          "macro": 0.023628893867123302,
+          "rare": 0.10126129913064398,
+          "mid": -0.03190019803546568,
+          "frequent": 0.0015255805061915595
+        },
+        "spurs_minus_min5": {
+          "macro": 0.0016589792001278636,
+          "rare": 0.04422700009634492,
+          "mid": -0.032383235151197176,
+          "frequent": -0.0068668273447642925
+        },
+        "min5_minus_budget": {
+          "macro": 0.021969914666995438,
+          "rare": 0.05703429903429906,
+          "mid": 0.00048303711573149943,
+          "frequent": 0.008392407850955852
+        }
+      },
+      "ci90": {
+        "spurs_minus_budget_macro": [
+          0.00756837120150325,
+          0.035647437071101386
+        ],
+        "spurs_minus_budget_rare": [
+          0.059907921914543326,
+          0.13048742914860686
+        ],
+        "spurs_minus_budget_mid": [
+          -0.050992633339634795,
+          -0.012148337643020616
+        ],
+        "spurs_minus_budget_frequent": [
+          -0.006248362118606599,
+          0.009189030382004368
+        ],
+        "spurs_minus_min5_macro": [
+          -0.012555047787506452,
+          0.014456257206649736
+        ],
+        "spurs_minus_min5_rare": [
+          0.0074222380131232285,
+          0.0770432580812263
+        ],
+        "spurs_minus_min5_mid": [
+          -0.050249343109980464,
+          -0.014608261269585884
+        ],
+        "spurs_minus_min5_frequent": [
+          -0.01459454548358785,
+          0.0010011003212769644
+        ],
+        "min5_minus_budget_macro": [
+          0.008945680151014029,
+          0.03274289218874917
+        ],
+        "min5_minus_budget_rare": [
+          0.0251671391716308,
+          0.0829936840170791
+        ],
+        "min5_minus_budget_mid": [
+          -0.017872531476075922,
+          0.018649668864208227
+        ],
+        "min5_minus_budget_frequent": [
+          0.0008995672393997229,
+          0.015682716340545428
+        ]
+      },
+      "ci_excludes_zero": {
+        "spurs_minus_budget_macro": true,
+        "spurs_minus_budget_rare": true,
+        "spurs_minus_budget_mid": true,
+        "spurs_minus_budget_frequent": false,
+        "spurs_minus_min5_macro": false,
+        "spurs_minus_min5_rare": true,
+        "spurs_minus_min5_mid": true,
+        "spurs_minus_min5_frequent": false,
+        "min5_minus_budget_macro": true,
+        "min5_minus_budget_rare": true,
+        "min5_minus_budget_mid": false,
+        "min5_minus_budget_frequent": true
+      },
+      "balancing_fraction_rare": 0.5632388634547864
+    },
+    "2042/RoBERTa": {
+      "point": {
+        "spurs_minus_budget": {
+          "macro": 0.028076872288549215,
+          "rare": 0.10190094992422885,
+          "mid": -0.01661384523539816,
+          "frequent": -0.0010564878231831276
+        },
+        "spurs_minus_min5": {
+          "macro": 0.004900220909730357,
+          "rare": 0.021456366142049127,
+          "mid": -0.006240398016407578,
+          "frequent": -0.000515305396450727
+        },
+        "min5_minus_budget": {
+          "macro": 0.023176651378818858,
+          "rare": 0.08044458378217972,
+          "mid": -0.010373447218990584,
+          "frequent": -0.0005411824267324006
+        }
+      },
+      "ci90": {
+        "spurs_minus_budget_macro": [
+          0.011403342377226013,
+          0.04099638244242339
+        ],
+        "spurs_minus_budget_rare": [
+          0.05716009413045523,
+          0.13600867420041313
+        ],
+        "spurs_minus_budget_mid": [
+          -0.032350277322549185,
+          -0.0011745748953696387
+        ],
+        "spurs_minus_budget_frequent": [
+          -0.008357403493865446,
+          0.006320298526253845
+        ],
+        "spurs_minus_min5_macro": [
+          -0.008127942919921242,
+          0.01729750105011498
+        ],
+        "spurs_minus_min5_rare": [
+          -0.01198345916917304,
+          0.05478682622283249
+        ],
+        "spurs_minus_min5_mid": [
+          -0.022636609713432603,
+          0.010343950411466364
+        ],
+        "spurs_minus_min5_frequent": [
+          -0.007446930436777999,
+          0.006542959059692921
+        ],
+        "min5_minus_budget_macro": [
+          0.008188850754699686,
+          0.035413350416081686
+        ],
+        "min5_minus_budget_rare": [
+          0.03839091974276866,
+          0.11284336544146044
+        ],
+        "min5_minus_budget_mid": [
+          -0.025136447967862248,
+          0.004735119855406165
+        ],
+        "min5_minus_budget_frequent": [
+          -0.006855731382304332,
+          0.005865652264125489
+        ]
+      },
+      "ci_excludes_zero": {
+        "spurs_minus_budget_macro": true,
+        "spurs_minus_budget_rare": true,
+        "spurs_minus_budget_mid": true,
+        "spurs_minus_budget_frequent": false,
+        "spurs_minus_min5_macro": false,
+        "spurs_minus_min5_rare": false,
+        "spurs_minus_min5_mid": false,
+        "spurs_minus_min5_frequent": false,
+        "min5_minus_budget_macro": true,
+        "min5_minus_budget_rare": true,
+        "min5_minus_budget_mid": false,
+        "min5_minus_budget_frequent": false
+      },
+      "balancing_fraction_rare": 0.7894389977914477
+    }
+  }
+}

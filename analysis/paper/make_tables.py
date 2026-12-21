@@ -307,7 +307,7 @@ def table_22(t: Tables) -> None:
                     ni_cell = ni_label(b["ci_low"], b["ci_high"], b["delta"])
                     cells.update(ni=bool(b["ni_pass"]),
                                  equivalence=bool(b["equivalence_pass"]),
-                                 ni_status=b["equivalence_status"])
+                                 ni_status=ni_cell)
                     last = ""  # the interaction I multirow sits on the Raw row only
                 else:
                     ni_cell = "--"

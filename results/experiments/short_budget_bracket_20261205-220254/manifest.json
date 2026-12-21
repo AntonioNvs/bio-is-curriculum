@@ -1,0 +1,51 @@
+{
+  "schema_version": "1",
+  "event_description": "short_budget_bracket",
+  "timestamp": "20261205-220254",
+  "config_path": "experiments/campaigns/short_budget_bracket.yaml",
+  "started_at": "2026-12-05T22:02:54Z",
+  "finished_at": "2026-12-06T01:26:45Z",
+  "docker": {
+    "image": "bio-is-curriculum:latest",
+    "gpu_id": 0,
+    "cpus": 16,
+    "memory": "32g"
+  },
+  "summary": {
+    "layout": "compare_by_dataset",
+    "metrics": [
+      "macro_f1",
+      "hard_slice_macro_f1",
+      "n_train_instances",
+      "n_removed",
+      "is_reduction",
+      "train_time_s",
+      "total_time"
+    ],
+    "datasets": null
+  },
+  "runs": [
+    {
+      "experiment_id": "yelp_2013-5cv-20261205-220254_raw_ep2",
+      "dataset": "yelp_2013",
+      "n_splits": 5,
+      "modes": [
+        "raw"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/yelp_2013-5cv-20261205-220254_raw_ep2",
+      "status": "ok"
+    },
+    {
+      "experiment_id": "yelp_2013-5cv-20261205-220254_spurs_epp1",
+      "dataset": "yelp_2013",
+      "n_splits": 5,
+      "modes": [
+        "is_cl"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/yelp_2013-5cv-20261205-220254_spurs_epp1",
+      "status": "ok"
+    }
+  ]
+}

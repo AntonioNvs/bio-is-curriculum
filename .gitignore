@@ -5,16 +5,31 @@ build/
 dist/
 wheels/
 *.egg-info
+.pytest_cache/
 
-# Virtual environments
-.venv
+# Virtual environments & local tooling
+.venv/
+.claude/
 
+# Datasets
 datasets/**
 
-analysis/training_metrics_export_*.xlsx
+# Paper authoring & internal reports (root-level paper/ only)
+/paper/
+*.tex
+*.bib
+!analysis/paper/out/tables/*.tex
+docs/relatorio_*.md
+docs/resposta_*.md
+docs/report_consolidado.md
+docs/experimentos_maquina.md
+
+# Archives & spreadsheets
+*.zip
 *.xlsx
-.claude
-# Results: track metrics/summary only; ignore bulky per-fold dumps
+!results/**/summary.xlsx
+
+# Results: track lightweight metrics/configs only; ignore bulky per-fold dumps
 results/**
 !results/
 !results/**/
@@ -25,25 +40,18 @@ results/**
 !results/**/timings.csv
 !results/**/config.json
 !results/**/manifest.json
-
-# Explicitly keep ignoring heavy artifacts (even if new patterns appear)
 results/**/train_history.csv
 results/**/predictions_test.csv
 results/**/self_adaptive_scores.csv
 results/**/instance_selection.json
 results/**/self_adaptive_verbalizers.json
 results/**/train_subsample.json
+
+# Legacy / external result dumps
 runpod_results/
 december-results/
+y7_transfer/
 
-plots/**
+# Logs
 logs/
 *.out
-
-*.bib
-*.tex
-**/acl_latex*
-paper/Relatorio_revisao_BIOIS_CL_ACL.pdf
-paper/report.md
-analysis/
-analysis/paper/

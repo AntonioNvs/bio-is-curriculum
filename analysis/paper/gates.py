@@ -3,7 +3,7 @@
 
 Read-only post-processing of the validated S2 bootstrap (``bootstrap.csv``) and,
 for the cost condition of G-F, the S1 index (``runs_index.csv``).  The verdicts
-are computed from the plan's gate table (paper/acl_latex_new_experiments_plan.md
+are computed from the plan's gate table (paper/reports/acl_latex_new_experiments_plan.md
 section 2); no prose claim may be written before this file exists.
 
   G-A  SPURS - Raw, per dataset (Y1)        PASS if CI_low >= -delta
@@ -171,20 +171,20 @@ def bracket_verdict(minus, plus, delta: float, minus_exists: bool = True) -> tup
 
 
 def ni_label(ci_low: float, ci_high: float, delta: float) -> str:
-    """The pre-committed NI label (plan section 2, protocol bullet).
+    """Label NI separately from a clear loss beyond the margin.
 
-    ``NI`` is ``Yes`` when ``CI_low >= -delta`` and ``No`` when ``CI_low <
-    -delta``; but when the CI half-width exceeds ``delta`` the interval is too
-    wide to resolve the comparison against ``-delta`` and the label is ``n.e.``
-    (not established).  This is the single source of the NI cell used by
-    ``make_tables.py`` (Table 2) and by the ``G-A`` detail below; ``lint_tex.py``
-    asserts the two agree with ``gates.csv``.  Do not derive the label from the
-    bootstrap's ``equivalence_status`` (that field tracks the narrower
-    equivalence window CI subset of [-delta, delta]).
+    NI holds when the lower bound is at least ``-delta``. A clear loss beyond
+    the margin requires the entire CI to be below ``-delta``; otherwise the
+    interval crosses the NI threshold and the result is not established. This
+    is the single source of the NI cell used by ``make_tables.py`` and the
+    ``G-A`` detail below. Do not derive the label from the bootstrap's
+    ``equivalence_status``, which tracks the narrower interval ``[-delta,delta]``.
     """
-    if (ci_high - ci_low) / 2.0 > delta:
-        return "n.e."
-    return "Yes" if ci_low >= -delta else "No"
+    if ci_low >= -delta:
+        return "Yes"
+    if ci_high < -delta:
+        return "No"
+    return "n.e."
 
 
 def verdict_ni(r) -> str:

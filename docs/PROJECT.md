@@ -2,52 +2,38 @@
 
 ## Goal
 
-**SPURS** (*Shared-Probe Unified Reduction and Scheduling*) fine-tunes **ModernBERT-base** on text classification benchmarks using **Bi-Objective Instance Selection (BIOIS)** and **Curriculum Learning (CL)** to improve the **efficiency–quality Pareto frontier**. A single lightweight TF-IDF weak-classifier probe supplies the statistics for both stages.
+**SPURS** (*Shared-Probe Unified Reduction and Scheduling*) fine-tunes Transformer classifiers (ModernBERT-base and RoBERTa-base) on text classification benchmarks using **Bi-Objective Instance Selection (BIOIS)** and **Curriculum Learning (CL)** to improve the **efficiency–quality Pareto frontier**. A single lightweight TF-IDF weak-classifier probe supplies the statistics for both stages.
 
-## Core hypothesis
+## Core Mechanism
 
-Weak-classifier signals (redundancy + noise + entropy from BIOIS) can:
+Weak-classifier signals (redundancy, noise, margin, and bounded entropy from BIOIS) are reused to:
 
-1. **Prune** redundant/noisy training instances (~30–40% reduction on large datasets) via stochastic IS (`beta`, `theta`).
-2. **Pace** difficulty during PLM fine-tuning (easy → hard phases). In `biois_discrete`, a composite weak-classifier schedule (margin + bounded entropy + optional length prior) orders phases; confident misclassifications are deferred via `max(schedule, noise)` and softly downweighted in the hard phase — separate from stochastic IS removal.
+1. **Prune** redundant and noisy training instances via stochastic bi-objective IS (`beta`, `theta`), with optional leak-free internal CV and rare-class floor (`min5`).
+2. **Pace** difficulty during PLM fine-tuning across three discrete phases (`clean` -> `diverse` -> `hard`) with progressive sequence lengths (`96 -> 160 -> 256` tokens). Confident weak-classifier errors are deferred to the hard phase and softly downweighted.
 
-Together, these yield competitive macro-F1 with less data and less training time vs. standard fine-tuning.
+## Experiment Matrix (2x2 Factorial)
 
-## Experiment matrix (2² factorial)
-
-| Mode | Instance selection | Curriculum | Role |
-|------|-------------------|------------|------|
-| `raw` | No | No | Reference |
-| `is` | Yes | No | IS ablation |
-| `cl` | Signals only | Yes | CL ablation |
+| Mode | Instance Selection | Curriculum | Role |
+|------|--------------------|------------|------|
+| `raw` | No | No | Full-data reference (including time-matched budget controls) |
+| `is` | Yes | No | Instance-selection ablation |
+| `cl` | Signals only | Yes | Curriculum-only ablation |
 | `is_cl` | Yes | Yes | **Main method (SPURS)** |
 
-Literature baselines (`b1`, `b2`, …) use alternative difficulty signals/schedules under the same training budget.
+Literature baselines (`b1` Bengio 2009, `b2` SPDCL, `self_adaptive_pmd`) and alternative difficulty signals (`loss_discrete`, `lrc_discrete`, `td_discrete`, `spcl_soft`, `spcl_loss`) are evaluated under the same harness.
 
-## Relation to prior work
+## Datasets
 
-- **SIGIR'23 BIOIS paper (Cunha et al.)**: instance selection for Transformer efficiency.
-- **This repo (SPURS)**: reuses BIOIS signals to **schedule curriculum phases** during ModernBERT fine-tuning — a distinct contribution from IS alone.
+| Dataset | Role | CV |
+|---------|------|----|
+| `webkb`, `reuters90` | Imbalanced / extreme-imbalance benchmarks | 5/10-fold |
+| `books`, `dblp` | Medium-scale text classification | 5-fold |
+| `agnews`, `yelp_2013`, `medline` | Large-scale efficiency benchmarks | 5-fold |
 
-## Execution
+Download: `uv run python download_datasets.py webkb reuters90 books dblp agnews yelp_2013`
 
-Experiments are YAML-first: see [`experiments/campaigns/`](../experiments/campaigns/) and [CONFIGURATION.md](CONFIGURATION.md).
+## Key Metrics
 
-```sh
-docker build -t bio-is-curriculum:latest .
-uv run bio-experiment experiments/campaigns/full_cv.yaml
-```
-
-## Primary datasets
-
-| Dataset | Size | Claim role |
-|---------|------|------------|
-| `webkb`, `reuters90` | Small | Fast ablation / debugging |
-| `yelp_2013`, `agnews`, `medline` | Large | Efficiency claim (5-fold CV) |
-
-Download: `uv run python download_datasets.py webkb yelp_2013 agnews`
-
-## Key metrics
-
-- **macro-F1** (primary)
-- **train_time_s**, **data_efficiency**, **efficiency_score** (from `summary.csv`)
+- **Macro-F1** (primary quality metric) and **Hard-slice Macro-F1**
+- **Total run time (`total_run_time_s`)** and **model train time (`model_train_time_s`)**
+- **Data retention / reduction ratio**

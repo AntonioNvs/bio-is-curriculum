@@ -1,0 +1,131 @@
+{
+  "schema_version": "1",
+  "event_description": "beta_theta_sweep",
+  "timestamp": "20261119-175626",
+  "config_path": "experiments/campaigns/beta_theta_sweep.yaml",
+  "started_at": "2026-11-19T17:56:26Z",
+  "finished_at": "2026-11-19T19:34:39Z",
+  "docker": {
+    "image": "bio-is-curriculum:latest",
+    "gpu_id": 6,
+    "cpus": 16,
+    "memory": "32g"
+  },
+  "summary": {
+    "layout": "compare_by_dataset",
+    "metrics": [
+      "macro_f1",
+      "micro_f1",
+      "f1_weighted",
+      "accuracy",
+      "hard_slice_macro_f1",
+      "n_train_instances",
+      "n_removed",
+      "is_reduction",
+      "train_time_s",
+      "total_time"
+    ],
+    "datasets": null
+  },
+  "runs": [
+    {
+      "experiment_id": "reuters90-5cv-20261119-175626_sweep_b0.1_t0.0",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "is"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261119-175626_sweep_b0.1_t0.0",
+      "status": "ok"
+    },
+    {
+      "experiment_id": "reuters90-5cv-20261119-175626_sweep_b0.1_t0.2",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "is"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261119-175626_sweep_b0.1_t0.2",
+      "status": "ok"
+    },
+    {
+      "experiment_id": "reuters90-5cv-20261119-175626_sweep_b0.1_t0.4",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "is"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261119-175626_sweep_b0.1_t0.4",
+      "status": "ok"
+    },
+    {
+      "experiment_id": "reuters90-5cv-20261119-175626_sweep_b0.3_t0.0",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "is"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261119-175626_sweep_b0.3_t0.0",
+      "status": "ok"
+    },
+    {
+      "experiment_id": "reuters90-5cv-20261119-175626_sweep_b0.3_t0.2",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "is"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261119-175626_sweep_b0.3_t0.2",
+      "status": "ok"
+    },
+    {
+      "experiment_id": "reuters90-5cv-20261119-175626_sweep_b0.3_t0.4",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "is"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261119-175626_sweep_b0.3_t0.4",
+      "status": "ok"
+    },
+    {
+      "experiment_id": "reuters90-5cv-20261119-175626_sweep_b0.5_t0.0",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "is"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261119-175626_sweep_b0.5_t0.0",
+      "status": "ok"
+    },
+    {
+      "experiment_id": "reuters90-5cv-20261119-175626_sweep_b0.5_t0.2",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "is"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261119-175626_sweep_b0.5_t0.2",
+      "status": "ok"
+    },
+    {
+      "experiment_id": "reuters90-5cv-20261119-175626_sweep_b0.5_t0.4",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "is"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261119-175626_sweep_b0.5_t0.4",
+      "status": "ok"
+    }
+  ]
+}

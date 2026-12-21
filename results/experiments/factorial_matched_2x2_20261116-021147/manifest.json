@@ -1,0 +1,46 @@
+{
+  "schema_version": "1",
+  "event_description": "factorial_matched_2x2",
+  "timestamp": "20261116-021147",
+  "config_path": "experiments/campaigns/factorial_matched_2x2.yaml",
+  "started_at": "2026-11-16T02:11:47Z",
+  "finished_at": "2026-11-16T16:42:50Z",
+  "docker": {
+    "image": "bio-is-curriculum:latest",
+    "gpu_id": 5,
+    "cpus": 16,
+    "memory": "32g"
+  },
+  "summary": {
+    "layout": "compare_by_dataset",
+    "metrics": [
+      "macro_f1",
+      "micro_f1",
+      "f1_weighted",
+      "accuracy",
+      "hard_slice_macro_f1",
+      "n_train_instances",
+      "n_removed",
+      "is_reduction",
+      "train_time_s",
+      "total_time"
+    ],
+    "datasets": null
+  },
+  "runs": [
+    {
+      "experiment_id": "yelp_2013-5cv-20261116-021147_factorial_matched",
+      "dataset": "yelp_2013",
+      "n_splits": 5,
+      "modes": [
+        "raw",
+        "is",
+        "cl",
+        "is_cl"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/yelp_2013-5cv-20261116-021147_factorial_matched",
+      "status": "ok"
+    }
+  ]
+}

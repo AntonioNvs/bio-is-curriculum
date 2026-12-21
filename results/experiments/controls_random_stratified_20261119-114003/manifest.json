@@ -1,0 +1,38 @@
+{
+  "schema_version": "1",
+  "event_description": "controls_random_stratified",
+  "timestamp": "20261119-114003",
+  "config_path": "experiments/campaigns/controls_random_stratified.yaml",
+  "started_at": "2026-11-19T11:40:03Z",
+  "finished_at": "2026-11-19T11:49:13Z",
+  "docker": {
+    "image": "bio-is-curriculum:latest",
+    "gpu_id": 0,
+    "cpus": 16,
+    "memory": "32g"
+  },
+  "summary": {
+    "layout": "compare_by_dataset",
+    "metrics": [
+      "macro_f1",
+      "hard_slice_macro_f1",
+      "n_train_instances",
+      "train_time_s",
+      "total_time"
+    ],
+    "datasets": null
+  },
+  "runs": [
+    {
+      "experiment_id": "reuters90-5cv-20261119-114003_raw_rand0.637",
+      "dataset": "reuters90",
+      "n_splits": 5,
+      "modes": [
+        "raw"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/reuters90-5cv-20261119-114003_raw_rand0.637",
+      "status": "ok"
+    }
+  ]
+}

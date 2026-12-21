@@ -399,6 +399,54 @@
     },
     {
       "below_noise": false,
+      "ci_high": -0.005138428823146952,
+      "ci_low": -0.01012342951951048,
+      "comparison": "SPURS-Raw@budget/books",
+      "dataset": "books",
+      "delta_hat": -0.007638934615785353,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 33594,
+      "noise_floor": 2.2291182651512642e-05
+    },
+    {
+      "below_noise": false,
+      "ci_high": -0.0013980177452590898,
+      "ci_low": -0.00594570886397538,
+      "comparison": "SPURS-RoBERTa-42-Raw@2/books",
+      "dataset": "books",
+      "delta_hat": -0.0036673435641065844,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 33594,
+      "noise_floor": 2.2291182651512642e-05
+    },
+    {
+      "below_noise": false,
+      "ci_high": -0.004772040893092468,
+      "ci_low": -0.009476527502440263,
+      "comparison": "SPURS-RoBERTa-42-Raw@budget/books",
+      "dataset": "books",
+      "delta_hat": -0.007121172001777976,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 33594,
+      "noise_floor": 2.2291182651512642e-05
+    },
+    {
+      "below_noise": false,
+      "ci_high": -0.00562294206745413,
+      "ci_low": -0.010267549800552288,
+      "comparison": "SPURS-RoBERTa-42-Raw@min5/books",
+      "dataset": "books",
+      "delta_hat": -0.007948745595932394,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 33594,
+      "noise_floor": 2.2291182651512642e-05
+    },
+    {
+      "below_noise": false,
       "ci_high": -0.002279492942131739,
       "ci_low": -0.008194007310566676,
       "comparison": "SPURS-Raw/dblp",
@@ -723,6 +771,210 @@
     },
     {
       "below_noise": false,
+      "ci_high": -0.0020313244841401725,
+      "ci_low": -0.022398615688905592,
+      "comparison": "SPURS-Raw@budget/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": -0.011768318945927114,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.04088751742510527,
+      "ci_low": 0.015331716707734493,
+      "comparison": "SPURS-s1042-Raw@2/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": 0.02872991324568791,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.0046531080655720135,
+      "ci_low": -0.02023555484352385,
+      "comparison": "SPURS-s1042-Raw@budget/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": -0.006484384563045065,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.07075841208826446,
+      "ci_low": 0.04207328872765657,
+      "comparison": "SPURS-s2042-Raw@2/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": 0.05766392642824725,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": -0.00800445030711017,
+      "ci_low": -0.03271481592380823,
+      "comparison": "SPURS-s2042-Raw@budget/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": -0.019128228680090398,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.08167182912083445,
+      "ci_low": 0.05118497728602464,
+      "comparison": "SPURS-RoBERTa-42-Raw@2/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": 0.06780238550710488,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.041346378484082326,
+      "ci_low": 0.01268573574938708,
+      "comparison": "SPURS-RoBERTa-42-Raw@budget/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": 0.0268872497695829,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.06848340055181977,
+      "ci_low": 0.03914556072255173,
+      "comparison": "SPURS-RoBERTa-1042-Raw@2/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": 0.056684951021396035,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.03564743707110123,
+      "ci_low": 0.007568371201503203,
+      "comparison": "SPURS-RoBERTa-1042-Raw@budget/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": 0.023628893867123302,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.10005186108161676,
+      "ci_low": 0.06880570478709866,
+      "comparison": "SPURS-RoBERTa-2042-Raw@2/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": 0.08702160699355732,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.0409963824424236,
+      "ci_low": 0.011403342377225794,
+      "comparison": "SPURS-RoBERTa-2042-Raw@budget/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": 0.028076872288549215,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": -0.0010595615504190297,
+      "ci_low": -0.02239579862161981,
+      "comparison": "SPURS-ModernBERT-42-Raw@min5/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": -0.011559097710339306,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.027072590888624244,
+      "ci_low": 0.0025163079227838348,
+      "comparison": "SPURS-RoBERTa-42-Raw@min5/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": 0.015371496284235786,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.0037533268018088953,
+      "ci_low": -0.019708528756101525,
+      "comparison": "SPURS-ModernBERT-1042-Raw@min5/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": -0.006969943242288612,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.014456257206649647,
+      "ci_low": -0.01255504778750645,
+      "comparison": "SPURS-RoBERTa-1042-Raw@min5/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": 0.0016589792001278636,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": -0.025620158007813993,
+      "ci_low": -0.04888171668788028,
+      "comparison": "SPURS-ModernBERT-2042-Raw@min5/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": -0.03681418725297886,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
+      "ci_high": 0.017297501050115033,
+      "ci_low": -0.008127942919921187,
+      "comparison": "SPURS-RoBERTa-2042-Raw@min5/reuters90",
+      "dataset": "reuters90",
+      "delta_hat": 0.004900220909730302,
+      "gate": "",
+      "n_folds": 5,
+      "n_instances": 13327,
+      "noise_floor": 0.0013758848726727613
+    },
+    {
+      "below_noise": false,
       "ci_high": 0.008627179435236875,
       "ci_low": 0.005678213570690027,
       "comparison": "SPURS-Raw/yelp_2013",
@@ -948,6 +1200,26 @@
           "raw"
         ],
         [
+          "Y13",
+          "books",
+          "rb_raw_ep2"
+        ],
+        [
+          "Y13",
+          "books",
+          "rb_spurs"
+        ],
+        [
+          "Y14",
+          "books",
+          "rb_raw_budget"
+        ],
+        [
+          "Y16",
+          "books",
+          "rb_raw_min5_budget"
+        ],
+        [
           "Y2",
           "books",
           "raw_ep2"
@@ -981,6 +1253,11 @@
           "Y4",
           "books",
           "raw_rand0.6596"
+        ],
+        [
+          "Y8",
+          "books",
+          "raw_budget"
         ]
       ],
       "dataset": "books",
@@ -1132,6 +1409,81 @@
           "raw"
         ],
         [
+          "Y11",
+          "reuters90",
+          "rb_raw_ep2"
+        ],
+        [
+          "Y11",
+          "reuters90",
+          "rb_spurs"
+        ],
+        [
+          "Y12",
+          "reuters90",
+          "rb_raw_budget"
+        ],
+        [
+          "Y12",
+          "reuters90",
+          "s1042_rb_raw_budget"
+        ],
+        [
+          "Y12",
+          "reuters90",
+          "s1042_rb_raw_ep2"
+        ],
+        [
+          "Y12",
+          "reuters90",
+          "s1042_rb_spurs"
+        ],
+        [
+          "Y12",
+          "reuters90",
+          "s2042_rb_raw_budget"
+        ],
+        [
+          "Y12",
+          "reuters90",
+          "s2042_rb_raw_ep2"
+        ],
+        [
+          "Y12",
+          "reuters90",
+          "s2042_rb_spurs"
+        ],
+        [
+          "Y15",
+          "reuters90",
+          "raw_min5_budget"
+        ],
+        [
+          "Y15",
+          "reuters90",
+          "rb_raw_min5_budget"
+        ],
+        [
+          "Y15",
+          "reuters90",
+          "s1042_raw_min5_budget"
+        ],
+        [
+          "Y15",
+          "reuters90",
+          "s1042_rb_raw_min5_budget"
+        ],
+        [
+          "Y15",
+          "reuters90",
+          "s2042_raw_min5_budget"
+        ],
+        [
+          "Y15",
+          "reuters90",
+          "s2042_rb_raw_min5_budget"
+        ],
+        [
           "Y2",
           "reuters90",
           "raw_ep2"
@@ -1165,6 +1517,41 @@
           "Y4",
           "reuters90",
           "raw_rand0.637"
+        ],
+        [
+          "Y8",
+          "reuters90",
+          "raw_budget"
+        ],
+        [
+          "Y9",
+          "reuters90",
+          "s1042_raw_budget"
+        ],
+        [
+          "Y9",
+          "reuters90",
+          "s1042_raw_ep2"
+        ],
+        [
+          "Y9",
+          "reuters90",
+          "s1042_spurs"
+        ],
+        [
+          "Y9",
+          "reuters90",
+          "s2042_raw_budget"
+        ],
+        [
+          "Y9",
+          "reuters90",
+          "s2042_raw_ep2"
+        ],
+        [
+          "Y9",
+          "reuters90",
+          "s2042_spurs"
         ]
       ],
       "dataset": "reuters90",
@@ -1222,7 +1609,7 @@
   "delta": 0.01,
   "hard_f1_note": "hard_f1_a_foldmean / hard_f1_b_foldmean are descriptive fold means of the per-model top-20%-entropy macro-F1 (V12); they are never paired and carry no delta.",
   "n_bootstrap": 10000,
-  "n_comparisons": 64,
+  "n_comparisons": 85,
   "noise_floor_definition": "pooled |MacroF1(replicate) - MacroF1(reference)| for a same-selection, same-config rerun (V7), computed on the fold set of the comparison unit",
   "p_value_definitions": {
     "p_lower": "mean(Delta*_b <= -delta) [evidence A < B beyond margin]",

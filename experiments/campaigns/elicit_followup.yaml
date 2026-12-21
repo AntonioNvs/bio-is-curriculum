@@ -1,7 +1,7 @@
-# Elicit follow-up (advisor, 11/12/2026) — Reuters-90 seed robustness + Books budget.
+# Follow-up experiment — Reuters-90 seed robustness + Books budget.
 #
 # WHY THIS EXISTS
-# paper/reports/SPURS_Elicit_justificativa_Antonio.pdf asks for two GPU items:
+# Addresses two GPU follow-up items:
 #   04  Reuters-90: does the inversion depend on the TRAINING seed? The paired
 #       bootstrap only covers test-instance noise for models already trained.
 #       Repeat SPURS, Raw@2 and Raw-840 with two new training seeds on the same

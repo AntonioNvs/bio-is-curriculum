@@ -1,0 +1,48 @@
+{
+  "schema_version": "1",
+  "event_description": "raw_curve_diagnostic",
+  "timestamp": "20261117-164025",
+  "config_path": "experiments/campaigns/raw_curve_diagnostic.yaml",
+  "started_at": "2026-11-17T16:40:25Z",
+  "finished_at": "2026-11-17T17:18:02Z",
+  "docker": {
+    "image": "bio-is-curriculum:latest",
+    "gpu_id": 0,
+    "cpus": 16,
+    "memory": "32g"
+  },
+  "summary": {
+    "layout": "compare_by_dataset",
+    "metrics": [
+      "macro_f1",
+      "hard_slice_macro_f1",
+      "train_time_s",
+      "total_time"
+    ],
+    "datasets": null
+  },
+  "runs": [
+    {
+      "experiment_id": "books-5cv-20261117-164025_raw_ep2",
+      "dataset": "books",
+      "n_splits": 5,
+      "modes": [
+        "raw"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/books-5cv-20261117-164025_raw_ep2",
+      "status": "ok"
+    },
+    {
+      "experiment_id": "books-5cv-20261117-164025_raw_ep4",
+      "dataset": "books",
+      "n_splits": 5,
+      "modes": [
+        "raw"
+      ],
+      "curriculum_method": "biois_discrete",
+      "path": "results/books-5cv-20261117-164025_raw_ep4",
+      "status": "ok"
+    }
+  ]
+}

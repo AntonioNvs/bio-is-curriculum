@@ -9,9 +9,9 @@ first, so the no-torch / no-transformers guard here covers the whole S5 family:
       process);
     * :func:`assert_no_ml` re-checks the same invariant before every save.
 
-The palette is Okabe-Ito with two extra Tol entries, so the seven end points of
+The palette is Okabe-Ito with two extra Tol entries, so the eight end points of
 :mod:`fig_pareto_cost_f1` stay distinct for deuteranopes/protanopes and for
-greyscale print.  Colour is never the only encoding: each series also carries a
+greyscale print. Colour is never the only encoding: each series also carries a
 marker shape (see :data:`SHAPE`).
 
 Nothing here reads data or writes figures by itself.
@@ -44,7 +44,7 @@ IMAGES_DIR = REPO_ROOT / "plot" / "images"
 # Palette (Okabe-Ito + Tol) and marker shapes
 # --------------------------------------------------------------------------- #
 
-# Okabe-Ito core, extended with two Tol greys/browns for the 7-endpoint figure.
+# Okabe-Ito core, extended with two Tol greys/browns for the 8-endpoint figure.
 OKABE_ITO = {
     "orange": "#E69F00",
     "sky_blue": "#56B4E9",
@@ -60,6 +60,7 @@ TOL_EXTRA = {"brown": "#8C510A", "grey": "#999999"}
 # Fixed series colours for the Pareto figure.
 SERIES_COLOR = {
     "Raw@2": "#FBE6B5",   # same hue family as Raw@6, light -> dark
+    "Raw@3": "#F7D482",
     "Raw@4": "#F2C14E",
     "Raw@6": "#B8860B",
     "IS": "#0072B2",      # blue
@@ -71,6 +72,7 @@ SERIES_COLOR = {
 # Marker shapes: colour + shape so the figure survives greyscale.
 SHAPE = {
     "Raw@2": "o",
+    "Raw@3": "o",
     "Raw@4": "o",
     "Raw@6": "o",
     "IS": "s",
@@ -78,7 +80,7 @@ SHAPE = {
     "SPURS": "*",
     "Random@ret": "D",
 }
-MARKERSIZE = {"SPURS": 14.0, "Raw@2": 7.0, "Raw@4": 7.5, "Raw@6": 8.0}
+MARKERSIZE = {"SPURS": 14.0, "Raw@2": 7.0, "Raw@3": 7.2, "Raw@4": 7.5, "Raw@6": 8.0}
 DEFAULT_MARKERSIZE = 7.5
 
 # Dataset colours for the calibration figure.
