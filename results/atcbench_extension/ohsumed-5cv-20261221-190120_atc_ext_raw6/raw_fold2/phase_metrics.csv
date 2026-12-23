@@ -1,0 +1,2 @@
+phase,n_samples,n_test_samples,n_train_instances,n_train_samples,n_classes_present,n_classes_total,n_classes_missing,n_rare_classes_pinned,n_iter,train_time_s,pred_time_s,micro_f1,macro_f1,f1_weighted,accuracy,hard_slice_quantile,hard_slice_macro_f1,avg_seq_len,compute_proxy,best_val_macro_f1,best_val_epoch,steps_to_best_val,phase_max_length
+full,3660,3660,13177,nan,nan,nan,nan,nan,2472,1292.577455074992,19.854724228847772,0.8,0.7535251490580003,0.7979529466008015,0.8,0.8,0.4587721637225815,214.69090081202094,16973892.0,0.7583343722415712,4.0,1648.0,256.0

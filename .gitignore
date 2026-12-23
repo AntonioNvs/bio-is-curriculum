@@ -52,6 +52,9 @@ runpod_results/
 december-results/
 y7_transfer/
 
+# Local-only materials
+professor_materials_20261222/
+
 # Logs
 logs/
 *.out

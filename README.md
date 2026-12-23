@@ -15,8 +15,17 @@ uv sync
 Datasets are fetched from Zenodo and stored under `datasets/<name>/`:
 
 ```sh
-uv run python download_datasets.py webkb reuters90 books dblp agnews yelp_2013
+uv run python download_datasets.py webkb reuters90 books dblp agnews medline yelp_2013
 ```
+
+The external atcBench corpora use a separate preparation step, which downloads the public release and derives the five outer folds by pairing adjacent official ten-fold test splits. It needs pandas 2 and pyarrow, so run it in an isolated environment:
+
+```sh
+uv run --isolated --no-project --with 'pandas<3' --with pyarrow \
+  python scripts/prepare_atcbench.py --datasets ohsumed twitter wos11967 trec
+```
+
+Do not use the Zenodo `twitter` and `ohsumed` records for this extension: the reported folds come from `prepare_atcbench.py`.
 
 ## Running SPURS
 
@@ -39,8 +48,12 @@ uv run bio-run webkb --data_dir datasets --fold 0 --mode is_cl \
 # 2x2 factorial (raw, is, cl, is_cl)
 uv run bio-experiment experiments/campaigns/factorial_matched_2x2.yaml
 
-# Leak-free SPURS on Reuters-90
+# Reuters-90: SPURS with the grouped probe, then the Raw-min2 / Raw-min5 controls
 uv run bio-experiment experiments/campaigns/leakfree_spurs_reuters90.yaml
+uv run bio-experiment experiments/campaigns/raw_bracket_reuters90.yaml
+
+# External atcBench corpora (one corpus shown)
+uv run bio-experiment experiments/campaigns/atcbench_extension_5cv.yaml --dataset ohsumed
 ```
 
 For environments without Docker (e.g., single-GPU cloud pods), pass `--no-docker` or run via `scripts/run_campaign.py`:
@@ -78,6 +91,16 @@ Literature baselines (`b1` Bengio 2009, `b2` SPDCL, `self_adaptive_pmd`) and alt
 ```sh
 uv run bio-summary results/<experiment_id>/
 ```
+
+## Checking the Paper's Numbers
+
+The point estimates and mean times of Tables 4, 5, and 6 can be recomputed without a GPU from tracked per-class counts:
+
+```sh
+uv run python analysis/paper/verify_paper_tables.py
+```
+
+[Experimental Matrix](docs/EXPERIMENTS.md) maps each paper table to its campaign and results. Row-level predictions are not included, so the bootstrap intervals cannot be recomputed from this repository alone.
 
 ## Documentation
 

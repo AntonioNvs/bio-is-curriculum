@@ -1,0 +1,5 @@
+name,seconds
+data_load_time_s,1.0282080480828881
+preprocess_time_s,0.0
+model_train_time_s,391.7222354672849
+total_run_time_s,417.7100732559338

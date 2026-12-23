@@ -11,10 +11,11 @@
 # The min-5 pass runs after the shared min-2 split and affects training rows only.
 # Y17 is reused as the SPURS reference; no SPURS jobs are repeated here.
 #
-# Both Raw arms use 926 max_steps. This cap matches the summed Y17 phase
-# compute_proxy to within about 0.5%, using the observed Raw per-step proxy; report
-# realized train_time_s separately. Do not infer the target from summary.csv,
-# whose compute_proxy is a max-over-phases value rather than the phase sum.
+# Both Raw arms use a 926 max_steps cap. CORRECTION: the cap was calibrated by
+# summing the Y17 phase compute_proxy snapshots, but those are cumulative, so the
+# last snapshot (not the sum) is the run total. The cap never bound: the 3-epoch
+# limit stops the runs at 897-909 updates. The arms are therefore not
+# proxy-matched to SPURS; compare realized total_run_time_s instead.
 #
 # Scope: 2 Raw variants x 2 encoders x 3 training seeds x 5 folds = 60 fits.
 # The campaign runner shards by fold: 12 fits per shard, 5 shards total.
