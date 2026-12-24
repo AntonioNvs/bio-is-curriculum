@@ -63,6 +63,13 @@ Read `resumo.csv`'s `rare` row, column `min5_minus_min2_pp`, before anything els
 Each experiment runs on its own pod, and the pod stops itself when there is nothing left to run:
 
 ```sh
+# On a fresh pod the repo has to be there first, at the revision you want:
+# the bootstrap checks out main, which does not carry these campaigns until
+# the branch is merged.
+export REPO_REF=feat/extension-24dez-experiments
+mkdir -p /workspace/logs && git clone --branch "$REPO_REF" \
+    https://github.com/AntonioNvs/bio-is-curriculum.git /workspace/bio-is-curriculum
+
 cd /workspace/bio-is-curriculum
 nohup bash scripts/run_pod_experiment.sh rare > /workspace/logs/rare.nohup.log 2>&1 &
 ```

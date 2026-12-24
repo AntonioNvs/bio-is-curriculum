@@ -21,7 +21,17 @@
 # Everything it prints goes to /workspace/logs/<experiment>.log, and each
 # campaign's own output to /workspace/logs/<experiment>-<campaign>.log.
 #
-# LAUNCH IT DETACHED, so an ssh drop does not kill the run:
+# ON A FRESH POD, two steps — this script lives in the repo, so the repo has to
+# be there before it can run. REPO_REF must name the revision you want; the
+# bootstrap defaults to main, and a clone at main would not contain the 24/12
+# campaigns until the branch is merged:
+#
+#   export REPO_REF=feat/extension-24dez-experiments
+#   mkdir -p /workspace/logs && git clone --branch "$REPO_REF" \
+#       https://github.com/AntonioNvs/bio-is-curriculum.git /workspace/bio-is-curriculum
+#
+# LAUNCH IT DETACHED, so an ssh drop does not kill the run. REPO_REF has to be
+# exported (or given as a prefix here) so the bootstrap's checkout sees it:
 #   cd /workspace/bio-is-curriculum
 #   nohup bash scripts/run_pod_experiment.sh rare > /workspace/logs/rare.nohup.log 2>&1 &
 #
