@@ -1,0 +1,93 @@
+# Side-by-side measurement for the external same-budget control (Y20a, 24/12).
+#
+# WHY THIS EXISTS
+# The advisor's second experiment trains full data at SPURS's own time budget on
+# the three original external corpora. The budget per fold is known from the
+# 22/12 run (experiments/protocols/intervalos/tempos_por_fold.csv, column
+# target_s: 541.0 s on OHSUMED, 96.0 s on Twitter, 360.8 s on WOS11967 — SPURS's
+# total minus its two intermediate evaluations only), and linear interpolation
+# between Raw@2 and Raw@6 puts it at 2.31, 2.67 and 2.36 passes. Those seconds
+# belong to that machine. The protocol is explicit: if the machine changes,
+# measure SPURS side by side. This stage does that, and it measures the local
+# throughput the step cap is derived from.
+#
+# WHAT IT RUNS
+# Fold 0 only, seed 42, ModernBERT-base, three corpora, two arms:
+#   is_cl @ 6 epochs  — SPURS, the same arm as atc_ext_spurs
+#   raw   @ 2 epochs  — the Raw@2 reference, the same arm as atc_ext_raw2
+# 6 fits, ~0.5 GPU-h in total at the 22/12 times.
+#
+# WHAT COMES NEXT
+#   uv run python scripts/calibrate_budget_steps.py \
+#       --results-dir results/raw_budget_external --write
+# reads timings.csv and phase_metrics.csv of these runs and fills the step caps
+# of raw_budget_external_stage2.yaml. The calibration reads times and step
+# counts only; it never reads a test score.
+#
+# RunPod: ALWAYS --no-docker (the runner does). Run scripts/pod_bootstrap.sh first.
+# Run: uv run python scripts/run_campaign.py --campaign y20a
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: raw_budget_external_stage1
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - train_time_s
+      - total_time
+
+  datasets:
+    ohsumed: { n_splits: 5 }
+    twitter: { n_splits: 5 }
+    wos11967: { n_splits: 5 }
+
+  defaults:
+    data_dir: datasets
+    results_dir: results/raw_budget_external
+    model: modernbert
+    hf_model: answerdotai/ModernBERT-base
+    cuda_device_id: 0
+    folds: [0]
+    random_state: 42
+    train_seed: 42
+    instance_selection:
+      beta: 0.3
+      theta: 0.2
+      group_duplicates: true
+    curriculum:
+      method: biois_discrete
+      q_low: 0.3
+      q_mid: 0.6
+      q_high: 0.95
+      beta: 0.5
+      margin_weight: 0.6
+      entropy_weight: 0.4
+      length_weight: 0.25
+      noise_weight_phases: [hard]
+      phase_max_lengths: [96, 160, 256]
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      epochs_per_phase: 2
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    - modes: [is_cl]
+      matrix:
+        training.epochs: [6]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_budget_cal_spurs"
+    - modes: [raw]
+      matrix:
+        training.epochs: [2]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_budget_cal_raw2"

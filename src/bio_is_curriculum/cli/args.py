@@ -149,6 +149,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--dist-bal-logit-bias", dest="dist_bal_logit_bias", type=float, default=0.1)
     p.add_argument("--aug-target-min-count", dest="aug_target_min_count", type=int, default=5)
     p.add_argument("--raw-upsample-min-count", dest="raw_upsample_min_count", type=int, default=None)
+    p.add_argument(
+        "--rare-mask-dir",
+        dest="rare_mask_dir",
+        type=str,
+        default=DEFAULTS["rare_mask_dir"],
+        help=(
+            "Directory with the induced-scarcity masks (indices.npz) of the "
+            "WOS11967 rare-class protocol. When given, the fold load and the "
+            "train/val split come from the masks; validation and test are intact."
+        ),
+    )
     p.add_argument("--aug-ratio", dest="aug_ratio", type=float, default=0.25)
     p.add_argument("--aug-random-swap", dest="aug_random_swap", type=float, default=0.2)
     p.add_argument("--aug-random-delete", dest="aug_random_delete", type=float, default=0.1)

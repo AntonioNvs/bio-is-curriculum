@@ -44,7 +44,7 @@ set -euo pipefail
 
 WORKSPACE="${WORKSPACE:-/workspace}"
 REPO_DIR="$WORKSPACE/bio-is-curriculum"
-REPO_URL="${REPO_URL:-https://github.com/ORG/bio-is-curriculum.git}"
+REPO_URL="${REPO_URL:-https://github.com/AntonioNvs/bio-is-curriculum.git}"
 REPO_REF="${REPO_REF:-main}"
 HF_CACHE="$WORKSPACE/hf-cache"
 UV_CACHE="$WORKSPACE/uv-cache"
@@ -55,6 +55,10 @@ ENV_FILE="$WORKSPACE/env.sh"
 # Only what the runbook's campaigns need. medline is deferred in Y1 (see the
 # header of factorial_matched_2x2.yaml), so it is not fetched by default.
 DATASETS="${DATASETS:-reuters90 books dblp agnews yelp_2013}"
+# atcBench corpora (ohsumed/twitter/wos11967/trec) come from
+# scripts/prepare_atcbench.py, not download_datasets.py; scripts/run_pod_experiment.sh
+# sets ATCBENCH_DATASETS for the campaigns that need them.
+ATCBENCH_DATASETS="${ATCBENCH_DATASETS:-}"
 
 NCPU="$(nproc)"
 THREADS=$(( NCPU < 16 ? NCPU : 16 ))
@@ -188,6 +192,17 @@ for ds in $DATASETS; do
   else
     echo "  downloading $ds ..."
     uv run python download_datasets.py "$ds"
+  fi
+done
+
+# atcBench needs pandas 2 + pyarrow, so it runs in an isolated environment (README).
+for ds in $ATCBENCH_DATASETS; do
+  if [ -d "$REPO_DIR/datasets/$ds" ]; then
+    ok "atcbench dataset $ds already present"
+  else
+    echo "  preparing atcbench $ds ..."
+    uv run --isolated --no-project --with 'pandas<3' --with pyarrow \
+      python scripts/prepare_atcbench.py --datasets "$ds"
   fi
 done
 

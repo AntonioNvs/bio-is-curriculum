@@ -1,0 +1,100 @@
+# Full-data Raw at SPURS's own budget, three external corpora (Y20, 24/12).
+#
+# WHY THIS EXISTS
+# On the three original external corpora two passes already finish before SPURS,
+# and six reach the highest macro-F1 (Table 6). Training with the time SPURS
+# spends — no more — asks whether the selection still adds anything once cost is
+# equal. This is the cost-matched control for the external extension, the same
+# question raw_budget_reuters90.yaml (Y8) answered on Reuters-90.
+#
+# THE BUDGET
+# target_s in experiments/protocols/intervalos/tempos_por_fold.csv is SPURS's
+# total minus its two intermediate evaluations ONLY: 541.0 s on OHSUMED, 96.0 s
+# on Twitter and 360.8 s on WOS11967 per fold, i.e. 2.31 / 2.67 / 2.36 linearly
+# interpolated passes. Those are the 22/12 machine's seconds. The caps below are
+# NOT taken from them: scripts/calibrate_budget_steps.py measures SPURS and
+# Raw@2 side by side on fold 0 here (campaign y20a) and derives
+#   max_steps = (spurs_budget_s - raw_overhead_s) / s_per_step
+# from timings.csv and phase_metrics.csv — times and step counts, never a test
+# score. The LR schedule shape is unchanged (AdamW, lr 2e-5, warmup_ratio 0.06):
+# with total_steps capped, warmup is int(cap x 0.06) and the linear decay runs to
+# zero over the remaining steps, so the decay is planned for this budget and not
+# truncated mid-schedule. epochs: 6 is nominal so the cap is what binds. The
+# realized time is recorded per run; report its deviation from target_s.
+#
+# SCOPE: 3 corpora x 5 folds x 1 arm, ModernBERT-base, seed 42, no class
+# reduction. 15 fits, ~1.4 GPU-h at the recorded times, calibration excluded.
+#
+# GATE: the caps start at TODO(placeholder) and run_campaign.py refuses to
+# execute the campaign until calibrate_budget_steps.py --write has filled them.
+# Order: y20a -> calibrate_budget_steps.py --write -> y20.
+#
+# RunPod: ALWAYS --no-docker (the runner does). Run scripts/pod_bootstrap.sh first.
+# Run: uv run python scripts/run_campaign.py --campaign y20
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: raw_budget_external_stage2
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - micro_f1
+      - f1_weighted
+      - accuracy
+      - train_time_s
+      - total_time
+
+  datasets:
+    ohsumed: { n_splits: 5 }
+    twitter: { n_splits: 5 }
+    wos11967: { n_splits: 5 }
+
+  defaults:
+    data_dir: datasets
+    results_dir: results/raw_budget_external
+    model: modernbert
+    hf_model: answerdotai/ModernBERT-base
+    cuda_device_id: 0
+    folds: [0, 1, 2, 3, 4]
+    random_state: 42
+    train_seed: 42
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      # Nominal: the per-dataset max_steps cap below is what binds.
+      epochs: 6
+      epochs_per_phase: 2
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    # One job per corpus: the cap is a measured per-corpus value, so it cannot
+    # live in campaign.defaults. calibrate_budget_steps.py --write rewrites the
+    # three TODO(placeholder) entries in place and leaves everything else alone.
+    - datasets: [ohsumed]
+      modes: [raw]
+      matrix:
+        training.max_steps: [TODO(placeholder)]   # ohsumed: filled by y20a
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_ext_raw_budget"
+
+    - datasets: [twitter]
+      modes: [raw]
+      matrix:
+        training.max_steps: [TODO(placeholder)]   # twitter: filled by y20a
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_ext_raw_budget"
+
+    - datasets: [wos11967]
+      modes: [raw]
+      matrix:
+        training.max_steps: [TODO(placeholder)]   # wos11967: filled by y20a
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_ext_raw_budget"

@@ -95,6 +95,7 @@ class ExperimentConfig:
     aug_random_swap: float = DEFAULTS["aug_random_swap"]
     aug_random_delete: float = DEFAULTS["aug_random_delete"]
     raw_upsample_min_count: int | None = DEFAULTS["raw_upsample_min_count"]
+    rare_mask_dir: str | None = DEFAULTS["rare_mask_dir"]
     class_balanced_loss: bool | None = DEFAULTS["class_balanced_loss"]
     hard_slice_quantile: float = DEFAULTS["hard_slice_quantile"]
     cuda_device_id: int = DEFAULTS["cuda_device_id"]

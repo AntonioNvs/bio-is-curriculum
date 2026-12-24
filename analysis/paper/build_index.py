@@ -268,6 +268,11 @@ def campaign_of(dataset: str, suffix: str) -> str | None:
         # by (text, label), both encoders, all three training seeds.
         if re.fullmatch(r"(?:s\d+_)?(?:rb_)?lf_spurs", suffix):
             return "Y17"
+    elif dataset == "wos11967":
+        # Induced-scarcity protocol (y19): Raw-min2 / Raw-min5 / SPURS on the
+        # reduced-class folds, both encoders, all three training seeds.
+        if re.fullmatch(r"s\d+_(?:rb_)?rare_(?:raw_min[25]|spurs)", suffix):
+            return "Y19"
     elif dataset == "books":
         if suffix in ("rb_spurs", "rb_raw_ep2"):
             return "Y13"
@@ -289,6 +294,13 @@ def campaign_of(dataset: str, suffix: str) -> str | None:
         return "Y5"
     if re.fullmatch(r"spurs_epp\d+", suffix):
         return "Y6"
+    # Advisor's 24/12 package, the corpus-independent suffixes.
+    if suffix in ("budget_cal_spurs", "budget_cal_raw2"):
+        return "Y20a"
+    if suffix == "ext_raw_budget":
+        return "Y20"
+    if re.fullmatch(r"s\d+_ext_(?:spurs|raw2)", suffix):
+        return "Y21"
     return None
 
 

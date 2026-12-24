@@ -1,0 +1,186 @@
+# Induced scarcity on WOS11967 — the advisor's priority experiment (Y19, 24/12).
+#
+# WHY THIS EXISTS
+# The Reuters-90 rare-class result rests on a slice that is partly contaminated:
+# 130 of the 175 test rows of the lowest-support group have a byte-identical
+# text in training under a different label (analysis/paper/train_test_text_overlap.py).
+# WOS11967's 11,967 texts are all distinct after stripping the ends, so the same
+# question — how much does full training gain by replacing rare examples up to
+# five per class, and how much of the gap to SPURS survives that — can be asked
+# with an intact test set and scarcity induced on the training side only.
+#
+# DESIGN (fixed before any score was inspected)
+# The five folds and the original validation split are kept. In each fold 11 of
+# the 33 classes are reduced in TRAINING ONLY: four keep two texts, three keep
+# three and four keep four. Each class passes through the rare condition once or
+# twice, so the 55 class-fold pairs cover all 33 classes and gather 3,981 test
+# rows (799/845/749/815/773 per fold). The masks are shared across models,
+# methods and seeds: experiments/protocols/wos11967_rare/wos11967/indices.npz,
+# reproducible with
+#   uv run python src/bio_is_curriculum/data/wos_raro.py datasets/wos11967 --saida conferido
+# The draw is seed 20261224 (classes) / 20261225 (texts); draw 143 was the first
+# that preserved the batch count between the two Raw arms in all five folds,
+# chosen without consulting performance. The texts removed from training take no
+# part in the probe, the vocabulary or the IDF: load_rare_fold fits the
+# TfidfVectorizer on the reduced training set only.
+#
+# THE THREE ARMS
+#   Raw-min2  every remaining text, 3 epochs, no additional copies.
+#   Raw-min5  replacement up to five per class (+22 rows), same 3 epochs and the
+#             same schedule. runner.py applies it to the raw arm through
+#             raw_upsample_min_count=5, after the mask load and before training.
+#   SPURS     the same 22 copies before the probe (maybe_upsample_for_biois,
+#             min_count=5), duplicates grouped in the probe's internal CV
+#             (instance_selection.group_duplicates), then the paper's three
+#             phases of two epochs (epochs 6 / epochs_per_phase 2).
+#
+# STEP EQUALITY holds BETWEEN THE TWO RAW ARMS ONLY. With batch 32, the last
+# batch kept and one update per batch, both Raw arms do 543, 528, 561, 540 and
+# 552 updates in folds 0..4 (conferencia.json::raw_updates_3_epochs). No
+# max_steps cap is set: the 3-epoch limit is what binds, and a cap would hide a
+# divergence instead of exposing it. Check the counts in the logs. SPURS is NOT
+# step-matched; report its measured time beside the two Raw arms.
+#
+# SCOPE: 3 arms x 2 encoders (ModernBERT-base, RoBERTa-base) x 3 training seeds
+# (42, 1042, 2042) x 5 folds = 90 fits. The runner shards by fold: 18 fits per
+# shard, 5 shards. Declared budget 2.4 GPU-h per fold (12 GPU-h total), from
+# Table 6's wos11967 times interpolated from two to six epochs, plus margin; the
+# reduced training set makes this an upper bound.
+#
+# START WITH FOLD 0, SEED 42 to check the times and the copy counts before
+# widening:
+#   uv run python scripts/run_campaign.py --campaign y19 --only wos11967:0
+#
+# ANALYSIS (analysis is NOT part of this campaign; see the protocol)
+#   uv run python scripts/collect_wos_rare_predictions.py --results-dir results/wos11967_rare
+#   cd experiments/protocols/wos11967_rare
+#   uv run python avaliar_wos.py ../../../datasets/wos11967 <collected>/modernbert/42 --saida resumo_mb_42
+# Read resumo.csv's `rare` row, column min5_minus_min2_pp first, then
+# spurs_minus_min5_pp, the `other`, `k2`, `k3`, `k4` rows and `pooled_all`.
+# Folds and the 55 cells are NOT independent replicates.
+#
+# DATA: datasets/wos11967 must be the 22/12 extension build
+# (scripts/prepare_atcbench.py --datasets wos11967). load_rare_fold verifies the
+# sha256 of texts.txt, score.txt and splits/split_5.pkl before reading them and
+# refuses to run on anything else.
+#
+# RunPod: ALWAYS --no-docker (the runner does). Run scripts/pod_bootstrap.sh first.
+# Dry-run: uv run python scripts/run_campaign.py --campaign y19 --dry-run
+# Run:     uv run python scripts/run_campaign.py --campaign y19
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: wos11967_rare_classes
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - micro_f1
+      - f1_weighted
+      - accuracy
+      - n_train_instances
+      - n_removed
+      - is_reduction
+      - train_time_s
+      - total_time
+
+  datasets:
+    wos11967: { n_splits: 5 }
+
+  defaults:
+    data_dir: datasets
+    results_dir: results/wos11967_rare
+    model: modernbert                 # transformer backend selector; encoder = hf_model
+    cuda_device_id: 0
+    folds: [0, 1, 2, 3, 4]
+    random_state: 42
+    train_fraction: 1.0
+    # The induced-scarcity masks. Replaces load_aligned_fold + split_train_val;
+    # validation and test are untouched.
+    rare_mask_dir: experiments/protocols/wos11967_rare/wos11967
+    instance_selection:
+      beta: 0.3
+      theta: 0.2
+      group_duplicates: true          # grouped probe CV, as in the paper's SPURS
+    curriculum:
+      method: biois_discrete
+      q_low: 0.3
+      q_mid: 0.6
+      q_high: 0.95
+      beta: 0.5
+      margin_weight: 0.6
+      entropy_weight: 0.4
+      length_weight: 0.25
+      noise_weight_phases: [hard]
+      phase_max_lengths: [96, 160, 256]
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      epochs_per_phase: 2
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    # --- ModernBERT-base -------------------------------------------------- #
+    # Raw-min2: the reduced training set as it is, three epochs.
+    - datasets: [wos11967]
+      modes: [raw]
+      matrix:
+        hf_model: [answerdotai/ModernBERT-base]
+        train_seed: [42, 1042, 2042]
+        training.epochs: [3]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_rare_raw_min2"
+
+    # Raw-min5: the same split plus the +22 training-only copies.
+    - datasets: [wos11967]
+      modes: [raw]
+      matrix:
+        hf_model: [answerdotai/ModernBERT-base]
+        train_seed: [42, 1042, 2042]
+        training.epochs: [3]
+        training.raw_upsample_min_count: [5]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_rare_raw_min5"
+
+    # SPURS: the same 22 copies before the probe, three phases of two epochs.
+    - datasets: [wos11967]
+      modes: [is_cl]
+      matrix:
+        hf_model: [answerdotai/ModernBERT-base]
+        train_seed: [42, 1042, 2042]
+        training.epochs: [6]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_rare_spurs"
+
+    # --- RoBERTa-base ----------------------------------------------------- #
+    - datasets: [wos11967]
+      modes: [raw]
+      matrix:
+        hf_model: [roberta-base]
+        train_seed: [42, 1042, 2042]
+        training.epochs: [3]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_rb_rare_raw_min2"
+
+    - datasets: [wos11967]
+      modes: [raw]
+      matrix:
+        hf_model: [roberta-base]
+        train_seed: [42, 1042, 2042]
+        training.epochs: [3]
+        training.raw_upsample_min_count: [5]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_rb_rare_raw_min5"
+
+    - datasets: [wos11967]
+      modes: [is_cl]
+      matrix:
+        hf_model: [roberta-base]
+        train_seed: [42, 1042, 2042]
+        training.epochs: [6]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_rb_rare_spurs"

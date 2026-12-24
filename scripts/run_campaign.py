@@ -125,6 +125,20 @@ CAMPAIGNS: dict[str, str] = {
     "y17": "leakfree_spurs_reuters90.yaml",
     # Final Raw min-2 vs min-5 controls at Y17's summed phase compute proxy.
     "y18": "raw_bracket_reuters90.yaml",
+    # --- advisor's 24/12 package -------------------------------------------- #
+    # Priority: induced scarcity on WOS11967. 11 of 33 classes reduced in
+    # training only, shared masks, Raw-min2 / Raw-min5 / SPURS, both encoders,
+    # all three seeds. The test set is untouched.
+    "y19": "wos11967_rare_classes.yaml",
+    # Side-by-side SPURS/Raw@2 measurement on fold 0 of the three external
+    # corpora, the throughput the y20 step caps are derived from.
+    "y20a": "raw_budget_external_stage1.yaml",
+    # Full-data Raw at SPURS's own budget on the three external corpora. Gated:
+    # its caps are TODO(placeholder) until calibrate_budget_steps.py --write runs.
+    "y20": "raw_budget_external_stage2.yaml",
+    # Optional: SPURS and Raw@2 on the three external corpora under seeds
+    # 1042/2042, to report whether the direction of the differences holds.
+    "y21": "stability_seeds_external.yaml",
 }
 
 # A campaign carrying this marker has an unfilled measured value; the runner
@@ -214,6 +228,30 @@ SHARD_HOURS: dict[str, dict[str, float]] = {
     "y18": {
         # 12 Raw fits/fold (2 variants x 2 encoders x 3 seeds), max_steps=926.
         "reuters90": 1.4,
+    },
+    "y19": {
+        # 18 fits/fold (3 arms x 2 encoders x 3 seeds) on a training set reduced
+        # to ~5.8k rows. Table 6's wos11967 times interpolated to 3 epochs
+        # (~500 s Raw, ~390 s SPURS) give ~2.0 h/fold; 2.4 h carries the margin.
+        "wos11967": 2.4,
+    },
+    "y20a": {
+        # fold 0 only: SPURS + Raw@2, from tempos_por_fold.csv, +margin.
+        "ohsumed": 0.33,   # 581 + 476 s
+        "twitter": 0.07,   # 102 +  74 s
+        "wos11967": 0.23,  # 390 + 311 s
+    },
+    "y20": {
+        # one capped Raw fit per fold, at SPURS's own budget (target_s), +margin.
+        "ohsumed": 0.18,   # 541 s
+        "twitter": 0.04,   #  96 s
+        "wos11967": 0.13,  # 361 s
+    },
+    "y21": {
+        # 4 fits/fold (SPURS + Raw@2) x (seeds 1042, 2042), +margin.
+        "ohsumed": 0.65,   # 2 x (581 + 476) s
+        "twitter": 0.12,   # 2 x (102 +  74) s
+        "wos11967": 0.43,  # 2 x (390 + 311) s
     },
 }
 

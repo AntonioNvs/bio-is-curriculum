@@ -1,0 +1,57 @@
+{
+  "seed": 20261224,
+  "first_eligible_draw": 143,
+  "batch_size": 32,
+  "folds": [
+    {
+      "fold": 0,
+      "train_full": 8615,
+      "train_min2": 5767,
+      "train_min5": 5789,
+      "valid": 958,
+      "test": 2394,
+      "test_rare": 799,
+      "raw_updates_3_epochs": 543
+    },
+    {
+      "fold": 1,
+      "train_full": 8615,
+      "train_min2": 5606,
+      "train_min5": 5628,
+      "valid": 958,
+      "test": 2394,
+      "test_rare": 845,
+      "raw_updates_3_epochs": 528
+    },
+    {
+      "fold": 2,
+      "train_full": 8615,
+      "train_min2": 5954,
+      "train_min5": 5976,
+      "valid": 958,
+      "test": 2394,
+      "test_rare": 749,
+      "raw_updates_3_epochs": 561
+    },
+    {
+      "fold": 3,
+      "train_full": 8616,
+      "train_min2": 5731,
+      "train_min5": 5753,
+      "valid": 958,
+      "test": 2393,
+      "test_rare": 815,
+      "raw_updates_3_epochs": 540
+    },
+    {
+      "fold": 4,
+      "train_full": 8617,
+      "train_min2": 5862,
+      "train_min5": 5884,
+      "valid": 958,
+      "test": 2392,
+      "test_rare": 773,
+      "raw_updates_3_epochs": 552
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+# Seed stability on the three external corpora (Y21, 24/12).
+#
+# WHY THIS EXISTS
+# Table 6's external extension reports one training seed (42). The advisor's
+# optional third experiment repeats SPURS and Raw@2 on the three original
+# external corpora under seeds 1042 and 2042, so the paper can say whether the
+# DIRECTION of the differences holds across three seeds — not just their size.
+# The split, the BIO-IS fit and the curriculum stay on random_state 42, so only
+# the fine-tuning changes (init, dropout, shuffle) and the selection is the same
+# one Table 6 reports: train_seed varies, random_state does not.
+#
+# SCOPE: 2 arms x 3 corpora x 2 seeds x 5 folds = 60 fits. At the 22/12 per-fold
+# times (experiments/protocols/intervalos/tempos_por_fold.csv) that is
+#   OHSUMED  2 x (475.5 + 581.0) s = 0.59 GPU-h per fold
+#   Twitter  2 x ( 74.2 + 101.5) s = 0.10 GPU-h per fold
+#   WOS11967 2 x (310.8 + 386.5) s = 0.39 GPU-h per fold
+# ~5.4 GPU-h in total, which matches the package's estimate.
+#
+# The arms are byte-identical to atcbench_extension_5cv.yaml's atc_ext_spurs and
+# atc_ext_raw2 apart from train_seed, so the seed-42 cells are NOT repeated here:
+# they are read from results/atcbench_extension/.
+#
+# RunPod: ALWAYS --no-docker (the runner does). Run scripts/pod_bootstrap.sh first.
+# Dry-run: uv run python scripts/run_campaign.py --campaign y21 --dry-run
+# Run:     uv run python scripts/run_campaign.py --campaign y21
+
+docker:
+  image: bio-is-curriculum:latest
+  gpu_id: 0
+  cpus: 16
+  memory: 32g
+
+campaign:
+  name: stability_seeds_external
+  timestamp: auto
+  summary:
+    layout: compare_by_dataset
+    metrics:
+      - macro_f1
+      - micro_f1
+      - f1_weighted
+      - accuracy
+      - n_train_instances
+      - n_removed
+      - is_reduction
+      - train_time_s
+      - total_time
+
+  datasets:
+    ohsumed: { n_splits: 5 }
+    twitter: { n_splits: 5 }
+    wos11967: { n_splits: 5 }
+
+  defaults:
+    data_dir: datasets
+    results_dir: results/stability_seeds_external
+    model: modernbert
+    hf_model: answerdotai/ModernBERT-base
+    cuda_device_id: 0
+    folds: [0, 1, 2, 3, 4]
+    random_state: 42                  # split / selection / curriculum stay fixed
+    instance_selection:
+      beta: 0.3
+      theta: 0.2
+      group_duplicates: true
+    curriculum:
+      method: biois_discrete
+      q_low: 0.3
+      q_mid: 0.6
+      q_high: 0.95
+      beta: 0.5
+      margin_weight: 0.6
+      entropy_weight: 0.4
+      length_weight: 0.25
+      noise_weight_phases: [hard]
+      phase_max_lengths: [96, 160, 256]
+    training:
+      batch_size: 32
+      eval_batch_size: 64
+      max_length: 256
+      epochs_per_phase: 2
+      lr: 2.0e-5
+      weight_decay: 0.001
+      warmup_ratio: 0.06
+      imbalance_method: inverse_freq_ce
+
+  jobs:
+    - modes: [is_cl]
+      matrix:
+        train_seed: [1042, 2042]
+        training.epochs: [6]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_ext_spurs"
+
+    - modes: [raw]
+      matrix:
+        train_seed: [1042, 2042]
+        training.epochs: [2]
+      experiment_id: "{dataset}-{n_splits}cv-{timestamp}_s{train_seed}_ext_raw2"

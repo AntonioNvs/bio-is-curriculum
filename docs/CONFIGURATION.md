@@ -74,6 +74,27 @@ training:
   imbalance_method: inverse_freq_ce
 ```
 
+## Induced-scarcity folds (`rare_mask_dir`)
+
+A top-level key, unset in every campaign but Y19:
+
+```yaml
+rare_mask_dir: experiments/protocols/wos11967_rare/wos11967
+```
+
+When it is set, `pipeline/runner.py` loads the fold through
+`bio_is_curriculum.data.wos_raro.load_rare_fold` instead of
+`DatasetLoader.load_aligned_fold` + `split_train_val`. The directory must hold the
+protocol's `indices.npz`; the loader verifies the sha256 of the dataset's
+`texts.txt`, `score.txt` and `splits/split_5.pkl` before reading them and refuses
+anything else, and it fits the TF-IDF vectorizer on the reduced training set only,
+so the texts dropped from training take no part in the probe, the vocabulary or
+the IDF. Validation and test come from the masks unchanged.
+
+It requires a transformer backend (`model: modernbert`); with `model: lr` the run
+raises rather than falling back to the full folds. Check it before spending GPU
+time with `uv run python scripts/preflight_wos_rare.py`.
+
 ## Campaign YAML (matrix jobs)
 
 Multi-dataset sweeps with shared defaults and Cartesian matrix expansion:

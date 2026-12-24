@@ -43,6 +43,13 @@ DEFAULTS: dict = {
     # replacement rule the BIO-IS arms apply, so a Raw control can be matched to
     # SPURS's rare-class handling (advisor's duplication check). None = off.
     "raw_upsample_min_count": None,
+    # Induced-scarcity protocol (WOS11967 rare classes, advisor's 24/12 package).
+    # When set, the fold load and the train/val split come from
+    # experiments/protocols/wos11967_rare/wos11967 (indices.npz) instead of
+    # DatasetLoader.load_aligned_fold + split_train_val, so validation and test
+    # stay intact and 11 of the 33 classes are reduced in training only.
+    # None = off (every other campaign).
+    "rare_mask_dir": None,
     "curriculum_method": "biois_discrete",
     "curriculum_beta": 0.5,
     "curriculum_q_low": 0.3,

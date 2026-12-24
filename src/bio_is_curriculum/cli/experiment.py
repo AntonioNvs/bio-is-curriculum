@@ -103,6 +103,8 @@ def _build_cli_args(cfg, mode: str, fold: int, experiment_id: str) -> list[str]:
         args += ["--train-seed", str(cfg.train_seed)]
     if cfg.raw_upsample_min_count is not None:
         args += ["--raw-upsample-min-count", str(cfg.raw_upsample_min_count)]
+    if cfg.rare_mask_dir:
+        args += ["--rare-mask-dir", str(cfg.rare_mask_dir)]
     if cfg.spdcl_curriculum_epochs is not None:
         args += ["--spdcl-curriculum-epochs", str(cfg.spdcl_curriculum_epochs)]
     if cfg.spdcl_norm_subsample is not None:

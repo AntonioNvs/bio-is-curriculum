@@ -207,20 +207,38 @@ def run_experiment(cfg: ExperimentConfig) -> dict:
     texts_train_raw = texts_test = None
     y_texts_raw = y_test_texts = None
 
-    if _is_transformer_backend(cfg.model):
-        (
-            X_train_raw, y_train_raw, X_test, y_test,
-            texts_train_raw, texts_test,
-        ) = loader.load_aligned_fold(cfg.fold, n_splits=cfg.n_splits)
-        y_texts_raw = y_train_raw
+    if cfg.rare_mask_dir:
+        # Induced-scarcity protocol (advisor's 24/12 package). The masks carry the
+        # fold's train/val/test indices, so this REPLACES load_aligned_fold +
+        # split_train_val: validation and test stay intact, and the texts dropped
+        # from training take no part in the probe, the vocabulary or the IDF.
+        # Measured inside the same t0_load window as the ordinary path.
+        if not _is_transformer_backend(cfg.model):
+            raise ValueError(
+                "rare_mask_dir requires a transformer backend (model=modernbert); "
+                f"got model={cfg.model!r}."
+            )
+        from bio_is_curriculum.data.wos_raro import load_rare_fold
+
+        split, X_test, y_test, texts_test = load_rare_fold(
+            os.path.join(cfg.data_dir, cfg.dataset), cfg.rare_mask_dir, cfg.fold
+        )
         y_test_texts = y_test
     else:
-        X_train_raw, y_train_raw, X_test, y_test = loader.load_tfidf_fold(cfg.fold)
+        if _is_transformer_backend(cfg.model):
+            (
+                X_train_raw, y_train_raw, X_test, y_test,
+                texts_train_raw, texts_test,
+            ) = loader.load_aligned_fold(cfg.fold, n_splits=cfg.n_splits)
+            y_texts_raw = y_train_raw
+            y_test_texts = y_test
+        else:
+            X_train_raw, y_train_raw, X_test, y_test = loader.load_tfidf_fold(cfg.fold)
 
-    split = split_train_val(
-        X_train_raw, y_train_raw, texts_train_raw, y_texts_raw,
-        random_state=cfg.random_state,
-    )
+        split = split_train_val(
+            X_train_raw, y_train_raw, texts_train_raw, y_texts_raw,
+            random_state=cfg.random_state,
+        )
     X_train, y_train = split["X_train"], split["y_train"]
     X_val, y_val = split["X_val"], split["y_val"]
     texts_train, texts_val = split["texts_train"], split["texts_val"]

@@ -461,3 +461,212 @@ def test_y18_raw_upsample_flag_round_trips_and_is_off_for_min2():
 
         parsed = args_to_config(build_parser().parse_args(argv[3:]))
         assert parsed.raw_upsample_min_count == batch.run.raw_upsample_min_count
+
+
+# --------------------------------------------------------------------------- #
+# Advisor's 24/12 package: Y19 (WOS11967 induced scarcity), Y20a/Y20 (external
+# same-budget control), Y21 (seed stability on the external corpora).
+# --------------------------------------------------------------------------- #
+def test_y19_rare_mask_dir_round_trips_and_arms_are_shaped():
+    """The induced-scarcity masks must survive YAML -> config -> argv -> parser.
+
+    Guards the silent-key failure mode (see campaign-silent-key-drop): if
+    ``rare_mask_dir`` were misspelled or unforwarded, every arm would silently
+    train on the FULL WOS11967 folds, the 11 reduced classes would not be
+    reduced, and the whole experiment would answer a different question while
+    looking healthy.
+    """
+    from bio_is_curriculum.cli.args import args_to_config, build_parser
+    from bio_is_curriculum.cli.experiment import _build_cli_args
+
+    batches = _expand("wos11967_rare_classes.yaml")
+    assert len(batches) == 18  # 3 arms x 2 encoders x 3 training seeds
+
+    mask_dir = "experiments/protocols/wos11967_rare/wos11967"
+    for batch in batches:
+        assert batch.dataset == "wos11967"
+        assert batch.folds == [0, 1, 2, 3, 4]
+        assert batch.run.random_state == 42
+        assert batch.run.train_fraction == 1.0
+        assert batch.run.rare_mask_dir == mask_dir
+        mode = batch.modes[0]
+        argv = _build_cli_args(batch.run, mode, 0, batch.experiment_id)
+        flag_i = argv.index("--rare-mask-dir")
+        assert argv[flag_i + 1] == mask_dir
+        sub = args_to_config(build_parser().parse_args(argv[3:]))
+        assert sub.rare_mask_dir == mask_dir
+
+    # The masks exist, and so does the module that reads them.
+    assert (CAMPAIGNS.parents[1] / mask_dir / "indices.npz").is_file()
+
+    min2 = [b for b in batches if b.experiment_id.endswith("rare_raw_min2")]
+    min5 = [b for b in batches if b.experiment_id.endswith("rare_raw_min5")]
+    spurs = [b for b in batches if b.experiment_id.endswith("rare_spurs")]
+    assert len(min2) == len(min5) == len(spurs) == 6
+
+    # Both Raw arms: three epochs, no cap, so the 3-epoch limit is what binds and
+    # the two arms keep the same update count (543/528/561/540/552 by fold).
+    for batch in min2 + min5:
+        assert batch.modes == ["raw"]
+        assert batch.run.epochs == 3
+        assert batch.run.max_steps is None
+    assert all(b.run.raw_upsample_min_count is None for b in min2)
+    assert all(b.run.raw_upsample_min_count == 5 for b in min5)
+
+    # SPURS: the paper's three phases of two epochs, grouped probe CV. The +22
+    # copies come from maybe_upsample_for_biois (min_count=5), not from
+    # raw_upsample_min_count, which the runner applies to the raw arm only.
+    for batch in spurs:
+        assert batch.modes == ["is_cl"]
+        assert batch.run.epochs == 6 and batch.run.epochs_per_phase == 2
+        assert batch.run.biois_group_duplicates is True
+        assert batch.run.beta == 0.3 and batch.run.theta == 0.2
+
+    encoders_seeds = {
+        ("answerdotai/ModernBERT-base", 42),
+        ("answerdotai/ModernBERT-base", 1042),
+        ("answerdotai/ModernBERT-base", 2042),
+        ("roberta-base", 42),
+        ("roberta-base", 1042),
+        ("roberta-base", 2042),
+    }
+    for arm in (min2, min5, spurs):
+        assert {(b.run.hf_model, b.run.train_seed) for b in arm} == encoders_seeds
+
+
+def test_y19_masks_match_the_declared_design():
+    """55 class-fold pairs, 4x2 + 3x3 + 4x4 per fold, batch count preserved.
+
+    If the masks ever drift from the design the step equality between the two Raw
+    arms breaks, and `min5 - min2` stops measuring replacement alone.
+    """
+    import csv
+
+    import numpy as np
+
+    protocol = CAMPAIGNS.parents[1] / "experiments" / "protocols" / "wos11967_rare" / "wos11967"
+    with (protocol / "mascaras.csv").open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    assert len(rows) == 55
+    assert len({r["label"] for r in rows}) == 33
+    for fold in range(5):
+        ks = sorted(int(r["k_unique"]) for r in rows if int(r["fold"]) == fold)
+        assert ks == [2] * 4 + [3] * 3 + [4] * 4
+
+    with np.load(protocol / "indices.npz", allow_pickle=False) as arrays:
+        test_rows = 0
+        for fold in range(5):
+            train = arrays[f"train_{fold}"]
+            full = arrays[f"train_full_{fold}"]
+            val = arrays[f"val_{fold}"]
+            test = arrays[f"test_{fold}"]
+            # Validation and test are untouched; training is a subset of the full one.
+            assert np.array_equal(np.sort(np.r_[full, val, test]), np.arange(11967))
+            assert np.isin(train, full).all()
+            assert len(np.unique(train)) == len(train)
+            # +22 copies must not add a batch, in any fold (batch size 32).
+            batches_min2 = (len(train) + 31) // 32
+            batches_min5 = (len(train) + 22 + 31) // 32
+            assert batches_min2 == batches_min5
+            test_rows += len(test)
+    assert test_rows == 11967  # the five test sets partition the corpus
+
+
+def test_y20a_measures_spurs_and_raw2_side_by_side_on_fold_zero():
+    batches = _expand("raw_budget_external_stage1.yaml")
+    assert len(batches) == 6  # 3 corpora x 2 arms
+    assert {b.dataset for b in batches} == {"ohsumed", "twitter", "wos11967"}
+    for batch in batches:
+        assert batch.folds == [0]
+        assert batch.run.hf_model == "answerdotai/ModernBERT-base"
+        assert batch.run.train_seed == 42
+        assert batch.run.max_steps is None
+        assert batch.run.rare_mask_dir is None   # no class reduction here
+    spurs = [b for b in batches if b.modes == ["is_cl"]]
+    raw2 = [b for b in batches if b.modes == ["raw"]]
+    assert len(spurs) == len(raw2) == 3
+    assert all(b.run.epochs == 6 and b.run.biois_group_duplicates for b in spurs)
+    assert all(b.run.epochs == 2 for b in raw2)
+
+
+def test_y20_budget_caps_are_still_gated_on_the_measurement():
+    """Y20's caps are measured, not assumed, so they start as placeholders.
+
+    run_campaign.py refuses a campaign whose text carries the marker, which is
+    what keeps the same-budget control from running on a guessed budget.
+    scripts/calibrate_budget_steps.py --write fills the three caps from Y20a.
+    """
+    text = (CAMPAIGNS / "raw_budget_external_stage2.yaml").read_text(encoding="utf-8")
+    assert text.count("max_steps: [TODO(placeholder)]") == 3
+
+    batches = _expand("raw_budget_external_stage2.yaml")
+    assert len(batches) == 3  # one capped Raw job per corpus
+    assert {b.dataset for b in batches} == {"ohsumed", "twitter", "wos11967"}
+    for batch in batches:
+        assert batch.modes == ["raw"]
+        assert batch.folds == [0, 1, 2, 3, 4]
+        assert batch.run.train_seed == 42
+        assert batch.run.hf_model == "answerdotai/ModernBERT-base"
+        assert batch.run.warmup_ratio == 0.06   # schedule shape unchanged
+        # epochs is nominal; the per-corpus cap is what binds once filled.
+        assert batch.run.epochs == 6
+
+
+def test_y21_varies_only_the_training_seed():
+    """Seed stability: train_seed moves, random_state does not.
+
+    If random_state moved too, the split, the BIO-IS fit and the curriculum would
+    change with it and the runs would no longer repeat Table 6's selection.
+    """
+    batches = _expand("stability_seeds_external.yaml")
+    assert len(batches) == 12  # 3 corpora x 2 arms x 2 seeds
+    assert {b.dataset for b in batches} == {"ohsumed", "twitter", "wos11967"}
+
+    for batch in batches:
+        assert batch.folds == [0, 1, 2, 3, 4]
+        assert batch.run.random_state == 42
+        assert batch.run.train_seed in (1042, 2042)
+        assert batch.run.hf_model == "answerdotai/ModernBERT-base"
+        assert batch.run.max_steps is None
+        assert batch.run.rare_mask_dir is None
+
+    spurs = [b for b in batches if b.modes == ["is_cl"]]
+    raw2 = [b for b in batches if b.modes == ["raw"]]
+    assert len(spurs) == len(raw2) == 6
+    # Byte-identical to atcbench_extension_5cv's atc_ext_spurs / atc_ext_raw2.
+    assert all(b.run.epochs == 6 and b.run.epochs_per_phase == 2 for b in spurs)
+    assert all(b.run.biois_group_duplicates and b.run.beta == 0.3 for b in spurs)
+    assert all(b.run.epochs == 2 for b in raw2)
+
+
+def test_new_campaigns_are_registered_in_the_runner():
+    """A campaign the runner cannot name cannot be resumed after a preemption."""
+    import importlib.util
+    import sys
+
+    runner_path = CAMPAIGNS.parents[1] / "scripts" / "run_campaign.py"
+    spec = importlib.util.spec_from_file_location("run_campaign_for_test", runner_path)
+    module = importlib.util.module_from_spec(spec)
+    # Must be registered before exec_module: @dataclass resolves string
+    # annotations through sys.modules[cls.__module__].
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+
+    expected = {
+        "y19": "wos11967_rare_classes.yaml",
+        "y20a": "raw_budget_external_stage1.yaml",
+        "y20": "raw_budget_external_stage2.yaml",
+        "y21": "stability_seeds_external.yaml",
+    }
+    for short, filename in expected.items():
+        assert module.CAMPAIGNS[short] == filename
+        campaign = module.load_campaign(short)
+        # Every shard must carry a declared budget: NaN sorts last and voids the
+        # calibration gate.
+        for shard in campaign.shards:
+            assert shard.declared_hours == shard.declared_hours, (short, shard.key)
+
+    assert len(module.load_campaign("y19").shards) == 5    # one per fold
+    assert len(module.load_campaign("y20a").shards) == 3   # fold 0 of three corpora
+    assert len(module.load_campaign("y20").shards) == 15
+    assert len(module.load_campaign("y21").shards) == 15
